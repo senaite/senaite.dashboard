@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #17 Run the examples of the extension API as a doctest
 - #16 Chart the results of analyses over time, with their specification
 - #15 Name the pull request of every change in the changelog
 - #14 Filter analyses by fields of their sample
