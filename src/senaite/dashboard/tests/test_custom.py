@@ -1,7 +1,12 @@
 # -*- coding: utf-8 -*-
 """Integration tests: datasets managers define in the browser."""
 
+from bika.lims import api as lims_api
+from DateTime import DateTime
 from Missing import Value as MissingValue
+from plone.app.testing import TEST_USER_ID
+from plone.app.testing import login
+from plone.app.testing import setRoles
 from senaite.dashboard import storage
 from senaite.dashboard.dashboards import usage
 from senaite.dashboard.exceptions import Forbidden
@@ -186,3 +191,67 @@ class CustomDatasetsTestCase(DashboardTestCase):
         record = custom.save(CLIENTS, manager)
         counts = usage.count_usage(record["name"], manager)
         self.assertEqual(counts, {"dashboards": 0, "library": 0})
+
+
+REFERENCE_SAMPLES = {
+    "title": u"Reference samples",
+    "portal_type": "ReferenceSample",
+    "fields": [
+        {"index": "getExpiryDate", "kind": "date", "title": u"Expiry"},
+    ],
+    "columns": [
+        {"name": "Title", "kind": "text", "title": u"Lot"},
+        {"name": "getExpiryDate", "kind": "text", "title": u"Expiry"},
+    ],
+}
+
+
+class IndexColumnsTestCase(DashboardTestCase):
+    """Dates the catalog indexes but keeps no metadata of, as columns."""
+
+    def setUp(self):
+        super(IndexColumnsTestCase, self).setUp()
+        setRoles(self.portal, TEST_USER_ID, ["Manager"])
+        login(self.portal, "test-user")
+        suppliers = lims_api.get_senaite_setup().suppliers
+        supplier = lims_api.create(suppliers, "Supplier",
+                                   Name=u"Lab Supplies")
+        lims_api.create(supplier, "ReferenceSample",
+                        title=u"Control 2026-A",
+                        ExpiryDate=DateTime("2027-01-15"))
+
+    def catalog(self):
+        candidate = catalogs.get_candidate(
+            "ReferenceSample", catalogs.get_candidates())
+        return candidate["catalog"]
+
+    def test_the_expiry_date_is_offered_as_a_column(self):
+        self.assertIn("getExpiryDate",
+                      catalogs.get_index_columns(self.catalog()))
+
+    def test_a_date_with_metadata_is_a_column_as_before(self):
+        self.assertNotIn("created",
+                         catalogs.get_index_columns(self.catalog()))
+
+    def test_inspection_marks_it_as_read_from_the_index(self):
+        manager = self.as_user("manager")
+        answer = inspection.inspect("ReferenceSample", manager)
+        column = [item for item in answer["columns"]
+                  if item["name"] == "getExpiryDate"][0]
+        self.assertEqual((column["kind"], column["index"]), ("date", True))
+        self.assertEqual(column["samples"], [u"2027-01-15"])
+
+    def test_a_table_shows_the_date_from_the_index(self):
+        manager = self.as_user("manager")
+        record = custom.save(REFERENCE_SAMPLES, manager)
+        answer = compute("list", {
+            "dataset": record["name"],
+            "columns": ["Title", "getExpiryDate"],
+            "sort_on": "getExpiryDate",
+        }, manager)
+        cells = answer["rows"][0]["cells"]
+        self.assertEqual(cells["Title"], u"Control 2026-A")
+        self.assertTrue(cells["getExpiryDate"].startswith("2027-01-15"))
+        kinds = {column["name"]: column["kind"]
+                 for column in answer["columns"]}
+        self.assertEqual(kinds["getExpiryDate"], "date")

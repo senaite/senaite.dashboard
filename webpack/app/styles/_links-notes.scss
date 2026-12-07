@@ -91,22 +91,23 @@
     color: var(--sd-accent);
   }
 
-  // A notice fills the tile in the color of its kind
+  // A notice fills the tile in the color of its kind, with a border of
+  // the same kind all around
   &.is-info,
   &.is-warning {
     margin: -4px;
     padding: 10px 12px;
-    border-left: 4px solid;
+    border: 1px solid;
     border-radius: var(--sd-radius-small);
   }
 
   &.is-info {
-    border-color: var(--sd-accent);
+    border-color: var(--sd-info-line);
     background: var(--sd-accent-soft);
   }
 
   &.is-warning {
-    border-color: var(--sd-warning);
+    border-color: var(--sd-warning-line);
     background: var(--sd-warning-soft);
   }
 }

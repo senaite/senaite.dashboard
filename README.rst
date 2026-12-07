@@ -368,7 +368,10 @@ Managers open *Manage datasets* in the menu of a dashboard
 filter and group by and the metadata tables may show, each with a
 title and a kind the page proposes from the catalog, and add spans of
 time between two dates. Examples next to each index and column show
-what a tile would show.
+what a tile would show. A date the catalog indexes but keeps no
+metadata of, such as the expiry date of a reference sample, is offered
+as a column too: a table reads it from the index, without waking the
+objects. A span cannot start from it, as spans read the metadata.
 
 .. image:: docs/images/datasets.png
    :alt: A new dataset of instruments, with the indexes tiles may use,

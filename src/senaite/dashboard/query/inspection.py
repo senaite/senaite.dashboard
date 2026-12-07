@@ -150,6 +150,19 @@ def describe_column(brains, name):
     }
 
 
+def describe_index_column(dataset, rids, name, env):
+    """A date the catalog indexes but keeps no metadata of, as a column:
+    a table reads it from the index. It cannot start a span, which
+    reads its dates from the metadata."""
+    field = Field(name, name, kinds.DATE)
+    return {
+        "name": name,
+        "kind": COL_DATE,
+        "index": True,
+        "samples": sample_field_values(dataset, rids, field, env),
+    }
+
+
 def inspect(portal_type, env):
     """What a dataset of the type may offer, with examples.
 
@@ -171,7 +184,9 @@ def inspect(portal_type, env):
         "fields": [describe_index(probe, rids, indexes[name], candidates,
                                   env) for name in sorted(indexes)],
         "columns": [describe_column(brains, name)
-                    for name in catalogs.get_offered_columns(catalog_id)],
+                    for name in catalogs.get_offered_columns(catalog_id)]
+        + [describe_index_column(probe, rids, name, env)
+           for name in catalogs.get_index_columns(catalog_id)],
         "date_indexes": sorted(catalogs.get_date_indexes(indexes)),
         "candidates": candidates,
     }
