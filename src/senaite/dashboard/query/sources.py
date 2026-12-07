@@ -40,6 +40,7 @@ from senaite.dashboard.query.params import NAMES
 from senaite.dashboard.query.params import NUMBER
 from senaite.dashboard.query.params import clean_trend
 from senaite.dashboard.query.params import is_number
+from senaite.dashboard.query.registry import find_dataset
 from senaite.dashboard.query.registry import get_dataset
 from senaite.dashboard.query.search import NONE
 from senaite.dashboard.query.search import build_query
@@ -59,6 +60,9 @@ MAX_ROWS = 50
 # A chart of values shows the most recent objects only, and wakes each up
 MAX_POINTS = 500
 DEFAULT_POINTS = 100
+# ... unless the catalog keeps the values: then a user of the laboratory,
+# whose roles the state settles, reads them without waking anything
+MAX_CATALOG_POINTS = 2000
 # A span is measured over the most recent objects only
 MAX_SPAN_OBJECTS = 5000
 
@@ -160,7 +164,7 @@ def get_date_field(dataset, name, env):
 
 def get_group_field(dataset, name, env):
     field = dataset.get_field(name, env)
-    if not field.groupable:
+    if not dataset.is_groupable(field):
         raise ValidationError(_("Cannot group by ${name}",
                                 mapping={"name": name}))
     return field
@@ -522,9 +526,25 @@ def get_values(dataset):
     return dataset.values
 
 
+def reads_catalog(dataset):
+    values = dataset.values
+    return values is not None and values.reads_catalog(dataset.catalog)
+
+
+def get_points_limit(params, dataset, env):
+    """How many points a tile shows: more where the catalog keeps them
+    and the user is of the laboratory, as their results need no object
+    to be woken up for the permission."""
+    most = MAX_POINTS
+    if env.is_lab and reads_catalog(dataset):
+        most = MAX_CATALOG_POINTS
+    return clamp(params.get("limit"), DEFAULT_POINTS, 1, most)
+
+
 def to_point(brain, dataset, field, env):
     """The point of an object, with where it is and where it leads."""
-    point = get_values(dataset).point(brain, env)
+    point = get_values(dataset).get_point_function(dataset.catalog)(
+        brain, env)
     date = to_iso(getattr(brain, field.index, None))
     if point is None or date is None:
         return None
@@ -577,10 +597,16 @@ class ValuesSource(DataSource):
     def cost(self, params):
         """Every point wakes an object up, which costs far more than a
         catalog search: a request may chart a few hundred, not the
-        thousands its budget of searches would allow."""
+        thousands its budget of searches would allow. Points read from
+        the catalog cost a fifth of that; a client contact, whose points
+        are checked one by one, gets no more than MAX_POINTS of them."""
         limit = params.get("limit")
         if not is_number(limit):
             limit = DEFAULT_POINTS
+        dataset = find_dataset(params.get("dataset"))
+        if dataset is not None and reads_catalog(dataset):
+            limit = clamp(limit, DEFAULT_POINTS, 1, MAX_CATALOG_POINTS)
+            return SCAN_COST + limit // 10
         return SCAN_COST + clamp(limit, DEFAULT_POINTS, 1, MAX_POINTS) // 2
 
     def __call__(self, params, env):
@@ -588,7 +614,7 @@ class ValuesSource(DataSource):
         values = get_values(dataset)
         field = get_date_field(
             dataset, params.get("date_field") or values.date_field, env)
-        limit = clamp(params.get("limit"), DEFAULT_POINTS, 1, MAX_POINTS)
+        limit = get_points_limit(params, dataset, env)
         query["sort_on"] = field.index
         query["sort_order"] = "descending"
         query["sort_limit"] = limit

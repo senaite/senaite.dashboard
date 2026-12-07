@@ -319,12 +319,29 @@ Filters
     `{field: {"min": ..., "max": ...}}`.
 
 Fields of linked objects
-    Analyses also filter by fields of their sample, which the analysis
-    catalog does not index: `samples.getSamplePointUID`,
-    `samples.getBatchUID` and `samples.getDateSampled`. Such a filter
-    searches the samples first, as the current user, and then the
-    analyses whose `getAncestorsUIDs` hold one of them; at most 10000
-    samples may match. A tile cannot group by them.
+    Analyses also filter by fields of their sample:
+    `samples.getSamplePointUID`, `samples.getBatchUID` and
+    `samples.getDateSampled`. Where the analysis catalog does not index
+    them, such a filter searches the samples first, as the current
+    user, and then the analyses whose `getAncestorsUIDs` hold one of
+    them; at most 10000 samples may match, and a tile cannot group by
+    them. Where it does (senaite.core with #3103), they are searched
+    directly, without the cap, and a tile can group by them.
+
+With or without the indexes of senaite.core #3103
+    The dashboard asks the catalog what it has, and works on both. With
+    the indexes and columns of #3103 it searches the fields of the
+    sample directly, reads the values of a chart from the catalog (up to
+    2000 points for the laboratory instead of 500), and offers the
+    fields *Out of range* and *Submitted by* with tiles on them in the
+    library. Without them those fields and tiles are not offered.
+
+    Whether a user may read a result is settled by the state of the
+    analysis where the workflow grants *View Results* in that state to
+    a role the user has on the whole site; the analysis is asked
+    otherwise: a state that acquires the permission, a role the user
+    has only locally, as a client contact, and a role without it, such
+    as a preserver.
 
 Placeholders
     `$user`, `$client`, `$now`, `$today`, `$week`,

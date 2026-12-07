@@ -37,6 +37,7 @@ from senaite.dashboard.query.fields import USER
 from senaite.dashboard.query.fields import Field
 from senaite.dashboard.query.fields import JoinedField
 from senaite.dashboard.query.search import get_index_value
+from senaite.dashboard.query.states import has_permission
 
 try:
     # senaite.core 2.7 and later
@@ -57,9 +58,11 @@ def can_view_result(brain, env):
     """Whether the user may read the result of an analysis.
 
     Seeing an analysis is not seeing its result: the workflow shows a
-    client contact the result only once it is verified.
+    client contact the result only once it is verified. A role of the
+    site that the state of the analysis grants it to settles it without
+    waking the analysis (see states.py).
     """
-    return env.can(ViewResults, api.get_object(brain))
+    return has_permission(brain, ViewResults, env)
 
 
 def get_result_format():
@@ -168,7 +171,7 @@ def analysis_point(brain, env):
     analysis = api.get_object(brain)
     if analysis.getResultType() != "numeric":
         return None
-    if not env.can(ViewResults, analysis):
+    if not can_view_result(brain, env):
         return None
     value = to_number(analysis.getResult())
     if value is None:
@@ -185,6 +188,48 @@ def analysis_point(brain, env):
         "out": is_out_of_range(analysis)[0],
         "min": low,
         "max": high,
+    }
+
+
+# The metadata of a result senaite.core keeps with #3103; where the
+# analysis catalog has them, a chart reads its points from the catalog
+RESULT_COLUMNS = ("numeric_result", "detection_limit", "results_range",
+                  "is_out_of_range")
+
+
+def get_mapping(value):
+    """A mapping of the catalog, or {} for one it never got."""
+    return value if isinstance(value, dict) else {}
+
+
+def analysis_brain_point(brain, env):
+    """An analysis as a point, read from the catalog, or None.
+
+    The same as `analysis_point`, without waking the analysis where the
+    state of the analysis tells the user may read its result. The text
+    is the result as entered, with its unit, not formatted as the
+    sample shows it, which only the analysis knows.
+    """
+    value = brain.numeric_result
+    if not isinstance(value, (int, long, float)):
+        return None
+    if not can_view_result(brain, env):
+        return None
+    limits = get_mapping(brain.results_range)
+    limit = brain.detection_limit or None
+    unit = unit_text(brain)
+    text = u"{}{}".format(limit or u"", api.safe_unicode(brain.getResult))
+    return {
+        "value": float(value),
+        "text": u"{} {}".format(text, unit) if unit else text,
+        "label": brain.getRequestID,
+        "series": brain.getKeyword,
+        "series_title": api.safe_unicode(brain.Title),
+        "unit": unit,
+        "limit": limit,
+        "out": bool(brain.is_out_of_range),
+        "min": limits.get("min"),
+        "max": limits.get("max"),
     }
 
 
@@ -305,11 +350,19 @@ ANALYSES = Dataset(
         Field("getDateReceived", _c("Date Received"), DATE),
         Field("getDueDate", _c("Due Date"), DATE),
         Field("getResultCaptureDate", _("Result captured"), DATE),
-        # Of the sample, which the analysis index does not hold: the
-        # sample point, so that a tile follows the results of one place
-        JoinedField(SAMPLES, "getSamplePointUID", SAMPLE_LINK, _("Sample")),
-        JoinedField(SAMPLES, "getBatchUID", SAMPLE_LINK, _("Sample")),
-        JoinedField(SAMPLES, "getDateSampled", SAMPLE_LINK, _("Sample")),
+        # Of the sample: searched through the samples where the analysis
+        # catalog does not index them, directly where it does (#3103)
+        JoinedField(SAMPLES, "getSamplePointUID", SAMPLE_LINK, _("Sample"),
+                    direct=True),
+        JoinedField(SAMPLES, "getBatchUID", SAMPLE_LINK, _("Sample"),
+                    direct=True),
+        JoinedField(SAMPLES, "getDateSampled", SAMPLE_LINK, _("Sample"),
+                    direct=True),
+        # Offered where senaite.core indexes them (#3103)
+        Field("is_out_of_range", _("Out of range"), BOOLEAN,
+              needs_index=True),
+        Field("getSubmittedBy", _("Submitted by"), USER, lab_only=True,
+              needs_index=True),
     ],
     columns=[
         Column("Title", _c("Analysis")),
@@ -335,7 +388,9 @@ ANALYSES = Dataset(
     facets=["getKeyword", "getClientUID", "getAnalyst"],
     sort=("getDueDate", "ascending"),
     parent=Link("samples", "UID", root_sample_uid),
-    values=Values(analysis_point, "getResultCaptureDate"),
+    values=Values(analysis_point, "getResultCaptureDate",
+                  brain_point=analysis_brain_point,
+                  columns=RESULT_COLUMNS),
 )
 
 WORKSHEETS = Dataset(

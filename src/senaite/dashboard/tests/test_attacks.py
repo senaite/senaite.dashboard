@@ -23,6 +23,8 @@ from senaite.dashboard.routes import data
 from senaite.dashboard.routes.base import check_post
 from senaite.dashboard.routes.base import parse_body
 from senaite.dashboard.tests.base import DashboardTestCase
+from senaite.dashboard.tests.test_core_indexes import add_indexes
+from senaite.dashboard.tests.test_core_indexes import drop_indexes
 from senaite.jsonapi.exceptions import BadRequestError
 from senaite.jsonapi.exceptions import ForbiddenError
 
@@ -86,6 +88,9 @@ class FilterAttackTestCase(DashboardTestCase):
                            source="list")
 
     def test_linked_objects_are_searched_as_the_user(self):
+        # Through the samples, as a site without the indexes of
+        # senaite.core #3103 does
+        drop_indexes()
         searched = []
 
         def record(dataset, query):
@@ -106,6 +111,16 @@ class FilterAttackTestCase(DashboardTestCase):
                          {"not": [search.INTERNAL_USE]})
         # No sample matched: the analyses must not match either
         self.assertEqual(query["getAncestorsUIDs"], {"query": [search.NONE]})
+
+    def test_a_field_of_the_sample_searched_directly_keeps_out_internal_use(
+            self):
+        # Directly, as a site with the indexes of senaite.core #3103 does
+        add_indexes()
+        query = search.build_query(ANALYSES, {
+            "samples.getSamplePointUID": ["x"]}, self.as_user("contact"))
+        self.assertEqual(query["getSamplePointUID"], {"query": ["x"]})
+        self.assertEqual(query["object_provides"],
+                         {"not": [search.INTERNAL_USE]})
 
 
 class BudgetAttackTestCase(DashboardTestCase):

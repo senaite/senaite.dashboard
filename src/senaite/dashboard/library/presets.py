@@ -36,6 +36,12 @@ def get_used_fields(params):
     return [name for name in names if name and isinstance(name, basestring)]
 
 
+def get_grouped_fields(params):
+    """Names of the fields a tile groups or splits by."""
+    names = [params.get("group_by"), params.get("stack_by")]
+    return [name for name in names if name and isinstance(name, basestring)]
+
+
 def is_available(preset, env):
     """Whether the user may use everything the preset asks for."""
     params = as_mapping(preset["tile"].get("params"))
@@ -45,6 +51,9 @@ def is_available(preset, env):
         dataset = get_dataset(params["dataset"], env)
         for name in get_used_fields(params):
             dataset.get_field(name, env)
+        for name in get_grouped_fields(params):
+            if not dataset.is_groupable(dataset.get_field(name, env)):
+                return False
     except ValidationError:
         return False
     return True

@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #22 Use the indexes of senaite.core #3103 where a site has them
 - #21 Test the requests an attacker would send
 - #20 Count the objects a chart of values reads against a request
 - #18 Show dates only indexed as columns, notices with a full border

@@ -21,6 +21,7 @@ from senaite.dashboard.query import custom
 from senaite.dashboard.query import timeline
 from senaite.dashboard.query.compute import describe_sources
 from senaite.dashboard.query.registry import get_datasets
+from senaite.dashboard.query.sources import MAX_CATALOG_POINTS
 from senaite.dashboard.query.sources import MAX_GROUPS
 from senaite.dashboard.query.sources import MAX_POINTS
 from senaite.dashboard.query.sources import MAX_ROWS
@@ -40,13 +41,18 @@ def get_page_data(env):
     }
 
 
-def get_limits():
-    """What the tile editor offers at most; the sources hold to it."""
+def get_limits(env):
+    """What the tile editor offers at most; the sources hold to it.
+
+    A chart whose values the catalog keeps shows more points to a user of
+    the laboratory (`catalog_points`).
+    """
     return {
         "periods": timeline.MAX_PERIODS,
         "groups": MAX_GROUPS,
         "rows": MAX_ROWS,
         "points": MAX_POINTS,
+        "catalog_points": MAX_CATALOG_POINTS if env.is_lab else MAX_POINTS,
     }
 
 
@@ -76,7 +82,7 @@ def bootstrap(env):
         "sources": describe_sources(),
         "presets": get_presets(env),
         "categories": get_categories(),
-        "limits": get_limits(),
+        "limits": get_limits(env),
         "default_trend": timeline.DEFAULT_TREND,
         "roles": get_assignable_roles() if manage else [],
     })

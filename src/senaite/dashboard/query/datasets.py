@@ -20,6 +20,7 @@ from senaite.dashboard.exceptions import ValidationError
 from senaite.dashboard.interfaces import IDashboardDataset
 from senaite.dashboard.interfaces import IDashboardDatasetExtension
 from senaite.dashboard.query.fields import STATE
+from senaite.dashboard.query.fields import is_searched_directly
 from senaite.dashboard.query.search import get_index_value
 from senaite.dashboard.query.search import get_metadata
 from senaite.dashboard.titles import display_title
@@ -128,11 +129,29 @@ class Values(object):
         it runs for the objects charted only.
     :param date_field: the date field the points are placed at, unless
         the tile names another
+    :param brain_point: function(brain, env) returning the same point
+        from the metadata of the catalog, where it has the `columns`;
+        then the objects need not be woken up, and a chart may show more
+    :param columns: the metadata columns `brain_point` reads
     """
 
-    def __init__(self, point, date_field):
+    def __init__(self, point, date_field, brain_point=None, columns=()):
         self.point = point
         self.date_field = date_field
+        self.brain_point = brain_point
+        self.columns = tuple(columns)
+
+    def reads_catalog(self, catalog_id):
+        """Whether the points come from the catalog, which keeps them."""
+        if self.brain_point is None:
+            return False
+        schema = set(api.get_tool(catalog_id).schema())
+        return all(column in schema for column in self.columns)
+
+    def get_point_function(self, catalog_id):
+        if self.reads_catalog(catalog_id):
+            return self.brain_point
+        return self.point
 
 
 class Card(object):
@@ -275,13 +294,34 @@ class Dataset(LabOnly):
     def spans(self):
         return self.collect("spans")
 
+    def get_indexes(self):
+        """The names of the indexes of the catalog of the dataset."""
+        return set(api.get_tool(self.catalog).indexes())
+
+    def offers(self, field, indexes=None):
+        """Whether the catalog has what the field needs."""
+        if not getattr(field, "needs_index", False):
+            return True
+        indexes = self.get_indexes() if indexes is None else indexes
+        return field.index in indexes
+
+    def is_groupable(self, field, indexes=None):
+        """Whether a tile may group by the field: a field of linked
+        objects only where this catalog indexes it itself."""
+        if field.groupable:
+            return True
+        indexes = self.get_indexes() if indexes is None else indexes
+        return is_searched_directly(field, indexes)
+
     def get_fields(self, env):
+        indexes = self.get_indexes()
         return [field for field in self.fields.values()
-                if field.is_available(env)]
+                if field.is_available(env) and self.offers(field, indexes)]
 
     def get_field(self, name, env):
         field = self.fields.get(name)
-        if field is None or not field.is_available(env):
+        if field is None or not field.is_available(env) \
+                or not self.offers(field):
             raise ValidationError(_("Unknown field ${name}",
                                     mapping={"name": name}))
         return field
@@ -323,8 +363,9 @@ class Dataset(LabOnly):
 
     def get_facets(self, env):
         """The fields a list in a tile can be narrowed by."""
+        indexes = self.get_indexes()
         fields = [field for field in self.get_fields(env)
-                  if field.groupable]
+                  if self.is_groupable(field, indexes)]
         if self.facets:
             return [field for field in fields if field.name in self.facets]
         return [field for field in fields if field.kind != STATE][:2]
@@ -364,19 +405,27 @@ class Dataset(LabOnly):
             return getattr(brain, self.url_column, None) or brain.getURL()
         return brain.getURL()
 
+    def describe_field(self, field, indexes):
+        description = field.describe()
+        description["groupable"] = self.is_groupable(field, indexes)
+        return description
+
     def describe(self, env):
         portal_url = api.get_url(env.portal)
+        indexes = self.get_indexes()
         return {
             "name": self.name,
             "title": display_title(self.title),
             "icon": self.icon,
             "listing": self.listing and "/".join(
                 [portal_url, self.listing]),
-            "fields": [f.describe() for f in self.get_fields(env)],
+            "fields": [self.describe_field(f, indexes)
+                       for f in self.get_fields(env)],
             "columns": [c.describe() for c in self.get_columns(env)],
             "spans": [s.describe() for s in self.spans.values()],
             "values": self.values and {
-                "date_field": self.values.date_field},
+                "date_field": self.values.date_field,
+                "reads_catalog": self.values.reads_catalog(self.catalog)},
         }
 
 
