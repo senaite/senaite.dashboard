@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #21 Test the requests an attacker would send
 - #20 Count the objects a chart of values reads against a request
 - #18 Show dates only indexed as columns, notices with a full border
 - #17 Run the examples of the extension API as a doctest
