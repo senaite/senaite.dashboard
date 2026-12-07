@@ -13,6 +13,7 @@ from senaite.dashboard.interfaces import IDashboardDataset
 from senaite.dashboard.query import builtin
 from senaite.dashboard.query import compute
 from senaite.dashboard.query import sources
+from senaite.dashboard.routes import data
 from senaite.dashboard.tests.layers import DASHBOARD_TESTING
 from zope.component import getGlobalSiteManager
 
@@ -143,3 +144,25 @@ class AnalysesTestCase(unittest.TestCase):
         self.assertEqual(builtin.to_number("12.40"), 12.4)
         self.assertIsNone(builtin.to_number("< 0.5"))
         self.assertIsNone(builtin.to_number(""))
+
+
+class BudgetTestCase(unittest.TestCase):
+    """A chart of values wakes its objects; a request charts a few
+    hundred of them, not the thousands its budget of searches allows."""
+    layer = DASHBOARD_TESTING
+
+    def cost(self, limit):
+        return compute.get_cost("values", {"limit": limit})
+
+    def test_the_cost_grows_with_the_points(self):
+        self.assertLess(self.cost(10), self.cost(100))
+        self.assertLess(self.cost(100), self.cost(500))
+
+    def test_a_limit_that_is_no_number_costs_the_default(self):
+        self.assertEqual(self.cost("all"), self.cost(None))
+        self.assertEqual(self.cost(10 ** 9), self.cost(sources.MAX_POINTS))
+
+    def test_a_request_charts_a_few_hundred_points(self):
+        budget = data.MAX_COST_PER_REQUEST
+        self.assertLessEqual(3 * self.cost(sources.MAX_POINTS), budget)
+        self.assertGreater(4 * self.cost(sources.MAX_POINTS), budget)

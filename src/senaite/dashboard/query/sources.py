@@ -575,7 +575,13 @@ class ValuesSource(DataSource):
     params = with_dataset({"date_field": NAME, "limit": NUMBER})
 
     def cost(self, params):
-        return SCAN_COST
+        """Every point wakes an object up, which costs far more than a
+        catalog search: a request may chart a few hundred, not the
+        thousands its budget of searches would allow."""
+        limit = params.get("limit")
+        if not is_number(limit):
+            limit = DEFAULT_POINTS
+        return SCAN_COST + clamp(limit, DEFAULT_POINTS, 1, MAX_POINTS) // 2
 
     def __call__(self, params, env):
         dataset, query = get_dataset_query(params, env)

@@ -26,8 +26,10 @@ function Foot({data}) {
   );
 }
 
+// A limit counts only as a number; a tile may hold anything, sent by
+// hand or saved by an older editor
 function isSet(value) {
-  return value !== null && value !== undefined;
+  return typeof value === "number" && Number.isFinite(value);
 }
 
 // The limits a tile sets itself take the place of the specification's,

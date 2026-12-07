@@ -13,6 +13,7 @@ from senaite.dashboard.interfaces import IDashboardDataset
 from senaite.dashboard.query import builtin
 from senaite.dashboard.query import compute
 from senaite.dashboard.query import search
+from senaite.dashboard.query import sources
 from senaite.dashboard.query import vocabularies
 from senaite.dashboard.tests.layers import DASHBOARD_TESTING
 from zope.component import getGlobalSiteManager
@@ -127,3 +128,18 @@ class AnalysesOfSamplesTestCase(unittest.TestCase):
     def test_answers_change_with_the_samples(self):
         self.assertEqual(builtin.ANALYSES.get_catalogs(),
                          [builtin.ANALYSIS_CATALOG, builtin.SAMPLE_CATALOG])
+
+
+class LinkedCostTestCase(unittest.TestCase):
+    """Each linked dataset searched first counts against the budget."""
+    layer = DASHBOARD_TESTING
+
+    def test_a_linked_filter_costs_a_scan(self):
+        plain = compute.get_cost("count", {"filters": {"created": {}}})
+        linked = compute.get_cost("count", {"filters": {
+            "samples.getSamplePointUID": ["x"],
+            "samples.getBatchUID": ["y"]}})
+        self.assertEqual(linked - plain, sources.SCAN_COST)
+
+    def test_filters_that_are_no_mapping_cost_nothing_more(self):
+        self.assertEqual(compute.get_cost("count", {"filters": "x"}), 1)
