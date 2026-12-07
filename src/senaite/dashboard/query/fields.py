@@ -76,6 +76,57 @@ class Field(LabOnly):
         }
 
 
+class JoinedField(Field):
+    """A field of the objects another dataset holds, that the objects of
+    this one are linked to: the sample point of the sample of an
+    analysis.
+
+    A tile filters by it in two searches: the linked objects that match
+    the filter first, as the current user, then the objects of this
+    dataset linked to one of them. It cannot group by it, which would
+    need the linked object of every object counted.
+
+    :param dataset: the linked `Dataset`
+    :param index: the index of the field in the linked dataset
+    :param via: the index of this dataset holding the UIDs of the
+        linked objects, e.g. `getAncestorsUIDs` of an analysis
+    :param group: what the linked objects are called, shown next to the
+        title of the field
+    """
+
+    def __init__(self, dataset, index, via, group):
+        field = dataset.fields[index]
+        super(JoinedField, self).__init__(
+            index, field.title, field.kind, portal_type=field.portal_type,
+            groupable=False, lab_only=field.lab_only,
+            choices=field.choices)
+        self.dataset = dataset
+        self.via = via
+        self.group = group
+
+    @property
+    def linked_field(self):
+        """The field of the linked dataset, add-ons' extensions included."""
+        return self.dataset.fields[self.index]
+
+    @property
+    def name(self):
+        return "{}.{}".format(self.dataset.name, self.index)
+
+    def is_available(self, env):
+        return (super(JoinedField, self).is_available(env)
+                and self.dataset.is_available(env))
+
+    def describe(self):
+        description = super(JoinedField, self).describe()
+        description["group"] = display_title(self.group)
+        return description
+
+
+def is_joined(field):
+    return isinstance(field, JoinedField)
+
+
 def to_list(value):
     """Return the value as a list of its non-empty items."""
     if not isinstance(value, (list, tuple)):

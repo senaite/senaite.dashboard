@@ -52,14 +52,18 @@ def describe_sources():
 def get_data_version(dataset_name):
     """What changes when the answers on a dataset may change.
 
-    The change counter of its catalog, and the version of a dataset
-    defined in the browser, which a manager may change at any time.
+    The change counters of its catalogs, that of the objects its
+    fields link to among them, and the version of a dataset defined in
+    the browser, which a manager may change at any time.
     """
     dataset = find_dataset(dataset_name)
     if dataset is None:
         return None
-    counter = api.get_tool(dataset.catalog).getCounter()
-    return counter, getattr(dataset, "version", None)
+    get_catalogs = getattr(dataset, "get_catalogs", None)
+    catalogs = get_catalogs() if get_catalogs else [dataset.catalog]
+    counters = tuple(api.get_tool(catalog).getCounter()
+                     for catalog in catalogs)
+    return counters, getattr(dataset, "version", None)
 
 
 def get_security_key(env):

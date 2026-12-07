@@ -33,6 +33,7 @@ from senaite.dashboard.query.fields import STATE
 from senaite.dashboard.query.fields import TEXT
 from senaite.dashboard.query.fields import USER
 from senaite.dashboard.query.fields import Field
+from senaite.dashboard.query.fields import JoinedField
 from senaite.dashboard.query.search import get_index_value
 
 try:
@@ -213,6 +214,10 @@ SAMPLES = Dataset(
     drill_view="samples/dashboard-samples",
 )
 
+# The index of an analysis that holds the UIDs of its sample, of the
+# sample a partition belongs to
+SAMPLE_LINK = "getAncestorsUIDs"
+
 ANALYSES = Dataset(
     name="analyses",
     title=_("Analyses"),
@@ -243,6 +248,11 @@ ANALYSES = Dataset(
         Field("getDateReceived", _c("Date Received"), DATE),
         Field("getDueDate", _c("Due Date"), DATE),
         Field("getResultCaptureDate", _("Result captured"), DATE),
+        # Of the sample, which the analysis index does not hold: the
+        # sample point, so that a tile follows the results of one place
+        JoinedField(SAMPLES, "getSamplePointUID", SAMPLE_LINK, _("Sample")),
+        JoinedField(SAMPLES, "getBatchUID", SAMPLE_LINK, _("Sample")),
+        JoinedField(SAMPLES, "getDateSampled", SAMPLE_LINK, _("Sample")),
     ],
     columns=[
         Column("Title", _c("Analysis")),

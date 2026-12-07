@@ -16,8 +16,10 @@ from collections import Counter
 from bika.lims import api
 from bika.lims.interfaces import IInternalUse
 from senaite.core.permissions import ViewRetractedAnalyses
+from senaite.core.i18n import translate
 from senaite.dashboard import messagefactory as _
 from senaite.dashboard.exceptions import ValidationError
+from senaite.dashboard.query.fields import is_joined
 from senaite.dashboard.query.fields import to_list
 from senaite.dashboard.query.fields import to_query
 from senaite.dashboard.query.variables import UNSET
@@ -31,6 +33,10 @@ INTERNAL_USE = IInternalUse.__identifier__
 
 # State of an analysis that was retracted and tested again
 RETRACTED = "retracted"
+
+# A filter on linked objects may match at most this many of them; their
+# UIDs become one query of the objects linked to them
+MAX_LINKED = 10000
 
 
 def exclude_value(query, index, value):
@@ -75,20 +81,75 @@ def restrict(query, dataset, env):
     return query
 
 
+def split_filters(dataset, filters, env):
+    """The filters on own fields, and those on linked objects.
+
+    :returns: ({field: value}, {(linked dataset, via): {name: value}})
+    """
+    own = {}
+    linked = {}
+    for name, value in filters.items():
+        field = dataset.get_field(name, env)
+        if not is_joined(field):
+            own[field] = value
+            continue
+        key = (field.dataset, field.via)
+        linked.setdefault(key, {})[field.index] = value
+    return own, linked
+
+
+def any_applies(dataset, filters, env):
+    """Whether one of the filters narrows the search at all.
+
+    A filter on `$client` does not for a user of the laboratory, and
+    linked objects searched without a filter would be all of them.
+    """
+    for name, value in filters.items():
+        field = dataset.get_field(name, env)
+        if to_query(field, resolve(value, env)) is not UNSET:
+            return True
+    return False
+
+
+def linked_uids(dataset, filters, env):
+    """The UIDs of the objects of a dataset matching the filters.
+
+    :raises ValidationError: when more match than one query can take
+    """
+    results = search(dataset, build_query(dataset, filters, env))
+    if len(results) > MAX_LINKED:
+        raise ValidationError(_(
+            "More than ${count} ${dataset} match the filters; narrow "
+            "them down",
+            mapping={"count": MAX_LINKED,
+                     "dataset": translate(dataset.title)}))
+    return [brain.UID for brain in results]
+
+
 def build_query(dataset, filters, env):
     """Return the catalog query for the filters of a tile.
 
-    :param filters: {index: value}, values may hold placeholders
+    A filter on a field of linked objects (see `JoinedField`) becomes a
+    search of those objects first; the query then asks for the objects
+    linked to the ones found.
+
+    :param filters: {name: value}, values may hold placeholders
     """
     if filters and not isinstance(filters, dict):
         raise ValidationError(_("Filters must be a mapping"))
     query = dict(dataset.base_query)
     query["portal_type"] = dataset.portal_type
-    for name, value in (filters or {}).items():
-        field = dataset.get_field(name, env)
+    own, linked = split_filters(dataset, filters or {}, env)
+    for field, value in own.items():
         index_query = to_query(field, resolve(value, env))
         if index_query is not UNSET:
             query[field.index] = index_query
+    for (other, via), other_filters in linked.items():
+        if not any_applies(other, other_filters, env):
+            continue
+        uids = linked_uids(other, other_filters, env)
+        # Nothing linked matches: the query must match nothing either
+        query[via] = {"query": uids or [NONE]}
     return restrict(query, dataset, env)
 
 

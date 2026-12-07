@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-24 20:43+0000\n"
+"POT-Creation-Date: 2026-12-07 22:12+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -69,7 +69,7 @@ msgstr ""
 msgid "A dataset needs a title"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:89
+#: senaite/dashboard/query/fields.py:140
 msgid "A date filter needs a min or a max"
 msgstr ""
 
@@ -81,7 +81,7 @@ msgstr ""
 msgid "A field needs an index"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:114
+#: senaite/dashboard/query/fields.py:165
 msgid "A filter takes at most ${count} values"
 msgstr ""
 
@@ -117,7 +117,7 @@ msgstr ""
 msgid "A title has too many languages"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:126
+#: senaite/dashboard/query/fields.py:177
 msgid "A yes or no filter needs true or false"
 msgstr ""
 
@@ -171,7 +171,7 @@ msgid "An empty dashboard"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:31
-#: senaite/dashboard/query/builtin.py:168
+#: senaite/dashboard/query/builtin.py:189
 msgid "Analyses"
 msgstr ""
 
@@ -319,7 +319,7 @@ msgstr ""
 msgid "Create"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:266
+#: senaite/dashboard/query/builtin.py:296
 msgid "Created"
 msgstr ""
 
@@ -463,11 +463,11 @@ msgstr ""
 msgid "Fields"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:155
+#: senaite/dashboard/query/fields.py:206
 msgid "Fields of kind ${kind} cannot be shown"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:117
+#: senaite/dashboard/query/fields.py:168
 msgid "Filter values must be text"
 msgstr ""
 
@@ -475,7 +475,7 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
-#: senaite/dashboard/query/search.py:84
+#: senaite/dashboard/query/search.py:139
 msgid "Filters must be a mapping"
 msgstr ""
 
@@ -674,6 +674,10 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
+#: senaite/dashboard/query/search.py:121
+msgid "More than ${count} ${dataset} match the filters; narrow them down"
+msgstr ""
+
 #: senaite/dashboard/library/builtin.py:193
 msgid "My analyses due next"
 msgstr ""
@@ -739,7 +743,7 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:97
+#: senaite/dashboard/query/fields.py:148
 msgid "Not a date: ${value}"
 msgstr ""
 
@@ -889,7 +893,7 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:220
+#: senaite/dashboard/query/builtin.py:245
 msgid "Point of capture"
 msgstr ""
 
@@ -921,11 +925,11 @@ msgstr ""
 msgid "Quick links"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:152
+#: senaite/dashboard/query/builtin.py:173
 msgid "Received"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:151
+#: senaite/dashboard/query/builtin.py:172
 msgid "Received by"
 msgstr ""
 
@@ -941,11 +945,11 @@ msgstr ""
 msgid "Received samples, the earliest due date first"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:179
+#: senaite/dashboard/query/builtin.py:200
 msgid "Received to published"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:243
+#: senaite/dashboard/query/builtin.py:273
 msgid "Received to result"
 msgstr ""
 
@@ -969,11 +973,11 @@ msgstr ""
 msgid "Refreshing"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:153
+#: senaite/dashboard/query/builtin.py:174
 msgid "Registered"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:150
+#: senaite/dashboard/query/builtin.py:171
 msgid "Registered by"
 msgstr ""
 
@@ -1021,11 +1025,11 @@ msgstr ""
 msgid "Restore default dashboards"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:225
+#: senaite/dashboard/query/builtin.py:250
 msgid "Result captured"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:233
+#: senaite/dashboard/query/builtin.py:263
 msgid "Result with unit"
 msgstr ""
 
@@ -1061,7 +1065,11 @@ msgstr ""
 msgid "SENAITE DASHBOARD (uninstall)"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:181
+#: senaite/dashboard/query/builtin.py:253
+msgid "Sample"
+msgstr ""
+
+#: senaite/dashboard/query/builtin.py:202
 msgid "Sampled to received"
 msgstr ""
 
@@ -1070,7 +1078,7 @@ msgid "Samplers"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:30
-#: senaite/dashboard/query/builtin.py:130
+#: senaite/dashboard/query/builtin.py:151
 msgid "Samples"
 msgstr ""
 
@@ -1411,7 +1419,7 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:177
+#: senaite/dashboard/query/builtin.py:198
 msgid "Turnaround (received to verified)"
 msgstr ""
 
@@ -1451,7 +1459,7 @@ msgstr ""
 msgid "Unknown interval ${name}"
 msgstr ""
 
-#: senaite/dashboard/query/datasets.py:314
+#: senaite/dashboard/query/datasets.py:324
 msgid "Unknown span ${name}"
 msgstr ""
 
@@ -1507,7 +1515,7 @@ msgstr ""
 msgid "What a tile may filter and group by. Fields only for the laboratory are not offered to client contacts."
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:269
+#: senaite/dashboard/query/builtin.py:299
 msgid "Worksheet"
 msgstr ""
 

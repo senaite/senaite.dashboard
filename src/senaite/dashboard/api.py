@@ -43,6 +43,7 @@ from senaite.dashboard.query.fields import STATE  # noqa: F401
 from senaite.dashboard.query.fields import TEXT  # noqa: F401
 from senaite.dashboard.query.fields import USER  # noqa: F401
 from senaite.dashboard.query.fields import Field  # noqa: F401
+from senaite.dashboard.query.fields import JoinedField  # noqa: F401
 from senaite.dashboard.query.params import MAPPING  # noqa: F401
 from senaite.dashboard.query.params import NAME  # noqa: F401
 from senaite.dashboard.query.params import NAMES  # noqa: F401
