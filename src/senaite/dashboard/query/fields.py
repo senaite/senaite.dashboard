@@ -41,10 +41,13 @@ class Field(LabOnly):
     :param lab_only: hide the field from users outside the laboratory
     :param choices: for choices, the values and their titles (message
         ids) in the order they are offered and grouped in
+    :param needs_index: offer the field only where the catalog has the
+        index, for an index a version of senaite.core may not have yet
     """
 
     def __init__(self, index, title, kind, portal_type=None,
-                 groupable=True, lab_only=False, choices=()):
+                 groupable=True, lab_only=False, choices=(),
+                 needs_index=False):
         self.index = index
         self.title = title
         self.kind = kind
@@ -52,6 +55,7 @@ class Field(LabOnly):
         self.groupable = groupable and kind != DATE
         self.lab_only = lab_only
         self.choices = list(choices)
+        self.needs_index = needs_index
 
     @property
     def name(self):
@@ -92,9 +96,13 @@ class JoinedField(Field):
         linked objects, e.g. `getAncestorsUIDs` of an analysis
     :param group: what the linked objects are called, shown next to the
         title of the field
+    :param direct: whether this dataset's catalog may index the field
+        itself, under the same name (the analyses of senaite.core with
+        #3103); where it does, the field is searched there in one search
+        and can be grouped by
     """
 
-    def __init__(self, dataset, index, via, group):
+    def __init__(self, dataset, index, via, group, direct=False):
         field = dataset.fields[index]
         super(JoinedField, self).__init__(
             index, field.title, field.kind, portal_type=field.portal_type,
@@ -103,6 +111,7 @@ class JoinedField(Field):
         self.dataset = dataset
         self.via = via
         self.group = group
+        self.direct = direct
 
     @property
     def linked_field(self):
@@ -125,6 +134,12 @@ class JoinedField(Field):
 
 def is_joined(field):
     return isinstance(field, JoinedField)
+
+
+def is_searched_directly(field, indexes):
+    """Whether a field of linked objects is in the given indexes of the
+    dataset itself, so that it needs no search of the linked objects."""
+    return is_joined(field) and field.direct and field.index in indexes
 
 
 def to_list(value):

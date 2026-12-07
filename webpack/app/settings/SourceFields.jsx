@@ -160,7 +160,9 @@ function ValuesFields({params, setParam, dataset, dateFields, limits}) {
                 onChange={(value) => setParam({date_field: value})}/>
       </Field>
       <LimitField params={params} setParam={setParam}
-                  max={limits.points} fallback={DEFAULT_POINTS}/>
+                  max={dataset.values.reads_catalog
+                    ? limits.catalog_points : limits.points}
+                  fallback={DEFAULT_POINTS}/>
     </>
   );
 }

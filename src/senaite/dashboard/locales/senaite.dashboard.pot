@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-07 22:24+0000\n"
+"POT-Creation-Date: 2026-12-07 23:43+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,19 +17,19 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: senaite.dashboard\n"
 
-#: senaite/dashboard/query/sources.py:519
+#: senaite/dashboard/query/sources.py:523
 msgid "${dataset} have no values to chart"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:88
+#: senaite/dashboard/query/custom.py:91
 msgid "${name} cannot be a field of kind ${kind}"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:156
+#: senaite/dashboard/query/sources.py:160
 msgid "${name} is not a date"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:94
+#: senaite/dashboard/query/custom.py:97
 msgid "${name} needs the type it points to"
 msgstr ""
 
@@ -41,11 +41,11 @@ msgstr ""
 msgid "90% within"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:107
+#: senaite/dashboard/query/custom.py:110
 msgid "A column must be a mapping"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:108
+#: senaite/dashboard/query/custom.py:111
 msgid "A column needs a name"
 msgstr ""
 
@@ -65,43 +65,43 @@ msgstr ""
 msgid "A dataset cannot be made of ${type}"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:160
+#: senaite/dashboard/query/custom.py:163
 msgid "A dataset must be a mapping"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:169
+#: senaite/dashboard/query/custom.py:173
 msgid "A dataset needs a title"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:140
+#: senaite/dashboard/query/fields.py:155
 msgid "A date filter needs a min or a max"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:80
+#: senaite/dashboard/query/custom.py:83
 msgid "A field must be a mapping"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:81
+#: senaite/dashboard/query/custom.py:84
 msgid "A field needs an index"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:165
+#: senaite/dashboard/query/fields.py:180
 msgid "A filter takes at most ${count} values"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:132
+#: senaite/dashboard/query/custom.py:135
 msgid "A span must be a mapping"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:133
+#: senaite/dashboard/query/custom.py:136
 msgid "A span needs a title"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:137
+#: senaite/dashboard/query/custom.py:140
 msgid "A span needs two dates of the type"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:232
+#: senaite/dashboard/library/builtin.py:249
 msgid "A text of your own, e.g. a notice for the team"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgstr ""
 msgid "A title has too many languages"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:177
+#: senaite/dashboard/query/fields.py:192
 msgid "A yes or no filter needs true or false"
 msgstr ""
 
@@ -175,7 +175,7 @@ msgid "An empty dashboard"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:31
-#: senaite/dashboard/query/builtin.py:246
+#: senaite/dashboard/query/builtin.py:291
 msgid "Analyses"
 msgstr ""
 
@@ -223,7 +223,7 @@ msgstr ""
 msgid "Arrow keys move the tile, with Shift they resize it"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:145
+#: senaite/dashboard/query/custom.py:148
 msgid "At most ${count} entries"
 msgstr ""
 
@@ -263,7 +263,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:164
+#: senaite/dashboard/query/sources.py:168
 msgid "Cannot group by ${name}"
 msgstr ""
 
@@ -279,7 +279,7 @@ msgstr ""
 msgid "Changes from another site are refused"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:223
+#: senaite/dashboard/library/builtin.py:240
 msgid "Choose yourself what the tile shows and how"
 msgstr ""
 
@@ -315,7 +315,7 @@ msgstr ""
 msgid "Configurable dashboards for SENAITE"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:356
+#: senaite/dashboard/query/sources.py:360
 msgid "Count"
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Create"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:354
+#: senaite/dashboard/query/builtin.py:409
 msgid "Created"
 msgstr ""
 
@@ -439,7 +439,7 @@ msgstr ""
 msgid "Due next"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:495
+#: senaite/dashboard/query/sources.py:499
 msgid "Duration"
 msgstr ""
 
@@ -471,11 +471,11 @@ msgstr ""
 msgid "Fields"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:206
+#: senaite/dashboard/query/fields.py:221
 msgid "Fields of kind ${kind} cannot be shown"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:168
+#: senaite/dashboard/query/fields.py:183
 msgid "Filter values must be text"
 msgstr ""
 
@@ -483,7 +483,7 @@ msgstr ""
 msgid "Filters"
 msgstr ""
 
-#: senaite/dashboard/query/search.py:139
+#: senaite/dashboard/query/search.py:141
 msgid "Filters must be a mapping"
 msgstr ""
 
@@ -523,7 +523,7 @@ msgstr ""
 msgid "Green"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:395
+#: senaite/dashboard/query/sources.py:399
 msgid "Group"
 msgstr ""
 
@@ -625,7 +625,7 @@ msgstr ""
 msgid "Links"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:456
+#: senaite/dashboard/query/sources.py:460
 msgid "List"
 msgstr ""
 
@@ -686,11 +686,11 @@ msgstr ""
 msgid "More actions"
 msgstr ""
 
-#: senaite/dashboard/query/search.py:121
+#: senaite/dashboard/query/search.py:123
 msgid "More than ${count} ${dataset} match the filters; narrow them down"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:193
+#: senaite/dashboard/library/builtin.py:210
 msgid "My analyses due next"
 msgstr ""
 
@@ -702,7 +702,7 @@ msgstr ""
 msgid "My client"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:192
+#: senaite/dashboard/library/builtin.py:209
 msgid "My open analyses, the earliest due date first"
 msgstr ""
 
@@ -710,7 +710,7 @@ msgstr ""
 msgid "My work"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:210
+#: senaite/dashboard/library/builtin.py:227
 msgid "My worksheets"
 msgstr ""
 
@@ -722,7 +722,7 @@ msgstr ""
 msgid "New dataset"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:224
+#: senaite/dashboard/library/builtin.py:241
 msgid "New tile"
 msgstr ""
 
@@ -759,11 +759,11 @@ msgstr ""
 msgid "None"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:148
+#: senaite/dashboard/query/fields.py:163
 msgid "Not a date: ${value}"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:193
+#: senaite/dashboard/query/sources.py:197
 msgid "Not assigned"
 msgstr ""
 
@@ -775,11 +775,11 @@ msgstr ""
 msgid "Not saved"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:193
+#: senaite/dashboard/query/sources.py:197
 msgid "Not set"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:234
+#: senaite/dashboard/library/builtin.py:251
 #: senaite/dashboard/strings.py:274
 msgid "Note"
 msgstr ""
@@ -824,12 +824,20 @@ msgstr ""
 msgid "Open analyses by instrument"
 msgstr ""
 
+#: senaite/dashboard/library/builtin.py:199
+msgid "Open analyses by sample point"
+msgstr ""
+
 #: senaite/dashboard/library/builtin.py:167
 msgid "Open analyses per analyst"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:177
 msgid "Open analyses per instrument"
+msgstr ""
+
+#: senaite/dashboard/library/builtin.py:198
+msgid "Open analyses per sample point"
 msgstr ""
 
 #: senaite/dashboard/strings.py:202
@@ -852,15 +860,15 @@ msgstr ""
 msgid "Open the draft"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:204
+#: senaite/dashboard/library/builtin.py:221
 msgid "Open worksheets"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:209
+#: senaite/dashboard/library/builtin.py:226
 msgid "Open worksheets assigned to me"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:215
+#: senaite/dashboard/library/builtin.py:232
 msgid "Open worksheets per analyst"
 msgstr ""
 
@@ -868,15 +876,20 @@ msgstr ""
 msgid "Orange"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:214
+#: senaite/dashboard/query/sources.py:218
 msgid "Other"
 msgstr ""
 
+#: senaite/dashboard/query/builtin.py:362
 #: senaite/dashboard/strings.py:205
 msgid "Out of range"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:423
+#: senaite/dashboard/library/builtin.py:188
+msgid "Out of range (30 days)"
+msgstr ""
+
+#: senaite/dashboard/query/sources.py:427
 #: senaite/dashboard/strings.py:270
 msgid "Over time"
 msgstr ""
@@ -913,7 +926,7 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:302
+#: senaite/dashboard/query/builtin.py:347
 msgid "Point of capture"
 msgstr ""
 
@@ -941,15 +954,15 @@ msgstr ""
 msgid "Publishers"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:228
+#: senaite/dashboard/library/builtin.py:245
 msgid "Quick links"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:230
+#: senaite/dashboard/query/builtin.py:275
 msgid "Received"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:229
+#: senaite/dashboard/query/builtin.py:274
 msgid "Received by"
 msgstr ""
 
@@ -965,11 +978,11 @@ msgstr ""
 msgid "Received samples, the earliest due date first"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:257
+#: senaite/dashboard/query/builtin.py:302
 msgid "Received to published"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:330
+#: senaite/dashboard/query/builtin.py:383
 msgid "Received to result"
 msgstr ""
 
@@ -993,11 +1006,11 @@ msgstr ""
 msgid "Refreshing"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:231
+#: senaite/dashboard/query/builtin.py:276
 msgid "Registered"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:228
+#: senaite/dashboard/query/builtin.py:273
 msgid "Registered by"
 msgstr ""
 
@@ -1045,20 +1058,24 @@ msgstr ""
 msgid "Restore default dashboards"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:307
+#: senaite/dashboard/query/builtin.py:352
 msgid "Result captured"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:320
+#: senaite/dashboard/query/builtin.py:373
 msgid "Result with unit"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:187
+#: senaite/dashboard/library/builtin.py:204
 msgid "Results captured"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:186
+#: senaite/dashboard/library/builtin.py:203
 msgid "Results captured per day, last 30 days"
+msgstr ""
+
+#: senaite/dashboard/library/builtin.py:187
+msgid "Results out of their specification, last 30 days"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:59
@@ -1077,6 +1094,10 @@ msgstr ""
 msgid "Results waiting for verification per analysis"
 msgstr ""
 
+#: senaite/dashboard/library/builtin.py:193
+msgid "Results waiting for verification per submitter"
+msgstr ""
+
 #: senaite/dashboard/configure.zcml:46
 msgid "SENAITE DASHBOARD"
 msgstr ""
@@ -1085,11 +1106,11 @@ msgstr ""
 msgid "SENAITE DASHBOARD (uninstall)"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:310
+#: senaite/dashboard/query/builtin.py:355
 msgid "Sample"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:259
+#: senaite/dashboard/query/builtin.py:304
 msgid "Sampled to received"
 msgstr ""
 
@@ -1098,7 +1119,7 @@ msgid "Samplers"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:30
-#: senaite/dashboard/query/builtin.py:208
+#: senaite/dashboard/query/builtin.py:253
 msgid "Samples"
 msgstr ""
 
@@ -1202,7 +1223,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:226
+#: senaite/dashboard/library/builtin.py:243
 msgid "Shortcuts to the pages you use most"
 msgstr ""
 
@@ -1254,6 +1275,10 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
+#: senaite/dashboard/query/builtin.py:364
+msgid "Submitted by"
+msgstr ""
+
 #: senaite/dashboard/strings.py:275
 msgid "Table"
 msgstr ""
@@ -1262,7 +1287,7 @@ msgstr ""
 msgid "Text"
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:110
+#: senaite/dashboard/query/custom.py:113
 msgid "The column ${name} cannot be shown"
 msgstr ""
 
@@ -1278,7 +1303,7 @@ msgstr ""
 msgid "The draft has changes that are not published yet. Everybody else sees this version."
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:84
+#: senaite/dashboard/query/custom.py:87
 msgid "The index ${name} cannot be used"
 msgstr ""
 
@@ -1326,7 +1351,7 @@ msgstr ""
 msgid "There are no datasets of your own yet."
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:199
+#: senaite/dashboard/query/custom.py:203
 msgid "There can be at most ${count} datasets"
 msgstr ""
 
@@ -1338,7 +1363,7 @@ msgstr ""
 msgid "There is no dashboard for you yet. Make one of your own."
 msgstr ""
 
-#: senaite/dashboard/query/custom.py:218
+#: senaite/dashboard/query/custom.py:222
 msgid "There is no dataset ${name}"
 msgstr ""
 
@@ -1430,6 +1455,10 @@ msgstr ""
 msgid "To verify by analysis"
 msgstr ""
 
+#: senaite/dashboard/library/builtin.py:194
+msgid "To verify by submitter"
+msgstr ""
+
 #: senaite/dashboard/strings.py:45
 msgid "Today"
 msgstr ""
@@ -1438,12 +1467,12 @@ msgstr ""
 msgid "Too many tiles in one request"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:257
+#: senaite/dashboard/query/sources.py:261
 #: senaite/dashboard/strings.py:267
 msgid "Total"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:255
+#: senaite/dashboard/query/builtin.py:300
 msgid "Turnaround (received to verified)"
 msgstr ""
 
@@ -1463,11 +1492,11 @@ msgstr ""
 msgid "Undo all your changes to this dashboard?"
 msgstr ""
 
-#: senaite/dashboard/query/datasets.py:296
+#: senaite/dashboard/query/datasets.py:336
 msgid "Unknown column ${name}"
 msgstr ""
 
-#: senaite/dashboard/query/compute.py:38
+#: senaite/dashboard/query/compute.py:39
 msgid "Unknown data source ${name}"
 msgstr ""
 
@@ -1475,7 +1504,7 @@ msgstr ""
 msgid "Unknown dataset ${name}"
 msgstr ""
 
-#: senaite/dashboard/query/datasets.py:285
+#: senaite/dashboard/query/datasets.py:325
 msgid "Unknown field ${name}"
 msgstr ""
 
@@ -1483,7 +1512,7 @@ msgstr ""
 msgid "Unknown interval ${name}"
 msgstr ""
 
-#: senaite/dashboard/query/datasets.py:345
+#: senaite/dashboard/query/datasets.py:386
 msgid "Unknown span ${name}"
 msgstr ""
 
@@ -1511,7 +1540,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:573
+#: senaite/dashboard/query/sources.py:593
 #: senaite/dashboard/strings.py:276
 msgid "Values"
 msgstr ""
@@ -1548,15 +1577,15 @@ msgstr ""
 msgid "What a tile may filter and group by. Fields only for the laboratory are not offered to client contacts."
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:357
+#: senaite/dashboard/query/builtin.py:412
 msgid "Worksheet"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:216
+#: senaite/dashboard/library/builtin.py:233
 msgid "Worksheets by analyst"
 msgstr ""
 
-#: senaite/dashboard/library/builtin.py:203
+#: senaite/dashboard/library/builtin.py:220
 msgid "Worksheets waiting for results"
 msgstr ""
 

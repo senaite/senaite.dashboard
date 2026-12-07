@@ -20,6 +20,7 @@ from senaite.core.i18n import translate
 from senaite.dashboard import messagefactory as _
 from senaite.dashboard.exceptions import ValidationError
 from senaite.dashboard.query.fields import is_joined
+from senaite.dashboard.query.fields import is_searched_directly
 from senaite.dashboard.query.fields import to_list
 from senaite.dashboard.query.fields import to_query
 from senaite.dashboard.query.variables import UNSET
@@ -88,9 +89,10 @@ def split_filters(dataset, filters, env):
     """
     own = {}
     linked = {}
+    indexes = dataset.get_indexes()
     for name, value in filters.items():
         field = dataset.get_field(name, env)
-        if not is_joined(field):
+        if not is_joined(field) or is_searched_directly(field, indexes):
             own[field] = value
             continue
         key = (field.dataset, field.via)
