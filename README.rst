@@ -550,6 +550,7 @@ Output      Answer                            Tile types
 `items`     numbers per value of a field      `bar`, `donut`
 `series`    numbers per period                `chart`
 `rows`      the first objects, some columns   `table`
+`points`    numbers of objects over time      `values`
 ==========  ================================  ==================
 
 A source that causes more than one catalog search says so in
