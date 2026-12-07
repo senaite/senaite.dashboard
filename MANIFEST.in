@@ -1,6 +1,6 @@
 include *.rst
 include LICENSE
 recursive-include docs *.rst *.png
-recursive-include src *.py *.zcml *.xml *.pt *.js *.css *.po *.pot
+recursive-include src *.py *.zcml *.xml *.pt *.js *.css *.po *.pot *.rst
 recursive-exclude webpack *
 global-exclude *.pyc *.mo
