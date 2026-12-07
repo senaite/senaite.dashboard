@@ -4,9 +4,20 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
-- Filter analyses by the sample point, the batch and the date sampled
-  of their sample, without an index of their own (`JoinedField`)
-
-- Initial release: dashboards per user, global dashboards with a draft
+- #15 Name the pull request of every change in the changelog
+- #14 Filter analyses by fields of their sample
+- #13 Show a result as the sample shows it
+- #12 Format dates without making a Date of them
+- #11 Keep dates and a failing level from taking the dashboard down
+- #10 List exactly the objects of a part of a tile
+- #9 Open a tile to the objects behind its numbers
+- #8 Describe the themes, the loading and the new layout of the code
+- #7 Load with three cells of the logo hexagon
+- #6 Load with the dots of the listings and keep tiles inside their space
+- #5 Refactor the dashboard for readability
+- #4 Show how far the dashboard has loaded
+- #3 Lay out the tiles without boxes, as SENAITE does
+- #2 Theme the dashboard in the SENAITE colors, light and dark
+- #1 Initial release: dashboards per user, global dashboards with a draft
   and a published version, a tile library, and datasets over the
   catalogs of SENAITE that add-ons and managers can extend
