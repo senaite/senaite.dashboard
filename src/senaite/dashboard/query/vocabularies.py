@@ -91,6 +91,11 @@ CHOICES = {
 
 
 def get_choices(field, dataset, env):
-    """Return [{value, title}] for a filter of the tile editor."""
+    """Return [{value, title}] for a filter of the tile editor.
+
+    A field of linked objects offers what the field offers there.
+    """
+    if fields.is_joined(field):
+        return get_choices(field.linked_field, field.dataset, env)
     choices = fields.get_by_kind(CHOICES, field)
     return choices(field, dataset, env)

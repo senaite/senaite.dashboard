@@ -122,8 +122,14 @@ function ValuesFilter({api, dataset, field, value, onChange, label}) {
   );
 }
 
+// The title of a field, with the objects it belongs to when they are
+// not those of the tile: "Sample · Sample Point"
+function fieldLabel(field) {
+  return field.group ? `${field.group} · ${field.title}` : field.title;
+}
+
 function FilterRow({api, dataset, field, value, onChange, onRemove}) {
-  const props = {value, onChange, label: field.title};
+  const props = {value, onChange, label: fieldLabel(field)};
   let editor;
   if (field.kind === "date") {
     editor = <DateFilter {...props}/>;
@@ -136,9 +142,9 @@ function FilterRow({api, dataset, field, value, onChange, onRemove}) {
   return (
     <div className="sd-filter">
       <div className="sd-filter-head">
-        <span className="sd-field-label">{field.title}</span>
+        <span className="sd-field-label">{fieldLabel(field)}</span>
         <button type="button" className="sd-iconbtn is-small"
-                aria-label={`${t("delete")} ${field.title}`}
+                aria-label={`${t("delete")} ${fieldLabel(field)}`}
                 onClick={onRemove}>
           <Icon name="close" size={14}/>
         </button>
@@ -198,7 +204,8 @@ export default function FilterEditor({api, dataset, filters, onChange}) {
         <Select label={t("add_filter")} value=""
                 allowEmpty={`+ ${t("add_filter")}`}
                 options={unused.map((field) => ({
-                  value: field.name, title: field.title}))}
+                  value: field.name, title: field.title,
+                  group: field.group}))}
                 onChange={(name) => {
                   const field = fields.find((item) => item.name === name);
                   if (field) {

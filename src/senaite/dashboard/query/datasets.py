@@ -308,6 +308,16 @@ class Dataset(LabOnly):
             return [field for field in fields if field.name in self.facets]
         return [field for field in fields if field.kind != STATE][:2]
 
+    def get_catalogs(self):
+        """The catalogs the answers on the dataset come from: its own,
+        and those of the objects its fields link to."""
+        catalogs = [self.catalog]
+        for field in self.fields.values():
+            other = getattr(getattr(field, "dataset", None), "catalog", None)
+            if other and other not in catalogs:
+                catalogs.append(other)
+        return catalogs
+
     def get_span(self, name):
         span = self.spans.get(name)
         if span is None:

@@ -318,6 +318,14 @@ Filters
     `{field: {"not": [values]}}`, and for dates
     `{field: {"min": ..., "max": ...}}`.
 
+Fields of linked objects
+    Analyses also filter by fields of their sample, which the analysis
+    catalog does not index: `samples.getSamplePointUID`,
+    `samples.getBatchUID` and `samples.getDateSampled`. Such a filter
+    searches the samples first, as the current user, and then the
+    analyses whose `getAncestorsUIDs` hold one of them; at most 10000
+    samples may match. A tile cannot group by them.
+
 Placeholders
     `$user`, `$client`, `$now`, `$today`, `$week`,
     `$month`, `$year`, dates with an offset such as
@@ -437,6 +445,16 @@ the tile editor offers them and grouped tiles show them in that order:
         component=".datasets.SAMPLES"
         provides="senaite.dashboard.interfaces.IDashboardDatasetExtension"
         name="my.addon.samples" />
+
+A `JoinedField` offers a field of another dataset, whose objects the
+objects of this one are linked to by an index holding their UIDs. The
+analyses of senaite.dashboard offer the sample point of their sample
+so:
+
+.. code-block:: python
+
+    api.JoinedField(SAMPLES, "getSamplePointUID", "getAncestorsUIDs",
+                    _("Sample"))
 
 A field or column of the same name as one of the dataset replaces it.
 A column with a `getter` shows a value the catalog keeps no metadata

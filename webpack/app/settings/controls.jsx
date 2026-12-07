@@ -18,7 +18,25 @@ export function Field({label, hint, group, children}) {
   );
 }
 
+function Options({options}) {
+  return options.map((option) => (
+    <option key={option.value} value={option.value}>
+      {option.title}
+    </option>
+  ));
+}
+
+// Options with a `group` are shown under it, after those without one
+function groupOptions(options) {
+  const groups = new Map();
+  options.filter((option) => option.group).forEach((option) => {
+    groups.set(option.group, (groups.get(option.group) || []).concat(option));
+  });
+  return groups;
+}
+
 export function Select({value, options, onChange, label, allowEmpty}) {
+  const groups = groupOptions(options);
   return (
     <select className="sd-input" value={value === null ||
                                        value === undefined ? "" : value}
@@ -26,10 +44,11 @@ export function Select({value, options, onChange, label, allowEmpty}) {
             onChange={(event) => onChange(event.target.value || null)}>
       {allowEmpty !== undefined ? <option value="">{allowEmpty}</option>
         : null}
-      {options.map((option) => (
-        <option key={option.value} value={option.value}>
-          {option.title}
-        </option>
+      <Options options={options.filter((option) => !option.group)}/>
+      {[...groups].map(([group, grouped]) => (
+        <optgroup key={group} label={group}>
+          <Options options={grouped}/>
+        </optgroup>
       ))}
     </select>
   );
