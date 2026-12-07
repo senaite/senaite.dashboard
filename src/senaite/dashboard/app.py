@@ -22,6 +22,7 @@ from senaite.dashboard.query import timeline
 from senaite.dashboard.query.compute import describe_sources
 from senaite.dashboard.query.registry import get_datasets
 from senaite.dashboard.query.sources import MAX_GROUPS
+from senaite.dashboard.query.sources import MAX_POINTS
 from senaite.dashboard.query.sources import MAX_ROWS
 from senaite.dashboard.strings import get_ui_strings
 
@@ -45,6 +46,7 @@ def get_limits():
         "periods": timeline.MAX_PERIODS,
         "groups": MAX_GROUPS,
         "rows": MAX_ROWS,
+        "points": MAX_POINTS,
     }
 
 

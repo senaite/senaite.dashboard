@@ -117,6 +117,24 @@ class Span(object):
         }
 
 
+class Values(object):
+    """How the objects of a dataset are measured: one number each, for a
+    chart of the values themselves rather than of counts.
+
+    :param point: function(brain, env) returning the point of an object,
+        {"value", "text", "series", "series_title", "unit", "limit",
+        "out", "min", "max"}, or None for an object without a number or
+        whose number the user may not read. It may wake the object up;
+        it runs for the objects charted only.
+    :param date_field: the date field the points are placed at, unless
+        the tile names another
+    """
+
+    def __init__(self, point, date_field):
+        self.point = point
+        self.date_field = date_field
+
+
 class Card(object):
     """How an object shows as a row when a tile is opened.
 
@@ -201,6 +219,8 @@ class Dataset(LabOnly):
     :param drill_view: the page, below the site, that lists exactly the
         objects of a part of a tile; by default a plain listing of the
         columns of the dataset
+    :param values: the `Values` a chart of numbers reads, for a dataset
+        whose objects carry one, such as the result of an analysis
     """
 
     def __init__(self, name, title, catalog, portal_type, fields,
@@ -208,7 +228,7 @@ class Dataset(LabOnly):
                  listing=None, url_column=None, icon=None,
                  lab_only=False, card=None, facts=(), facets=(),
                  sort=None, children=None, parent=None,
-                 drill_view="dashboard-objects"):
+                 drill_view="dashboard-objects", values=None):
         self.name = name
         self.title = title
         self.catalog = catalog
@@ -229,6 +249,7 @@ class Dataset(LabOnly):
         self.children = children
         self.parent = parent
         self.drill_view = drill_view
+        self.values = values
 
     def get_extensions(self):
         return [extension for name, extension
@@ -354,6 +375,8 @@ class Dataset(LabOnly):
             "fields": [f.describe() for f in self.get_fields(env)],
             "columns": [c.describe() for c in self.get_columns(env)],
             "spans": [s.describe() for s in self.spans.values()],
+            "values": self.values and {
+                "date_field": self.values.date_field},
         }
 
 

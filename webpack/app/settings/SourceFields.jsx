@@ -11,16 +11,17 @@ const INTERVALS = ["day", "week", "month"];
 // What a source takes when a tile does not say
 const DEFAULT_PERIODS = 12;
 const DEFAULT_LIMIT = 10;
+const DEFAULT_POINTS = 100;
 
 export function options(items) {
   return items.map((item) => ({value: item.name, title: item.title}));
 }
 
 // How many entries a list or a grouping shows
-function LimitField({params, setParam, max}) {
+function LimitField({params, setParam, max, fallback = DEFAULT_LIMIT}) {
   return (
     <Field label={t("limit")}>
-      <NumberInput label={t("limit")} value={params.limit || DEFAULT_LIMIT}
+      <NumberInput label={t("limit")} value={params.limit || fallback}
                    min={1} max={max}
                    onChange={(value) => setParam({limit: value})}/>
     </Field>
@@ -149,11 +150,27 @@ function SpanFields({params, setParam, dataset}) {
   );
 }
 
+// The objects charted: the most recent ones by a date
+function ValuesFields({params, setParam, dataset, dateFields, limits}) {
+  return (
+    <>
+      <Field label={t("date_field")}>
+        <Select label={t("date_field")} options={options(dateFields)}
+                value={params.date_field || dataset.values.date_field}
+                onChange={(value) => setParam({date_field: value})}/>
+      </Field>
+      <LimitField params={params} setParam={setParam}
+                  max={limits.points} fallback={DEFAULT_POINTS}/>
+    </>
+  );
+}
+
 // The fields of each source, by its name
 export default {
   count: CountFields,
   group: GroupFields,
   timeseries: SeriesFields,
   list: ListFields,
-  span: SpanFields
+  span: SpanFields,
+  values: ValuesFields
 };

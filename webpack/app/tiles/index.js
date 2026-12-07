@@ -1,6 +1,7 @@
 import ChartTile from "./ChartTile";
 import KpiTile from "./KpiTile";
 import TableTile from "./TableTile";
+import ValuesTile from "./ValuesTile";
 import {BarTile, DonutTile} from "./GroupTiles";
 import {LinksTile, NoteTile} from "./StaticTiles";
 import {registerTileType} from "./registry";
@@ -20,6 +21,10 @@ registerTileType("donut", {
 registerTileType("chart", {
   label: "type_chart", icon: "chart", component: ChartTile,
   accepts: ["series"], size: {w: 8, h: 4}
+});
+registerTileType("values", {
+  label: "type_values", icon: "chart", component: ValuesTile,
+  accepts: ["points"], size: {w: 8, h: 4}
 });
 registerTileType("table", {
   label: "type_table", icon: "table", component: TableTile,

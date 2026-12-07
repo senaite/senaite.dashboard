@@ -89,6 +89,30 @@ export function NumberInput({value, onChange, min, max, label}) {
   );
 }
 
+// A number with decimals, or nothing: "0,5" and "0.5" alike. While the
+// text is no number the value stays as it was; empty means none.
+export function DecimalInput({value, onChange, label}) {
+  const [text, setText] = useState(null);
+  const change = (event) => {
+    const typed = event.target.value;
+    setText(typed);
+    if (!typed.trim()) {
+      onChange(null);
+      return;
+    }
+    const number = Number(typed.trim().replace(",", "."));
+    if (Number.isFinite(number)) {
+      onChange(number);
+    }
+  };
+  const shown = value === null || value === undefined ? "" : String(value);
+  return (
+    <input className="sd-input is-number" type="text" inputMode="decimal"
+           value={text === null ? shown : text} aria-label={label}
+           onChange={change} onBlur={() => setText(null)}/>
+  );
+}
+
 export function TextInput({value, onChange, label, placeholder, required}) {
   return (
     <input className="sd-input" type="text" value={value || ""}

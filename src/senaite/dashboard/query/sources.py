@@ -15,6 +15,7 @@ Every search runs as the current user (see search.py).
 """
 
 from collections import Counter
+from collections import OrderedDict
 
 from bika.lims import api
 from DateTime import DateTime
@@ -55,6 +56,9 @@ TOTAL = "total"
 MAX_GROUPS = 50
 MAX_STACKS = 12
 MAX_ROWS = 50
+# A chart of values shows the most recent objects only, and wakes each up
+MAX_POINTS = 500
+DEFAULT_POINTS = 100
 # A span is measured over the most recent objects only
 MAX_SPAN_OBJECTS = 5000
 
@@ -505,3 +509,90 @@ class SpanSource(DataSource):
         hours = [span_hours(brain, span) for brain in brains]
         return summarize_hours(sorted(h for h in hours if h is not None),
                                span)
+
+
+# Values
+
+def get_values(dataset):
+    """How the objects of the dataset are measured."""
+    if dataset.values is None:
+        raise ValidationError(_("${dataset} have no values to chart",
+                                mapping={"dataset": translate(
+                                    dataset.title, to_utf8=False)}))
+    return dataset.values
+
+
+def to_point(brain, dataset, field, env):
+    """The point of an object, with where it is and where it leads."""
+    point = get_values(dataset).point(brain, env)
+    date = to_iso(getattr(brain, field.index, None))
+    if point is None or date is None:
+        return None
+    return dict(point, at=date, url=dataset.get_url(brain), uid=brain.UID)
+
+
+def common(points, key):
+    """The value all points share, or None when they differ."""
+    values = {point.get(key) for point in points}
+    return values.pop() if len(values) == 1 else None
+
+
+def to_values_series(points):
+    """The points per series, each in the order of time.
+
+    A series is one kind of measurement, e.g. one analysis; its limits
+    are those all its points share, so that a chart can draw them as a
+    band.
+    """
+    series = OrderedDict()
+    for point in points:
+        series.setdefault(point["series"], []).append(point)
+    return [{
+        "key": key,
+        "label": items[0].get("series_title") or key,
+        "unit": common(items, "unit"),
+        "min": common(items, "min"),
+        "max": common(items, "max"),
+        "points": sorted(items, key=lambda point: point["at"]),
+    } for key, items in series.items()]
+
+
+class ValuesSource(DataSource):
+    """The values of the most recent objects, e.g. the results of the
+    analyses of one parameter, placed at a date.
+
+    The objects are woken up, the newest first: to read their value, and
+    whether the user may read it at all. An object without a number, or
+    with one the user may not read, is left out.
+
+    Answer: {"total": objects found, "measured": points shown,
+    "out": points out of their range, "series": [{"key", "label",
+    "unit", "min", "max", "points": [{"at", "value", "text", "label",
+    "limit", "out", "min", "max", "url", "uid"}, ...]}, ...]}
+    """
+    title = _("Values")
+    output = "points"
+    params = with_dataset({"date_field": NAME, "limit": NUMBER})
+
+    def cost(self, params):
+        return SCAN_COST
+
+    def __call__(self, params, env):
+        dataset, query = get_dataset_query(params, env)
+        values = get_values(dataset)
+        field = get_date_field(
+            dataset, params.get("date_field") or values.date_field, env)
+        limit = clamp(params.get("limit"), DEFAULT_POINTS, 1, MAX_POINTS)
+        query["sort_on"] = field.index
+        query["sort_order"] = "descending"
+        query["sort_limit"] = limit
+        results = search(dataset, query)
+        points = [to_point(brain, dataset, field, env)
+                  for brain in results[:limit]]
+        points = [point for point in points if point is not None]
+        return {
+            "total": results.actual_result_count,
+            "measured": len(points),
+            "out": len([point for point in points if point["out"]]),
+            "series": to_values_series(points),
+        }

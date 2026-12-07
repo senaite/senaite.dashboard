@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #16 Chart the results of analyses over time, with their specification
 - #15 Name the pull request of every change in the changelog
 - #14 Filter analyses by fields of their sample
 - #13 Show a result as the sample shows it

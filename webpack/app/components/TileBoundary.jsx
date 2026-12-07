@@ -16,6 +16,13 @@ export default class TileBoundary extends React.Component {
     return {error};
   }
 
+  componentDidCatch(error, info) {
+    // The tile shows only that it failed; the console says why, for
+    // whoever looks into it
+    console.error("senaite.dashboard: a tile failed", error,
+                  info && info.componentStack);
+  }
+
   componentDidUpdate(prevProps) {
     // A changed tile, or new data for it, gets another chance
     const changed = prevProps.tile !== this.props.tile ||

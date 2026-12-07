@@ -3,10 +3,18 @@
 
 import {typesFor} from "../tiles/registry";
 
-// Datasets a source can work on; a duration needs spans
+// Datasets a source can work on: a duration needs spans, values a
+// dataset whose objects carry one
 export function datasetsFor(sourceName, context) {
-  return Object.values(context.datasets).filter((item) =>
-    sourceName !== "span" || item.spans.length);
+  return Object.values(context.datasets).filter((item) => {
+    if (sourceName === "span") {
+      return item.spans.length;
+    }
+    if (sourceName === "values") {
+      return Boolean(item.values);
+    }
+    return true;
+  });
 }
 
 // Parameters that only make sense for one dataset
