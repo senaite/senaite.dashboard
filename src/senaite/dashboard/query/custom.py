@@ -14,6 +14,8 @@ manager opens them to client contacts.
 
 import uuid
 
+from DateTime import DateTime
+
 from senaite.dashboard import messagefactory as _
 from senaite.dashboard import storage
 from senaite.dashboard.access import check_manage
@@ -29,6 +31,7 @@ from senaite.dashboard.query.datasets import COL_TEXT
 from senaite.dashboard.query.datasets import Column
 from senaite.dashboard.query.datasets import Dataset
 from senaite.dashboard.query.datasets import Span
+from senaite.dashboard.query.datasets import index_getter
 from senaite.dashboard.query.fields import Field
 from senaite.dashboard.titles import clean_title
 from senaite.dashboard.titles import slugify
@@ -163,6 +166,7 @@ def clean_definition(body):
     catalog_id = candidate["catalog"]
     indexes = catalogs.get_offered_indexes(catalog_id)
     offered = set(catalogs.get_offered_columns(catalog_id))
+    offered.update(catalogs.get_index_columns(catalog_id))
     date_indexes = catalogs.get_date_indexes(indexes)
     return {
         "title": required_title(body.get("title"),
@@ -251,11 +255,28 @@ def to_field(item):
                  lab_only=is_lab_only(item))
 
 
-def to_column(item, lab_only_indexes):
+def index_date_getter(catalog_id, index):
+    """A column getter reading a date from a DateIndex."""
+    read = index_getter(catalog_id, index)
+
+    def getter(brain):
+        value = read(brain)
+        if not isinstance(value, (int, long)):
+            return None
+        return DateTime(catalogs.index_date_text(value))
+    return getter
+
+
+def to_column(item, lab_only_indexes, index_columns=(), catalog_id=None):
     """A column; lab-only unless it is opened to client contacts, and
-    always when it shows the values of a lab-only field."""
+    always when it shows the values of a lab-only field. A column of a
+    date the catalog only indexes reads the index."""
     lab_only = is_lab_only(item) or item["name"] in lab_only_indexes
-    return Column(item["name"], item["title"], item["kind"],
+    getter = None
+    if item["name"] in index_columns:
+        getter = index_date_getter(catalog_id, item["name"])
+    kind = COL_DATE if getter else item["kind"]
+    return Column(item["name"], item["title"], kind, getter=getter,
                   lab_only=lab_only)
 
 
@@ -270,6 +291,7 @@ def to_dataset(record):
     definition saved before a name was blocked does not offer it.
     """
     lab_only_indexes = get_lab_only_indexes(record)
+    index_columns = set(catalogs.get_index_columns(record["catalog"]))
     dataset = Dataset(
         name=record["name"],
         title=record["title"],
@@ -279,7 +301,8 @@ def to_dataset(record):
         lab_only=record["lab_only"],
         fields=[to_field(item) for item in record["fields"]
                 if is_offered_field(item)],
-        columns=[to_column(item, lab_only_indexes)
+        columns=[to_column(item, lab_only_indexes, index_columns,
+                           record["catalog"])
                  for item in record["columns"] if is_offered_column(item)],
         spans=[to_span(item) for item in record["spans"]
                if is_offered_span(item)],

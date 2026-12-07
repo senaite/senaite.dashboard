@@ -152,6 +152,19 @@ def get_offered_columns(catalog_id):
                   if is_offered(name) and not is_uid_name(name))
 
 
+def get_index_columns(catalog_id):
+    """The date indexes a table may show although the catalog keeps no
+    metadata column of them, e.g. the expiry date of a reference sample.
+    Their values are read from the index, without waking the objects.
+    """
+    catalog = api.get_tool(catalog_id)
+    schema = set(catalog.schema())
+    return sorted(index.getId() for index in catalog.getIndexObjects()
+                  if index.meta_type == "DateIndex"
+                  and is_offered(index.getId())
+                  and index.getId() not in schema)
+
+
 def get_date_indexes(indexes):
     """The names of the date indexes among {name: index}."""
     return {name for name, index in indexes.items()

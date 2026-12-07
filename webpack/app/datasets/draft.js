@@ -82,11 +82,12 @@ export function toDefinition(draft) {
   };
 }
 
-// Dates a span may start from, and end at: the end must be an index,
-// for the source sorts by it
+// Dates a span may start from, and end at: both are read from the
+// metadata, so a date only the index keeps is neither; the end must be
+// an index too, for the source sorts by it
 export function spanDates(inspection) {
   const dates = inspection.columns
-    .filter((column) => column.kind === "date")
+    .filter((column) => column.kind === "date" && !column.index)
     .map((column) => column.name);
   return {
     starts: dates,
