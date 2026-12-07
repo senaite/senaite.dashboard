@@ -13,6 +13,17 @@ export function formatNumber(value) {
   }).format(value);
 }
 
+// A measured value: as many decimals as it has, up to four, never
+// compacted, since "12K" of a result says less than the result
+export function formatValue(value) {
+  if (value === null || value === undefined) {
+    return "–";
+  }
+  return new Intl.NumberFormat(getLanguage(), {
+    maximumFractionDigits: 4
+  }).format(value);
+}
+
 function formatDecimal(value, digits = 1) {
   return new Intl.NumberFormat(getLanguage(), {
     maximumFractionDigits: digits

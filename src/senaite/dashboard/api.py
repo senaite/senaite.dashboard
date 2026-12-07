@@ -32,6 +32,7 @@ from senaite.dashboard.query.datasets import Dataset  # noqa: F401
 from senaite.dashboard.query.datasets import DatasetExtension  # noqa: F401
 from senaite.dashboard.query.datasets import Link  # noqa: F401
 from senaite.dashboard.query.datasets import Span  # noqa: F401
+from senaite.dashboard.query.datasets import Values  # noqa: F401
 from senaite.dashboard.query.datasets import choice_getter  # noqa: F401
 from senaite.dashboard.query.datasets import index_getter  # noqa: F401
 from senaite.dashboard.query.fields import BOOLEAN  # noqa: F401

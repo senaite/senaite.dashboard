@@ -10,6 +10,7 @@ own the same way (see configure.zcml).
 
 from bika.lims import api
 from bika.lims import senaiteMessageFactory as _c
+from bika.lims.api.analysis import is_out_of_range
 from senaite.core.catalog import ANALYSIS_CATALOG
 from senaite.core.catalog import SAMPLE_CATALOG
 from senaite.core.catalog import WORKSHEET_CATALOG
@@ -25,6 +26,7 @@ from senaite.dashboard.query.datasets import Column
 from senaite.dashboard.query.datasets import Dataset
 from senaite.dashboard.query.datasets import Link
 from senaite.dashboard.query.datasets import Span
+from senaite.dashboard.query.datasets import Values
 from senaite.dashboard.query.fields import BOOLEAN
 from senaite.dashboard.query.fields import DATE
 from senaite.dashboard.query.fields import KEYWORD
@@ -129,6 +131,61 @@ def result_with_unit(brain):
             or not has_digit(text):
         return text
     return u"{} {}".format(text, unit)
+
+
+def to_number(value):
+    """A value as a float, or None when it is no number."""
+    if not api.is_floatable(value):
+        return None
+    return api.to_float(value)
+
+
+def detection_limit(analysis):
+    """"<" for a result below the detection limit, ">" above it."""
+    if analysis.isBelowLowerDetectionLimit():
+        return "<"
+    if analysis.isAboveUpperDetectionLimit():
+        return ">"
+    return None
+
+
+def get_range(analysis):
+    """The lower and upper limit of the specification of an analysis."""
+    results_range = analysis.getResultsRange() or {}
+    return (to_number(results_range.get("min")),
+            to_number(results_range.get("max")))
+
+
+def analysis_point(brain, env):
+    """An analysis as a point of a chart of its results, or None.
+
+    Only a numeric result is a point, and only one the user may read:
+    the analysis is woken up for the permission, and then tells its
+    specification and whether the result is out of it as well.
+    """
+    if brain.getResult in (None, ""):
+        return None
+    analysis = api.get_object(brain)
+    if analysis.getResultType() != "numeric":
+        return None
+    if not env.can(ViewResults, analysis):
+        return None
+    value = to_number(analysis.getResult())
+    if value is None:
+        return None
+    low, high = get_range(analysis)
+    return {
+        "value": value,
+        "text": result_with_unit(brain),
+        "label": brain.getRequestID,
+        "series": brain.getKeyword,
+        "series_title": api.safe_unicode(brain.Title),
+        "unit": unit_text(brain),
+        "limit": detection_limit(analysis),
+        "out": is_out_of_range(analysis)[0],
+        "min": low,
+        "max": high,
+    }
 
 
 def own_uid(brain, dataset):
@@ -278,6 +335,7 @@ ANALYSES = Dataset(
     facets=["getKeyword", "getClientUID", "getAnalyst"],
     sort=("getDueDate", "ascending"),
     parent=Link("samples", "UID", root_sample_uid),
+    values=Values(analysis_point, "getResultCaptureDate"),
 )
 
 WORKSHEETS = Dataset(

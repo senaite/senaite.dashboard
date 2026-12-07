@@ -5,3 +5,4 @@ export const SURFACE = "var(--sd-surface)";
 export const GRID = "var(--sd-chart-grid)";
 export const AXIS = "var(--sd-chart-axis)";
 export const MUTED = "var(--sd-muted)";
+export const DANGER = "var(--sd-danger)";

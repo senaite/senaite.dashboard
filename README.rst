@@ -336,11 +336,27 @@ Data sources
     `count` (a number, optionally its course over time), `group`
     (numbers per value of a field), `timeseries` (numbers per day,
     week or month, optionally split by a field), `list` (the first
-    objects with some of their columns) and `span` (how long it takes
-    between two dates, e.g. the turnaround time).
+    objects with some of their columns), `span` (how long it takes
+    between two dates, e.g. the turnaround time) and `values` (the
+    numbers of the most recent objects, e.g. the results of analyses,
+    each at its date).
 
-What the catalog cannot answer (numeric results, out of range rates,
-joins across catalogs, history) belongs in a data source of its own,
+Results over time
+    A tile of type `values` shows the results of analyses as points
+    over time, one series per analysis, with the range of their
+    specification behind them and the points out of it in red. A
+    point opens its sample. The tile may set limits of its own
+    (`options.min`, `options.max`), e.g. a discharge target that is in
+    no specification; they take the place of the specification's.
+
+    The catalog keeps the result of an analysis as text and nothing
+    of its specification, so the source wakes the analyses up, the
+    most recent first and at most 500: to read whether the user may
+    see the result at all, its number, its detection limit and its
+    range. Text results and those the user may not read are left out.
+
+What the catalog cannot answer otherwise (out of range rates over
+thousands of results, history) belongs in a data source of its own,
 for example on top of a copy of the data in a relational database.
 
 
@@ -456,6 +472,14 @@ so:
     api.JoinedField(SAMPLES, "getSamplePointUID", "getAncestorsUIDs",
                     _("Sample"))
 
+A dataset whose objects carry a number gives it `values`: a function
+returning the point of an object, or None, and the date field the
+points are placed at. The analyses do so:
+
+.. code-block:: python
+
+    values=api.Values(analysis_point, "getResultCaptureDate")
+
 A field or column of the same name as one of the dataset replaces it.
 A column with a `getter` shows a value the catalog keeps no metadata
 column for; the getter runs for the shown rows only. Two getters come
@@ -526,6 +550,7 @@ Output      Answer                            Tile types
 `items`     numbers per value of a field      `bar`, `donut`
 `series`    numbers per period                `chart`
 `rows`      the first objects, some columns   `table`
+`points`    numbers of objects over time      `values`
 ==========  ================================  ==================
 
 A source that causes more than one catalog search says so in

@@ -40,7 +40,9 @@ function isEmpty(data) {
     return !data.rows.length;
   }
   if (data.series) {
-    return !data.series.some((serie) => serie.values.some(Boolean));
+    // Counts per period have values, a chart of values has points
+    return !data.series.some((serie) => serie.points
+      ? serie.points.length : serie.values.some(Boolean));
   }
   return false;
 }

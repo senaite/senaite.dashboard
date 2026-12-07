@@ -1,7 +1,8 @@
 import React from "react";
 
 import Icon from "../components/Icon";
-import {Field, Section, Segmented, TextInput} from "./controls";
+import {DecimalInput, Field, Section, Segmented, TextInput}
+  from "./controls";
 import {NAMED} from "../colors";
 import {newTileId} from "../model";
 import {t, titleText, withText} from "../i18n";
@@ -67,6 +68,19 @@ export default function AppearanceSection({tile, update}) {
                    options={["bars", "area", "line"].map((value) => ({
                      value, title: t(`style_${value}`)}))}
                    onChange={(value) => setOption({style: value})}/>
+      </Field>);
+  }
+  if (tile.type === "values") {
+    // Limits of the tile's own, e.g. a discharge target that is in no
+    // specification; they take the place of the specification's
+    fields.push(
+      <Field key="min" label={t("lower_limit")} hint={t("limit_hint")}>
+        <DecimalInput label={t("lower_limit")} value={tile.options.min}
+                      onChange={(min) => setOption({min})}/>
+      </Field>,
+      <Field key="max" label={t("upper_limit")}>
+        <DecimalInput label={t("upper_limit")} value={tile.options.max}
+                      onChange={(max) => setOption({max})}/>
       </Field>);
   }
   if (tile.source) {
