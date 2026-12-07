@@ -17,6 +17,7 @@ from senaite.dashboard.exceptions import ValidationError
 from senaite.dashboard.interfaces import IDashboardDataSource
 from senaite.dashboard.query.params import clean_params
 from senaite.dashboard.query.registry import find_dataset
+from senaite.dashboard.query.sources import SCAN_COST
 from zope.component import getUtilitiesFor
 from zope.component import queryUtility
 
@@ -109,9 +110,20 @@ def compute(name, params, env):
     return _compute(name, params_json, params.get("dataset"), env)
 
 
+def get_linked_cost(params):
+    """What the filters on linked objects add: each linked dataset is
+    searched first, and may read thousands of objects (`JoinedField`)."""
+    filters = params.get("filters")
+    if not isinstance(filters, dict):
+        return 0
+    linked = {name.split(".", 1)[0] for name in filters
+              if isinstance(name, basestring) and "." in name}
+    return SCAN_COST * len(linked)
+
+
 def get_cost(name, params):
     """How many catalog searches a tile asks for, roughly."""
     cost = getattr(find_source(name), "cost", None)
     if cost is None or not isinstance(params, dict):
         return 1
-    return cost(params)
+    return cost(params) + get_linked_cost(params)
