@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #25 Title the reference column of controls as SENAITE does
 - #24 Keep the tabs on one line and scroll them
 - #23 Chart controls and blanks against their reference sample
 - #22 Use the indexes of senaite.core #3103 where a site has them
