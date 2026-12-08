@@ -1,6 +1,6 @@
 import React from "react";
 
-import {Field, NumberInput, Segmented, Select} from "./controls";
+import {DateInput, Field, NumberInput, Segmented, Select} from "./controls";
 import {t} from "../i18n";
 
 // The parameters each data source has, as fields of the panel. Each
@@ -150,6 +150,27 @@ function SpanFields({params, setParam, dataset}) {
   );
 }
 
+// The period whose values give a Levey-Jennings chart its mean and
+// standard deviation; without one the chart shows the specification
+function BaselineFields({params, setParam}) {
+  const baseline = params.baseline || {};
+  const change = (key, value) => {
+    const next = {...baseline, [key]: value};
+    setParam({baseline: next.min || next.max ? next : null});
+  };
+  return (
+    <Field label={t("baseline")} hint={t("baseline_hint")} group>
+      <div className="sd-range">
+        <DateInput label={t("baseline_from")} value={baseline.min}
+                   onChange={(value) => change("min", value)}/>
+        <span>{t("range_to")}</span>
+        <DateInput label={t("baseline_to")} value={baseline.max}
+                   onChange={(value) => change("max", value)}/>
+      </div>
+    </Field>
+  );
+}
+
 // The objects charted: the most recent ones by a date
 function ValuesFields({params, setParam, dataset, dateFields, limits}) {
   return (
@@ -163,6 +184,7 @@ function ValuesFields({params, setParam, dataset, dateFields, limits}) {
                   max={dataset.values.reads_catalog
                     ? limits.catalog_points : limits.points}
                   fallback={DEFAULT_POINTS}/>
+      <BaselineFields params={params} setParam={setParam}/>
     </>
   );
 }

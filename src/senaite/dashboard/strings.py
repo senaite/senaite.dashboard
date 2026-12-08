@@ -25,6 +25,12 @@ UI_STRINGS = OrderedDict([
     ("ascending", _("Oldest first")),
     ("back_to", _("Back to {title}")),
     ("back_to_dashboard", _("Back to the dashboard")),
+    ("baseline", _("Baseline")),
+    ("baseline_from", _("Baseline from")),
+    ("baseline_hint",
+     _("The values of this period give the mean and the standard deviation "
+       "of a Levey-Jennings chart")),
+    ("baseline_to", _("Baseline to")),
     ("before_now", _("Before now")),
     ("cancel", _("Cancel")),
     ("close", _("Close")),
@@ -112,6 +118,7 @@ UI_STRINGS = OrderedDict([
     ("filters", _("Filters")),
     ("for_everybody", _("Nobody selected: visible for everybody")),
     ("for_roles", _("Visible for")),
+    ("from_mean", _("From the mean")),
     ("global", _("For everybody")),
     ("good_afternoon", _("Good afternoon")),
     ("good_evening", _("Good evening")),
@@ -212,8 +219,10 @@ UI_STRINGS = OrderedDict([
     ("pick_dataset", _("Pick a dataset on the left, or make a new one.")),
     ("points_to", _("Points to")),
     ("publish", _("Publish")),
+    ("range_to", _("to")),
     ("refresh", _("Refresh")),
     ("refreshing", _("Refreshing")),
+    ("rejected_count", _("{count} rejected")),
     ("remove_from_library", _("Remove from the library")),
     ("request_failed", _("The request failed ({status})")),
     ("reset", _("Reset to default")),
@@ -226,6 +235,8 @@ UI_STRINGS = OrderedDict([
                                    "the new ones once you publish them.")),
     ("restore_defaults_hint", _("Add the default dashboards that are "
                                 "missing")),
+    ("rule_rejects", _("Rejects the run")),
+    ("rule_warns", _("Warning")),
     ("save", _("Save")),
     ("save_to_library", _("Save to library")),
     ("save_to_library_hint", _("Everybody can add the tile from the "
@@ -280,6 +291,7 @@ UI_STRINGS = OrderedDict([
     ("value_any", _("Any")),
     ("value_of", _("{label}, {date}")),
     ("view_as_user", _("Back to my view")),
+    ("warning_count", _("{count} with a warning")),
     ("week_of", _("Week of {date}")),
     ("yes", _("Yes")),
 ])

@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-08 06:38+0000\n"
+"POT-Creation-Date: 2026-12-08 07:03+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Preferred-Encodings: utf-8 latin1\n"
 "Domain: senaite.dashboard\n"
 
-#: senaite/dashboard/query/sources.py:523
+#: senaite/dashboard/query/sources.py:385
 msgid "${dataset} have no values to chart"
 msgstr ""
 
@@ -25,7 +25,7 @@ msgstr ""
 msgid "${name} cannot be a field of kind ${kind}"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:160
+#: senaite/dashboard/query/counting.py:71
 msgid "${name} is not a date"
 msgstr ""
 
@@ -33,11 +33,11 @@ msgstr ""
 msgid "${name} needs the type it points to"
 msgstr ""
 
-#: senaite/dashboard/strings.py:156
+#: senaite/dashboard/strings.py:163
 msgid "**bold**, *italic*, # heading, - list, [text](samples) for a link"
 msgstr ""
 
-#: senaite/dashboard/strings.py:207
+#: senaite/dashboard/strings.py:214
 msgid "90% within"
 msgstr ""
 
@@ -49,7 +49,7 @@ msgstr ""
 msgid "A column needs a name"
 msgstr ""
 
-#: senaite/dashboard/strings.py:252
+#: senaite/dashboard/strings.py:263
 msgid "A copy of this one"
 msgstr ""
 
@@ -73,7 +73,7 @@ msgstr ""
 msgid "A dataset needs a title"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:155
+#: senaite/dashboard/query/fields.py:160
 msgid "A date filter needs a min or a max"
 msgstr ""
 
@@ -85,7 +85,7 @@ msgstr ""
 msgid "A field needs an index"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:180
+#: senaite/dashboard/query/fields.py:185
 msgid "A filter takes at most ${count} values"
 msgstr ""
 
@@ -121,7 +121,7 @@ msgstr ""
 msgid "A title has too many languages"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:192
+#: senaite/dashboard/query/fields.py:197
 msgid "A yes or no filter needs true or false"
 msgstr ""
 
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Add"
 msgstr ""
 
-#: senaite/dashboard/strings.py:144
+#: senaite/dashboard/strings.py:151
 msgid "Add a tile"
 msgstr ""
 
@@ -145,7 +145,7 @@ msgstr ""
 msgid "Add span"
 msgstr ""
 
-#: senaite/dashboard/strings.py:227
+#: senaite/dashboard/strings.py:236
 msgid "Add the default dashboards that are missing"
 msgstr ""
 
@@ -153,7 +153,7 @@ msgstr ""
 msgid "Add tile"
 msgstr ""
 
-#: senaite/dashboard/strings.py:278
+#: senaite/dashboard/strings.py:289
 msgid "Address"
 msgstr ""
 
@@ -166,16 +166,16 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: senaite/dashboard/strings.py:185
+#: senaite/dashboard/strings.py:192
 msgid "All default dashboards are there already."
 msgstr ""
 
-#: senaite/dashboard/strings.py:251
+#: senaite/dashboard/strings.py:262
 msgid "An empty dashboard"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:31
-#: senaite/dashboard/query/builtin.py:317
+#: senaite/dashboard/query/builtin.py:106
 msgid "Analyses"
 msgstr ""
 
@@ -195,11 +195,11 @@ msgstr ""
 msgid "Analyses of the last 30 days per status"
 msgstr ""
 
-#: senaite/dashboard/env.py:17
+#: senaite/dashboard/env.py:18
 msgid "Analysts"
 msgstr ""
 
-#: senaite/dashboard/strings.py:280
+#: senaite/dashboard/strings.py:291
 msgid "Any"
 msgstr ""
 
@@ -207,19 +207,19 @@ msgstr ""
 msgid "Appearance"
 msgstr ""
 
-#: senaite/dashboard/strings.py:32
+#: senaite/dashboard/strings.py:38
 msgid "Aqua"
 msgstr ""
 
-#: senaite/dashboard/strings.py:254
+#: senaite/dashboard/strings.py:265
 msgid "Area"
 msgstr ""
 
-#: senaite/dashboard/strings.py:105
+#: senaite/dashboard/strings.py:111
 msgid "Arrange the tiles the way you like; nobody else is affected"
 msgstr ""
 
-#: senaite/dashboard/strings.py:128
+#: senaite/dashboard/strings.py:135
 msgid "Arrow keys move the tile, with Shift they resize it"
 msgstr ""
 
@@ -231,7 +231,7 @@ msgstr ""
 msgid "Average time from reception to verification, last 90 days"
 msgstr ""
 
-#: senaite/dashboard/strings.py:282
+#: senaite/dashboard/strings.py:293
 msgid "Back to my view"
 msgstr ""
 
@@ -243,11 +243,23 @@ msgstr ""
 msgid "Back to {title}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:267
+#: senaite/dashboard/strings.py:278
 msgid "Bars"
 msgstr ""
 
 #: senaite/dashboard/strings.py:28
+msgid "Baseline"
+msgstr ""
+
+#: senaite/dashboard/strings.py:29
+msgid "Baseline from"
+msgstr ""
+
+#: senaite/dashboard/strings.py:33
+msgid "Baseline to"
+msgstr ""
+
+#: senaite/dashboard/strings.py:34
 msgid "Before now"
 msgstr ""
 
@@ -255,23 +267,23 @@ msgstr ""
 msgid "Between 1 and ${max} periods"
 msgstr ""
 
-#: senaite/dashboard/strings.py:33
+#: senaite/dashboard/strings.py:39
 msgid "Blue"
 msgstr ""
 
-#: senaite/dashboard/strings.py:29
+#: senaite/dashboard/strings.py:35
 msgid "Cancel"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:168
+#: senaite/dashboard/query/counting.py:80
 msgid "Cannot group by ${name}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:101
+#: senaite/dashboard/strings.py:107
 msgid "Change the dashboard every user starts from"
 msgstr ""
 
-#: senaite/dashboard/strings.py:189
+#: senaite/dashboard/strings.py:196
 msgid "Changes discarded. The draft is the published version again."
 msgstr ""
 
@@ -283,31 +295,31 @@ msgstr ""
 msgid "Choose yourself what the tile shows and how"
 msgstr ""
 
-#: senaite/dashboard/env.py:24
+#: senaite/dashboard/env.py:25
 msgid "Client contacts"
 msgstr ""
 
-#: senaite/dashboard/strings.py:163
+#: senaite/dashboard/strings.py:170
 msgid "Client contacts see their own client, the laboratory sees all"
 msgstr ""
 
-#: senaite/dashboard/strings.py:30
+#: senaite/dashboard/strings.py:36
 msgid "Close"
 msgstr ""
 
-#: senaite/dashboard/strings.py:31
+#: senaite/dashboard/strings.py:37
 msgid "Color"
 msgstr ""
 
-#: senaite/dashboard/strings.py:41
+#: senaite/dashboard/strings.py:47
 msgid "Column"
 msgstr ""
 
-#: senaite/dashboard/strings.py:42
+#: senaite/dashboard/strings.py:48
 msgid "Columns"
 msgstr ""
 
-#: senaite/dashboard/strings.py:55
+#: senaite/dashboard/strings.py:61
 msgid "Columns of tables"
 msgstr ""
 
@@ -315,119 +327,119 @@ msgstr ""
 msgid "Configurable dashboards for SENAITE"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:360
+#: senaite/dashboard/query/sources.py:224
 msgid "Count"
 msgstr ""
 
-#: senaite/dashboard/strings.py:43
+#: senaite/dashboard/strings.py:49
 msgid "Create"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:468
+#: senaite/dashboard/query/builtin.py:255
 msgid "Created"
 msgstr ""
 
-#: senaite/dashboard/strings.py:48
+#: senaite/dashboard/strings.py:54
 msgid "Custom"
 msgstr ""
 
-#: senaite/dashboard/strings.py:49
+#: senaite/dashboard/strings.py:55
 msgid "Customize"
 msgstr ""
 
-#: senaite/dashboard/strings.py:104
+#: senaite/dashboard/strings.py:110
 msgid "Customize for me"
 msgstr ""
 
-#: senaite/dashboard/strings.py:50
+#: senaite/dashboard/strings.py:56
 msgid "Customized for you"
 msgstr ""
 
-#: senaite/dashboard/strings.py:124
+#: senaite/dashboard/strings.py:131
 msgid "Daily"
 msgstr ""
 
-#: senaite/dashboard/strings.py:52
+#: senaite/dashboard/strings.py:58
 msgid "Dashboards"
 msgstr ""
 
-#: senaite/dashboard/strings.py:53
+#: senaite/dashboard/strings.py:59
 msgid "Data"
 msgstr ""
 
-#: senaite/dashboard/strings.py:63
+#: senaite/dashboard/strings.py:69
 msgid "Dataset"
 msgstr ""
 
-#: senaite/dashboard/strings.py:183
+#: senaite/dashboard/strings.py:190
 msgid "Dataset deleted"
 msgstr ""
 
-#: senaite/dashboard/strings.py:78
+#: senaite/dashboard/strings.py:84
 msgid "Datasets"
 msgstr ""
 
-#: senaite/dashboard/strings.py:81
+#: senaite/dashboard/strings.py:87
 msgid "Date"
 msgstr ""
 
-#: senaite/dashboard/strings.py:187
+#: senaite/dashboard/strings.py:194
 msgid "Default dashboards added as drafts. Publish them to show them to users."
 msgstr ""
 
-#: senaite/dashboard/strings.py:223
+#: senaite/dashboard/strings.py:232
 msgid "Default dashboards that are missing are added as drafts. Dashboards that are there stay as they are. Users see the new ones once you publish them."
 msgstr ""
 
-#: senaite/dashboard/strings.py:83
+#: senaite/dashboard/strings.py:89
 msgid "Delete"
 msgstr ""
 
-#: senaite/dashboard/strings.py:85
+#: senaite/dashboard/strings.py:91
 msgid "Delete dashboard"
 msgstr ""
 
-#: senaite/dashboard/strings.py:86
+#: senaite/dashboard/strings.py:92
 msgid "Delete dataset"
 msgstr ""
 
-#: senaite/dashboard/strings.py:84
+#: senaite/dashboard/strings.py:90
 msgid "Delete this dashboard? This cannot be undone."
 msgstr ""
 
-#: senaite/dashboard/strings.py:90
+#: senaite/dashboard/strings.py:96
 msgid "Description"
 msgstr ""
 
-#: senaite/dashboard/strings.py:92
+#: senaite/dashboard/strings.py:98
 msgid "Discard changes"
 msgstr ""
 
-#: senaite/dashboard/strings.py:91
+#: senaite/dashboard/strings.py:97
 msgid "Discard the unsaved changes?"
 msgstr ""
 
-#: senaite/dashboard/strings.py:264
+#: senaite/dashboard/strings.py:275
 msgid "Display"
 msgstr ""
 
-#: senaite/dashboard/strings.py:93
+#: senaite/dashboard/strings.py:99
 msgid "Done"
 msgstr ""
 
-#: senaite/dashboard/strings.py:269
+#: senaite/dashboard/strings.py:280
 msgid "Donut"
 msgstr ""
 
-#: senaite/dashboard/strings.py:94
+#: senaite/dashboard/strings.py:100
 msgid "Draft"
 msgstr ""
 
-#: senaite/dashboard/strings.py:102
+#: senaite/dashboard/strings.py:108
 msgid "Drag tiles by their title to move them, drag the corner to resize. Changes are saved automatically."
 msgstr ""
 
-#: senaite/dashboard/strings.py:148
+#: senaite/dashboard/strings.py:155
 msgid "Drawn and checked instead of the specification"
 msgstr ""
 
@@ -435,67 +447,67 @@ msgstr ""
 msgid "Due next"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:499
+#: senaite/dashboard/query/sources.py:361
 msgid "Duration"
 msgstr ""
 
-#: senaite/dashboard/strings.py:236
+#: senaite/dashboard/strings.py:247
 msgid "Earlier dashboards"
 msgstr ""
 
-#: senaite/dashboard/strings.py:100
+#: senaite/dashboard/strings.py:106
 msgid "Edit for everybody"
 msgstr ""
 
-#: senaite/dashboard/strings.py:147
+#: senaite/dashboard/strings.py:154
 msgid "Entries"
 msgstr ""
 
-#: senaite/dashboard/strings.py:231
+#: senaite/dashboard/strings.py:242
 msgid "Everybody can add the tile from the library afterwards. Say in a few words what it shows."
 msgstr ""
 
-#: senaite/dashboard/strings.py:75
+#: senaite/dashboard/strings.py:81
 msgid "Everybody who may see an object sees what you offer of it here. Personal data and results are never offered."
 msgstr ""
 
-#: senaite/dashboard/strings.py:97
+#: senaite/dashboard/strings.py:103
 msgid "Everything is published. What you change here stays in the draft until you publish again."
 msgstr ""
 
-#: senaite/dashboard/strings.py:110
+#: senaite/dashboard/strings.py:116
 msgid "Examples"
 msgstr ""
 
-#: senaite/dashboard/strings.py:59
+#: senaite/dashboard/strings.py:65
 msgid "Fields"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:221
+#: senaite/dashboard/query/fields.py:226
 msgid "Fields of kind ${kind} cannot be shown"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:183
+#: senaite/dashboard/query/fields.py:188
 msgid "Filter values must be text"
 msgstr ""
 
-#: senaite/dashboard/strings.py:112
+#: senaite/dashboard/strings.py:118
 msgid "Filters"
 msgstr ""
 
-#: senaite/dashboard/query/search.py:141
+#: senaite/dashboard/query/search.py:137
 msgid "Filters must be a mapping"
 msgstr ""
 
-#: senaite/dashboard/strings.py:115
+#: senaite/dashboard/strings.py:122
 msgid "For everybody"
 msgstr ""
 
-#: senaite/dashboard/strings.py:169
+#: senaite/dashboard/strings.py:176
 msgid "For everybody (draft)"
 msgstr ""
 
-#: senaite/dashboard/strings.py:247
+#: senaite/dashboard/strings.py:258
 msgid "From"
 msgstr ""
 
@@ -503,47 +515,51 @@ msgstr ""
 msgid "From now on"
 msgstr ""
 
+#: senaite/dashboard/strings.py:121
+msgid "From the mean"
+msgstr ""
+
 #: senaite/dashboard/library/builtin.py:35
 msgid "General"
 msgstr ""
 
-#: senaite/dashboard/strings.py:116
+#: senaite/dashboard/strings.py:123
 msgid "Good afternoon"
 msgstr ""
 
-#: senaite/dashboard/strings.py:117
+#: senaite/dashboard/strings.py:124
 msgid "Good evening"
 msgstr ""
 
-#: senaite/dashboard/strings.py:118
+#: senaite/dashboard/strings.py:125
 msgid "Good morning"
 msgstr ""
 
-#: senaite/dashboard/strings.py:34
+#: senaite/dashboard/strings.py:40
 msgid "Green"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:399
+#: senaite/dashboard/query/sources.py:263
 msgid "Group"
 msgstr ""
 
-#: senaite/dashboard/strings.py:119
+#: senaite/dashboard/strings.py:126
 msgid "Group by"
 msgstr ""
 
-#: senaite/dashboard/strings.py:67
+#: senaite/dashboard/strings.py:73
 msgid "How long it takes from one date to another, e.g. from reception to release."
 msgstr ""
 
-#: senaite/dashboard/strings.py:182
+#: senaite/dashboard/strings.py:189
 msgid "Important"
 msgstr ""
 
-#: senaite/dashboard/strings.py:122
+#: senaite/dashboard/strings.py:129
 msgid "Index"
 msgstr ""
 
-#: senaite/dashboard/strings.py:123
+#: senaite/dashboard/strings.py:130
 msgid "Interval"
 msgstr ""
 
@@ -552,7 +568,6 @@ msgid "Invalid dashboard id"
 msgstr ""
 
 #: senaite/dashboard/browser/listing.py:44
-#: senaite/dashboard/query/drill.py:210
 #: senaite/dashboard/query/params.py:41
 msgid "Invalid parameter ${name}"
 msgstr ""
@@ -561,23 +576,23 @@ msgstr ""
 msgid "Invalid placeholder ${name}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:130
+#: senaite/dashboard/strings.py:137
 msgid "Kind"
 msgstr ""
 
-#: senaite/dashboard/strings.py:245
+#: senaite/dashboard/strings.py:256
 msgid "Kind of data"
 msgstr ""
 
-#: senaite/dashboard/env.py:16
+#: senaite/dashboard/env.py:17
 msgid "Lab clerks"
 msgstr ""
 
-#: senaite/dashboard/env.py:15
+#: senaite/dashboard/env.py:16
 msgid "Lab managers"
 msgstr ""
 
-#: senaite/dashboard/strings.py:138
+#: senaite/dashboard/strings.py:145
 msgid "Lab only"
 msgstr ""
 
@@ -585,19 +600,19 @@ msgstr ""
 msgid "Laboratory"
 msgstr ""
 
-#: senaite/dashboard/strings.py:140
+#: senaite/dashboard/strings.py:147
 msgid "Last 12 months"
 msgstr ""
 
-#: senaite/dashboard/strings.py:139
+#: senaite/dashboard/strings.py:146
 msgid "Last 30 days"
 msgstr ""
 
-#: senaite/dashboard/strings.py:141
+#: senaite/dashboard/strings.py:148
 msgid "Last 7 days"
 msgstr ""
 
-#: senaite/dashboard/strings.py:142
+#: senaite/dashboard/strings.py:149
 msgid "Last 90 days"
 msgstr ""
 
@@ -605,84 +620,84 @@ msgstr ""
 msgid "Latest samples"
 msgstr ""
 
-#: senaite/dashboard/strings.py:256
+#: senaite/dashboard/strings.py:267
 msgid "Line"
 msgstr ""
 
-#: senaite/dashboard/strings.py:149
+#: senaite/dashboard/strings.py:156
 msgid "Link"
 msgstr ""
 
-#: senaite/dashboard/strings.py:271
+#: senaite/dashboard/strings.py:282
 msgid "Links"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:460
+#: senaite/dashboard/query/sources.py:322
 msgid "List"
 msgstr ""
 
 #: senaite/dashboard/browser/templates/dashboard.pt:18
-#: senaite/dashboard/strings.py:151
+#: senaite/dashboard/strings.py:158
 msgid "Loading"
 msgstr ""
 
-#: senaite/dashboard/strings.py:152
+#: senaite/dashboard/strings.py:159
 msgid "Loading data, {done} of {total} ready"
 msgstr ""
 
-#: senaite/dashboard/strings.py:153
+#: senaite/dashboard/strings.py:160
 msgid "Lower limit"
 msgstr ""
 
-#: senaite/dashboard/strings.py:69
+#: senaite/dashboard/strings.py:75
 msgid "Made of"
 msgstr ""
 
-#: senaite/dashboard/strings.py:35
+#: senaite/dashboard/strings.py:41
 msgid "Magenta"
 msgstr ""
 
-#: senaite/dashboard/strings.py:155
+#: senaite/dashboard/strings.py:162
 msgid "Make more types available to tiles"
 msgstr ""
 
-#: senaite/dashboard/strings.py:79
+#: senaite/dashboard/strings.py:85
 msgid "Make types of SENAITE and its add-ons available to tiles."
 msgstr ""
 
-#: senaite/dashboard/strings.py:154
+#: senaite/dashboard/strings.py:161
 msgid "Manage datasets"
 msgstr ""
 
-#: senaite/dashboard/strings.py:158
+#: senaite/dashboard/strings.py:165
 msgid "Me"
 msgstr ""
 
-#: senaite/dashboard/strings.py:246
+#: senaite/dashboard/strings.py:257
 msgid "Measure"
 msgstr ""
 
-#: senaite/dashboard/strings.py:159
+#: senaite/dashboard/strings.py:166
 msgid "Measured"
 msgstr ""
 
-#: senaite/dashboard/strings.py:160
+#: senaite/dashboard/strings.py:167
 msgid "Median"
 msgstr ""
 
-#: senaite/dashboard/strings.py:125
+#: senaite/dashboard/strings.py:132
 msgid "Monthly"
 msgstr ""
 
-#: senaite/dashboard/strings.py:161
+#: senaite/dashboard/strings.py:168
 msgid "More actions"
 msgstr ""
 
-#: senaite/dashboard/strings.py:237
+#: senaite/dashboard/strings.py:248
 msgid "More dashboards"
 msgstr ""
 
-#: senaite/dashboard/query/search.py:123
+#: senaite/dashboard/query/search.py:119
 msgid "More than ${count} ${dataset} match the filters; narrow them down"
 msgstr ""
 
@@ -694,7 +709,7 @@ msgstr ""
 msgid "My assigned analyses"
 msgstr ""
 
-#: senaite/dashboard/strings.py:162
+#: senaite/dashboard/strings.py:169
 msgid "My client"
 msgstr ""
 
@@ -710,11 +725,11 @@ msgstr ""
 msgid "My worksheets"
 msgstr ""
 
-#: senaite/dashboard/strings.py:44
+#: senaite/dashboard/strings.py:50
 msgid "New dashboard"
 msgstr ""
 
-#: senaite/dashboard/strings.py:168
+#: senaite/dashboard/strings.py:175
 msgid "New dataset"
 msgstr ""
 
@@ -722,20 +737,20 @@ msgstr ""
 msgid "New tile"
 msgstr ""
 
-#: senaite/dashboard/strings.py:89
+#: senaite/dashboard/strings.py:95
 msgid "Newest first"
 msgstr ""
 
 #: senaite/dashboard/query/labels.py:66
-#: senaite/dashboard/strings.py:171
+#: senaite/dashboard/strings.py:178
 msgid "No"
 msgstr ""
 
-#: senaite/dashboard/strings.py:174
+#: senaite/dashboard/strings.py:181
 msgid "No data"
 msgstr ""
 
-#: senaite/dashboard/strings.py:71
+#: senaite/dashboard/strings.py:77
 msgid "No global dashboard and no tile of the library uses it."
 msgstr ""
 
@@ -743,52 +758,52 @@ msgstr ""
 msgid "No such dashboard"
 msgstr ""
 
-#: senaite/dashboard/strings.py:176
+#: senaite/dashboard/strings.py:183
 msgid "No values to show"
 msgstr ""
 
-#: senaite/dashboard/strings.py:113
+#: senaite/dashboard/strings.py:119
 msgid "Nobody selected: visible for everybody"
 msgstr ""
 
-#: senaite/dashboard/strings.py:177
+#: senaite/dashboard/strings.py:184
 msgid "None"
 msgstr ""
 
-#: senaite/dashboard/query/fields.py:163
+#: senaite/dashboard/query/fields.py:168
 msgid "Not a date: ${value}"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:197
+#: senaite/dashboard/query/counting.py:109
 msgid "Not assigned"
 msgstr ""
 
-#: senaite/dashboard/strings.py:178
+#: senaite/dashboard/strings.py:185
 msgid "Not published"
 msgstr ""
 
-#: senaite/dashboard/strings.py:109
+#: senaite/dashboard/strings.py:115
 msgid "Not saved"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:197
+#: senaite/dashboard/query/counting.py:109
 msgid "Not set"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:251
-#: senaite/dashboard/strings.py:272
+#: senaite/dashboard/strings.py:283
 msgid "Note"
 msgstr ""
 
-#: senaite/dashboard/strings.py:108
+#: senaite/dashboard/strings.py:114
 msgid "Nothing to show"
 msgstr ""
 
-#: senaite/dashboard/strings.py:179
+#: senaite/dashboard/strings.py:186
 msgid "Notice"
 msgstr ""
 
-#: senaite/dashboard/strings.py:133
+#: senaite/dashboard/strings.py:140
 msgid "Number"
 msgstr ""
 
@@ -796,19 +811,19 @@ msgstr ""
 msgid "Oldest first"
 msgstr ""
 
-#: senaite/dashboard/strings.py:170
+#: senaite/dashboard/strings.py:177
 msgid "Only for me"
 msgstr ""
 
-#: senaite/dashboard/strings.py:64
+#: senaite/dashboard/strings.py:70
 msgid "Only for the laboratory"
 msgstr ""
 
-#: senaite/dashboard/strings.py:211
+#: senaite/dashboard/strings.py:218
 msgid "Only for you"
 msgstr ""
 
-#: senaite/dashboard/strings.py:203
+#: senaite/dashboard/strings.py:210
 msgid "Open"
 msgstr ""
 
@@ -836,7 +851,7 @@ msgstr ""
 msgid "Open analyses per sample point"
 msgstr ""
 
-#: senaite/dashboard/strings.py:202
+#: senaite/dashboard/strings.py:209
 msgid "Open list"
 msgstr ""
 
@@ -852,7 +867,7 @@ msgstr ""
 msgid "Open samples per status"
 msgstr ""
 
-#: senaite/dashboard/strings.py:201
+#: senaite/dashboard/strings.py:208
 msgid "Open the draft"
 msgstr ""
 
@@ -868,16 +883,16 @@ msgstr ""
 msgid "Open worksheets per analyst"
 msgstr ""
 
-#: senaite/dashboard/strings.py:36
+#: senaite/dashboard/strings.py:42
 msgid "Orange"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:218
+#: senaite/dashboard/query/counting.py:130
 msgid "Other"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:388
-#: senaite/dashboard/strings.py:205
+#: senaite/dashboard/query/builtin.py:173
+#: senaite/dashboard/strings.py:212
 msgid "Out of range"
 msgstr ""
 
@@ -885,8 +900,8 @@ msgstr ""
 msgid "Out of range (30 days)"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:427
-#: senaite/dashboard/strings.py:268
+#: senaite/dashboard/query/sources.py:290
+#: senaite/dashboard/strings.py:279
 msgid "Over time"
 msgstr ""
 
@@ -898,7 +913,7 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
-#: senaite/dashboard/strings.py:150
+#: senaite/dashboard/strings.py:157
 msgid "Page the title leads to, e.g. samples"
 msgstr ""
 
@@ -906,35 +921,35 @@ msgstr ""
 msgid "Parameters must be a mapping"
 msgstr ""
 
-#: senaite/dashboard/strings.py:210
+#: senaite/dashboard/strings.py:217
 msgid "Periods"
 msgstr ""
 
-#: senaite/dashboard/strings.py:212
+#: senaite/dashboard/strings.py:219
 msgid "Pick a dataset on the left, or make a new one."
 msgstr ""
 
-#: senaite/dashboard/strings.py:145
+#: senaite/dashboard/strings.py:152
 msgid "Pick a tile to add it to the dashboard. You can change it afterwards."
 msgstr ""
 
-#: senaite/dashboard/strings.py:181
+#: senaite/dashboard/strings.py:188
 msgid "Plain"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:373
+#: senaite/dashboard/query/builtin.py:158
 msgid "Point of capture"
 msgstr ""
 
-#: senaite/dashboard/strings.py:213
+#: senaite/dashboard/strings.py:220
 msgid "Points to"
 msgstr ""
 
-#: senaite/dashboard/env.py:21
+#: senaite/dashboard/env.py:22
 msgid "Preservers"
 msgstr ""
 
-#: senaite/dashboard/strings.py:214
+#: senaite/dashboard/strings.py:221
 msgid "Publish"
 msgstr ""
 
@@ -942,11 +957,11 @@ msgstr ""
 msgid "Published (30 days)"
 msgstr ""
 
-#: senaite/dashboard/strings.py:191
+#: senaite/dashboard/strings.py:198
 msgid "Published. Everybody now sees this version."
 msgstr ""
 
-#: senaite/dashboard/env.py:19
+#: senaite/dashboard/env.py:20
 msgid "Publishers"
 msgstr ""
 
@@ -954,11 +969,11 @@ msgstr ""
 msgid "Quick links"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:301
+#: senaite/dashboard/query/builtin.py:90
 msgid "Received"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:300
+#: senaite/dashboard/query/builtin.py:89
 msgid "Received by"
 msgstr ""
 
@@ -974,11 +989,11 @@ msgstr ""
 msgid "Received samples, the earliest due date first"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:328
+#: senaite/dashboard/query/builtin.py:117
 msgid "Received to published"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:409
+#: senaite/dashboard/query/builtin.py:194
 msgid "Received to result"
 msgstr ""
 
@@ -986,31 +1001,31 @@ msgstr ""
 msgid "Recently published"
 msgstr ""
 
-#: senaite/dashboard/strings.py:37
+#: senaite/dashboard/strings.py:43
 msgid "Red"
 msgstr ""
 
-#: senaite/dashboard/strings.py:134
+#: senaite/dashboard/strings.py:141
 msgid "Reference"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:426
+#: senaite/dashboard/query/builtin.py:211
 msgid "Reference analyses"
 msgstr ""
 
-#: senaite/dashboard/strings.py:215
+#: senaite/dashboard/strings.py:223
 msgid "Refresh"
 msgstr ""
 
-#: senaite/dashboard/strings.py:216
+#: senaite/dashboard/strings.py:224
 msgid "Refreshing"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:302
+#: senaite/dashboard/query/builtin.py:91
 msgid "Registered"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:299
+#: senaite/dashboard/query/builtin.py:88
 msgid "Registered by"
 msgstr ""
 
@@ -1026,19 +1041,23 @@ msgstr ""
 msgid "Registered this week"
 msgstr ""
 
-#: senaite/dashboard/env.py:23
+#: senaite/dashboard/env.py:24
 msgid "Regulatory inspectors"
 msgstr ""
 
-#: senaite/dashboard/strings.py:120
+#: senaite/dashboard/strings.py:238
+msgid "Rejects the run"
+msgstr ""
+
+#: senaite/dashboard/strings.py:127
 msgid "Remove"
 msgstr ""
 
-#: senaite/dashboard/strings.py:217
+#: senaite/dashboard/strings.py:226
 msgid "Remove from the library"
 msgstr ""
 
-#: senaite/dashboard/strings.py:193
+#: senaite/dashboard/strings.py:200
 msgid "Removed from the library"
 msgstr ""
 
@@ -1046,23 +1065,23 @@ msgstr ""
 msgid "Removes the dashboards view and routes; the dashboards stay"
 msgstr ""
 
-#: senaite/dashboard/strings.py:219
+#: senaite/dashboard/strings.py:228
 msgid "Reset to default"
 msgstr ""
 
-#: senaite/dashboard/strings.py:221
+#: senaite/dashboard/strings.py:230
 msgid "Restore"
 msgstr ""
 
-#: senaite/dashboard/strings.py:222
+#: senaite/dashboard/strings.py:231
 msgid "Restore default dashboards"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:378
+#: senaite/dashboard/query/builtin.py:163
 msgid "Result captured"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:399
+#: senaite/dashboard/query/builtin.py:184
 msgid "Result with unit"
 msgstr ""
 
@@ -1106,20 +1125,20 @@ msgstr ""
 msgid "SENAITE DASHBOARD (uninstall)"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:381
+#: senaite/dashboard/query/builtin.py:166
 msgid "Sample"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:330
+#: senaite/dashboard/query/builtin.py:119
 msgid "Sampled to received"
 msgstr ""
 
-#: senaite/dashboard/env.py:20
+#: senaite/dashboard/env.py:21
 msgid "Samplers"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:30
-#: senaite/dashboard/query/builtin.py:279
+#: senaite/dashboard/query/builtin.py:68
 msgid "Samples"
 msgstr ""
 
@@ -1175,19 +1194,19 @@ msgstr ""
 msgid "Samples with all results, waiting for verification"
 msgstr ""
 
-#: senaite/dashboard/env.py:22
+#: senaite/dashboard/env.py:23
 msgid "Sampling coordinators"
 msgstr ""
 
-#: senaite/dashboard/strings.py:229
+#: senaite/dashboard/strings.py:240
 msgid "Save"
 msgstr ""
 
-#: senaite/dashboard/strings.py:230
+#: senaite/dashboard/strings.py:241
 msgid "Save to library"
 msgstr ""
 
-#: senaite/dashboard/strings.py:234
+#: senaite/dashboard/strings.py:245
 msgid "Saved"
 msgstr ""
 
@@ -1195,19 +1214,19 @@ msgstr ""
 msgid "Saved by your laboratory"
 msgstr ""
 
-#: senaite/dashboard/strings.py:194
+#: senaite/dashboard/strings.py:201
 msgid "Saved to the library. Everybody can add it now."
 msgstr ""
 
-#: senaite/dashboard/strings.py:184
+#: senaite/dashboard/strings.py:191
 msgid "Saved. Load the dashboard again to use it."
 msgstr ""
 
-#: senaite/dashboard/strings.py:235
+#: senaite/dashboard/strings.py:246
 msgid "Saving"
 msgstr ""
 
-#: senaite/dashboard/strings.py:238
+#: senaite/dashboard/strings.py:249
 msgid "Search tiles"
 msgstr ""
 
@@ -1219,7 +1238,7 @@ msgstr ""
 msgid "Send the request as application/json"
 msgstr ""
 
-#: senaite/dashboard/strings.py:241
+#: senaite/dashboard/strings.py:252
 msgid "Settings"
 msgstr ""
 
@@ -1227,63 +1246,63 @@ msgstr ""
 msgid "Shortcuts to the pages you use most"
 msgstr ""
 
-#: senaite/dashboard/strings.py:54
+#: senaite/dashboard/strings.py:60
 msgid "Show"
 msgstr ""
 
-#: senaite/dashboard/strings.py:266
+#: senaite/dashboard/strings.py:277
 msgid "Show the course"
 msgstr ""
 
-#: senaite/dashboard/strings.py:242
+#: senaite/dashboard/strings.py:253
 msgid "Show {count} more"
 msgstr ""
 
-#: senaite/dashboard/env.py:25
+#: senaite/dashboard/env.py:26
 msgid "Site administrators"
 msgstr ""
 
-#: senaite/dashboard/strings.py:38
+#: senaite/dashboard/strings.py:44
 msgid "Slate"
 msgstr ""
 
-#: senaite/dashboard/strings.py:244
+#: senaite/dashboard/strings.py:255
 msgid "Sort by"
 msgstr ""
 
-#: senaite/dashboard/strings.py:66
+#: senaite/dashboard/strings.py:72
 msgid "Spans of time"
 msgstr ""
 
-#: senaite/dashboard/strings.py:249
+#: senaite/dashboard/strings.py:260
 msgid "Specification"
 msgstr ""
 
-#: senaite/dashboard/strings.py:250
+#: senaite/dashboard/strings.py:261
 msgid "Split by"
 msgstr ""
 
-#: senaite/dashboard/strings.py:167
+#: senaite/dashboard/strings.py:174
 msgid "Start with"
 msgstr ""
 
-#: senaite/dashboard/strings.py:135
+#: senaite/dashboard/strings.py:142
 msgid "Status"
 msgstr ""
 
-#: senaite/dashboard/strings.py:253
+#: senaite/dashboard/strings.py:264
 msgid "Style"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:390
+#: senaite/dashboard/query/builtin.py:175
 msgid "Submitted by"
 msgstr ""
 
-#: senaite/dashboard/strings.py:273
+#: senaite/dashboard/strings.py:284
 msgid "Table"
 msgstr ""
 
-#: senaite/dashboard/strings.py:136
+#: senaite/dashboard/strings.py:143
 msgid "Text"
 msgstr ""
 
@@ -1291,15 +1310,15 @@ msgstr ""
 msgid "The column ${name} cannot be shown"
 msgstr ""
 
-#: senaite/dashboard/strings.py:111
+#: senaite/dashboard/strings.py:117
 msgid "The dataset no longer offers this field"
 msgstr ""
 
-#: senaite/dashboard/strings.py:65
+#: senaite/dashboard/strings.py:71
 msgid "The dataset of this tile is gone, or not for you"
 msgstr ""
 
-#: senaite/dashboard/strings.py:208
+#: senaite/dashboard/strings.py:215
 msgid "The draft has changes that are not published yet. Everybody else sees this version."
 msgstr ""
 
@@ -1315,11 +1334,11 @@ msgstr ""
 msgid "The most recently registered samples"
 msgstr ""
 
-#: senaite/dashboard/query/drill.py:160
+#: senaite/dashboard/query/drill.py:159
 msgid "The object is gone or you may not see it"
 msgstr ""
 
-#: senaite/dashboard/strings.py:218
+#: senaite/dashboard/strings.py:227
 msgid "The request failed ({status})"
 msgstr ""
 
@@ -1331,7 +1350,7 @@ msgstr ""
 msgid "The request needs a list of tiles"
 msgstr ""
 
-#: senaite/dashboard/strings.py:165
+#: senaite/dashboard/strings.py:172
 msgid "The server cannot be reached. Please check the connection."
 msgstr ""
 
@@ -1339,15 +1358,19 @@ msgstr ""
 msgid "The tile is too large"
 msgstr ""
 
-#: senaite/dashboard/strings.py:70
+#: senaite/dashboard/strings.py:76
 msgid "The type of a saved dataset stays as it is."
 msgstr ""
 
-#: senaite/dashboard/strings.py:87
+#: senaite/dashboard/strings.py:31
+msgid "The values of this period give the mean and the standard deviation of a Levey-Jennings chart"
+msgstr ""
+
+#: senaite/dashboard/strings.py:93
 msgid "Their tiles will show that the dataset is gone."
 msgstr ""
 
-#: senaite/dashboard/strings.py:175
+#: senaite/dashboard/strings.py:182
 msgid "There are no datasets of your own yet."
 msgstr ""
 
@@ -1359,7 +1382,7 @@ msgstr ""
 msgid "There is no dashboard ${id}, or it is not meant for you"
 msgstr ""
 
-#: senaite/dashboard/strings.py:172
+#: senaite/dashboard/strings.py:179
 msgid "There is no dashboard for you yet. Make one of your own."
 msgstr ""
 
@@ -1375,43 +1398,43 @@ msgstr ""
 msgid "There is nothing published to go back to"
 msgstr ""
 
-#: senaite/dashboard/routes/data.py:50
+#: senaite/dashboard/routes/data.py:51
 msgid "This asks for too much at once; use fewer or shorter charts"
 msgstr ""
 
-#: senaite/dashboard/strings.py:107
+#: senaite/dashboard/strings.py:113
 msgid "This dashboard has no tiles yet."
 msgstr ""
 
-#: senaite/dashboard/strings.py:127
+#: senaite/dashboard/strings.py:134
 msgid "This is not valid JSON; nothing was changed."
 msgstr ""
 
-#: senaite/dashboard/strings.py:46
+#: senaite/dashboard/strings.py:52
 msgid "This month"
 msgstr ""
 
-#: senaite/dashboard/query/drill.py:82
+#: senaite/dashboard/query/drill.py:80
 msgid "This period is not shown any more. Refresh the dashboard."
 msgstr ""
 
-#: senaite/dashboard/strings.py:243
+#: senaite/dashboard/strings.py:254
 msgid "This takes longer than usual."
 msgstr ""
 
-#: senaite/dashboard/strings.py:260
+#: senaite/dashboard/strings.py:271
 msgid "This tile cannot be shown. Check its settings or remove it."
 msgstr ""
 
-#: senaite/dashboard/query/drill.py:135
+#: senaite/dashboard/query/drill.py:134
 msgid "This tile does not open"
 msgstr ""
 
-#: senaite/dashboard/strings.py:47
+#: senaite/dashboard/strings.py:53
 msgid "This week"
 msgstr ""
 
-#: senaite/dashboard/strings.py:259
+#: senaite/dashboard/strings.py:270
 msgid "This year"
 msgstr ""
 
@@ -1419,11 +1442,11 @@ msgstr ""
 msgid "Tile layout must be numbers"
 msgstr ""
 
-#: senaite/dashboard/strings.py:196
+#: senaite/dashboard/strings.py:203
 msgid "Tile removed"
 msgstr ""
 
-#: senaite/dashboard/strings.py:262
+#: senaite/dashboard/strings.py:273
 msgid "Tile settings"
 msgstr ""
 
@@ -1435,11 +1458,11 @@ msgstr ""
 msgid "Tiles must be a list"
 msgstr ""
 
-#: senaite/dashboard/strings.py:51
+#: senaite/dashboard/strings.py:57
 msgid "Title"
 msgstr ""
 
-#: senaite/dashboard/strings.py:248
+#: senaite/dashboard/strings.py:259
 msgid "To"
 msgstr ""
 
@@ -1459,20 +1482,20 @@ msgstr ""
 msgid "To verify by submitter"
 msgstr ""
 
-#: senaite/dashboard/strings.py:45
+#: senaite/dashboard/strings.py:51
 msgid "Today"
 msgstr ""
 
-#: senaite/dashboard/routes/data.py:46
+#: senaite/dashboard/routes/data.py:47
 msgid "Too many tiles in one request"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:261
-#: senaite/dashboard/strings.py:265
+#: senaite/dashboard/query/counting.py:201
+#: senaite/dashboard/strings.py:276
 msgid "Total"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:326
+#: senaite/dashboard/query/builtin.py:115
 msgid "Turnaround (received to verified)"
 msgstr ""
 
@@ -1484,11 +1507,11 @@ msgstr ""
 msgid "Unassigned analyses"
 msgstr ""
 
-#: senaite/dashboard/strings.py:275
+#: senaite/dashboard/strings.py:286
 msgid "Undo"
 msgstr ""
 
-#: senaite/dashboard/strings.py:220
+#: senaite/dashboard/strings.py:229
 msgid "Undo all your changes to this dashboard?"
 msgstr ""
 
@@ -1516,32 +1539,32 @@ msgstr ""
 msgid "Unknown span ${name}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:276
+#: senaite/dashboard/strings.py:287
 msgid "Unpublished changes"
 msgstr ""
 
-#: senaite/dashboard/strings.py:143
+#: senaite/dashboard/strings.py:150
 msgid "Updated {time}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:277
+#: senaite/dashboard/strings.py:288
 msgid "Upper limit"
 msgstr ""
 
-#: senaite/dashboard/strings.py:279
+#: senaite/dashboard/strings.py:290
 msgid "Use"
 msgstr ""
 
-#: senaite/dashboard/strings.py:73
+#: senaite/dashboard/strings.py:79
 msgid "Used by {dashboards} global dashboards and {library} tiles of the library."
 msgstr ""
 
-#: senaite/dashboard/strings.py:137
+#: senaite/dashboard/strings.py:144
 msgid "User"
 msgstr ""
 
-#: senaite/dashboard/query/sources.py:593
-#: senaite/dashboard/strings.py:274
+#: senaite/dashboard/query/sources.py:524
+#: senaite/dashboard/strings.py:285
 msgid "Values"
 msgstr ""
 
@@ -1549,35 +1572,39 @@ msgstr ""
 msgid "Verified samples, waiting for publication"
 msgstr ""
 
-#: senaite/dashboard/env.py:18
+#: senaite/dashboard/env.py:19
 msgid "Verifiers"
 msgstr ""
 
-#: senaite/dashboard/strings.py:39
+#: senaite/dashboard/strings.py:45
 msgid "Violet"
 msgstr ""
 
-#: senaite/dashboard/strings.py:114
+#: senaite/dashboard/strings.py:120
 msgid "Visible for"
 msgstr ""
 
-#: senaite/dashboard/strings.py:283
+#: senaite/dashboard/strings.py:239
+msgid "Warning"
+msgstr ""
+
+#: senaite/dashboard/strings.py:295
 msgid "Week of {date}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:126
+#: senaite/dashboard/strings.py:133
 msgid "Weekly"
 msgstr ""
 
-#: senaite/dashboard/strings.py:56
+#: senaite/dashboard/strings.py:62
 msgid "What a table may show of each object. The values come from the catalog, not from the objects."
 msgstr ""
 
-#: senaite/dashboard/strings.py:60
+#: senaite/dashboard/strings.py:66
 msgid "What a tile may filter and group by. Fields only for the laboratory are not offered to client contacts."
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:471
+#: senaite/dashboard/query/builtin.py:258
 msgid "Worksheet"
 msgstr ""
 
@@ -1589,24 +1616,24 @@ msgstr ""
 msgid "Worksheets waiting for results"
 msgstr ""
 
-#: senaite/dashboard/strings.py:180
+#: senaite/dashboard/strings.py:187
 msgid "Write a note"
 msgstr ""
 
-#: senaite/dashboard/strings.py:40
+#: senaite/dashboard/strings.py:46
 msgid "Yellow"
 msgstr ""
 
 #: senaite/dashboard/query/labels.py:65
-#: senaite/dashboard/strings.py:284
+#: senaite/dashboard/strings.py:296
 msgid "Yes"
 msgstr ""
 
-#: senaite/dashboard/strings.py:131
+#: senaite/dashboard/strings.py:138
 msgid "Yes or no"
 msgstr ""
 
-#: senaite/dashboard/strings.py:95
+#: senaite/dashboard/strings.py:101
 msgid "You are editing the draft. Users see the published version until you publish."
 msgstr ""
 
@@ -1618,23 +1645,23 @@ msgstr ""
 msgid "You can keep at most ${count} dashboards"
 msgstr ""
 
-#: senaite/dashboard/strings.py:197
+#: senaite/dashboard/strings.py:204
 msgid "Your changes are undone. You see the dashboard as everybody else."
 msgstr ""
 
-#: senaite/dashboard/strings.py:239
+#: senaite/dashboard/strings.py:250
 msgid "Your session has expired. Please reload the page and sign in again."
 msgstr ""
 
-#: senaite/dashboard/strings.py:82
+#: senaite/dashboard/strings.py:88
 msgid "d"
 msgstr ""
 
-#: senaite/dashboard/strings.py:121
+#: senaite/dashboard/strings.py:128
 msgid "h"
 msgstr ""
 
-#: senaite/dashboard/strings.py:204
+#: senaite/dashboard/strings.py:211
 msgid "or ..."
 msgstr ""
 
@@ -1642,18 +1669,30 @@ msgstr ""
 msgid "senaite.dashboard is not installed"
 msgstr ""
 
-#: senaite/dashboard/strings.py:199
-msgid "{count} objects you may see"
+#: senaite/dashboard/strings.py:222
+msgid "to"
 msgstr ""
 
 #: senaite/dashboard/strings.py:206
+msgid "{count} objects you may see"
+msgstr ""
+
+#: senaite/dashboard/strings.py:213
 msgid "{count} out of range"
 msgstr ""
 
-#: senaite/dashboard/strings.py:281
+#: senaite/dashboard/strings.py:225
+msgid "{count} rejected"
+msgstr ""
+
+#: senaite/dashboard/strings.py:294
+msgid "{count} with a warning"
+msgstr ""
+
+#: senaite/dashboard/strings.py:292
 msgid "{label}, {date}"
 msgstr ""
 
-#: senaite/dashboard/strings.py:200
+#: senaite/dashboard/strings.py:207
 msgid "{shown} of {total}"
 msgstr ""
