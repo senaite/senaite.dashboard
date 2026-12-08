@@ -442,7 +442,7 @@ REFERENCE_ANALYSES = Dataset(
     ],
     columns=[
         Column("Title", _c("Analysis")),
-        Column("getReferenceAnalysesGroupID", _("Reference")),
+        Column("getReferenceAnalysesGroupID", _c("Reference Sample")),
         Column("result_with_unit", _("Result with unit"),
                guard=can_view_result, getter=result_with_unit),
         Column("review_state", _c("Status"), COL_STATE),
