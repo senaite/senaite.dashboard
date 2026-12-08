@@ -15,6 +15,7 @@ from senaite.dashboard.exceptions import NotFound
 from senaite.dashboard.interfaces import IDashboardDataset
 from senaite.dashboard.query import builtin
 from senaite.dashboard.query import drill
+from senaite.dashboard.query import results
 from senaite.dashboard.query.datasets import COL_DATE
 from senaite.dashboard.query.datasets import COL_DUE
 from senaite.dashboard.query.datasets import Column
@@ -179,21 +180,21 @@ class ResultTextTestCase(unittest.TestCase):
     """A result on a line of a row, as the sample shows it."""
 
     def test_the_options_of_a_multiple_choice_on_one_line(self):
-        self.assertEqual(builtin.to_line(u"Positive<br/>Negative"),
+        self.assertEqual(results.to_line(u"Positive<br/>Negative"),
                          u"Positive, Negative")
 
     def test_a_text_of_many_lines_on_one(self):
-        self.assertEqual(builtin.to_line(u"line one\nline two"),
+        self.assertEqual(results.to_line(u"line one\nline two"),
                          u"line one line two")
 
     def test_a_unit_with_a_superscript(self):
-        self.assertEqual(builtin.to_supsub(u"cm^2"), u"cm\xb2")
-        self.assertEqual(builtin.to_supsub(u"kg^(-1)"), u"kg\u207b\xb9")
+        self.assertEqual(results.to_supsub(u"cm^2"), u"cm\xb2")
+        self.assertEqual(results.to_supsub(u"kg^(-1)"), u"kg\u207b\xb9")
 
     def test_a_scientific_notation_with_a_superscript(self):
-        self.assertEqual(builtin.to_supsub(u"1.2x10<sup>-5</sup>"),
+        self.assertEqual(results.to_supsub(u"1.2x10<sup>-5</sup>"),
                          u"1.2x10\u207b\u2075")
 
     def test_only_a_number_takes_the_unit(self):
-        self.assertTrue(builtin.has_digit(u"< 0.50"))
-        self.assertFalse(builtin.has_digit(u"Not detected"))
+        self.assertTrue(results.has_digit(u"< 0.50"))
+        self.assertFalse(results.has_digit(u"Not detected"))

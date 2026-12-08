@@ -46,14 +46,13 @@ def get_granted_states(portal_type, permission, roles):
                      if is_granted(state, permission, roles))
 
 
-def has_permission(brain, permission, env):
+def has_permission(brain, permission, env, obj=None):
     """Whether the user has the permission on the object of the brain,
-    from its state where the state tells, from the object otherwise."""
-    cache = env.__dict__.setdefault("granted_states", {})
-    key = (brain.portal_type, permission)
-    if key not in cache:
-        cache[key] = get_granted_states(
-            brain.portal_type, permission, set(env.roles))
-    if brain.review_state in cache[key]:
+    from its state where the state tells, from the object otherwise.
+
+    :param obj: the object, when the caller woke it up already
+    """
+    granted = env.get_granted_states(brain.portal_type, permission)
+    if brain.review_state in granted:
         return True
-    return env.can(permission, api.get_object(brain))
+    return env.can(permission, obj or api.get_object(brain))

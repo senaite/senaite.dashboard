@@ -24,6 +24,18 @@ from senaite.dashboard.exceptions import ValidationError
 from senaite.dashboard.query import timeline
 from senaite.dashboard.query.compute import clean_source_params
 from senaite.dashboard.query.compute import get_source
+from senaite.dashboard.query.counting import MAX_STACKS
+from senaite.dashboard.query.counting import OTHER
+from senaite.dashboard.query.counting import count_per_period
+from senaite.dashboard.query.counting import get_chart_periods
+from senaite.dashboard.query.counting import get_dataset_query
+from senaite.dashboard.query.counting import get_group_field
+from senaite.dashboard.query.counting import get_group_labels
+from senaite.dashboard.query.counting import get_group_limit
+from senaite.dashboard.query.counting import group_counts
+from senaite.dashboard.query.counting import to_groups
+from senaite.dashboard.query.counting import to_iso
+from senaite.dashboard.query.params import invalid
 from senaite.dashboard.query.params import is_name
 from senaite.dashboard.query.params import is_number
 from senaite.dashboard.query.registry import get_dataset
@@ -34,21 +46,7 @@ from senaite.dashboard.query.search import get_index_value
 from senaite.dashboard.query.search import get_rids
 from senaite.dashboard.query.search import index_values
 from senaite.dashboard.query.search import search
-from senaite.dashboard.query.sources import DEFAULT_LIMIT
-from senaite.dashboard.query.sources import DEFAULT_PERIODS
-from senaite.dashboard.query.sources import MAX_GROUPS
-from senaite.dashboard.query.sources import MAX_STACKS
-from senaite.dashboard.query.sources import OTHER
-from senaite.dashboard.query.sources import clamp
-from senaite.dashboard.query.sources import count_per_period
-from senaite.dashboard.query.sources import get_dataset_query
-from senaite.dashboard.query.sources import get_date_field
-from senaite.dashboard.query.sources import get_group_field
-from senaite.dashboard.query.sources import get_group_labels
-from senaite.dashboard.query.sources import get_periods
 from senaite.dashboard.query.sources import to_cell
-from senaite.dashboard.query.sources import to_groups
-from senaite.dashboard.query.sources import to_iso
 from senaite.dashboard.titles import display_title
 
 # Rows of one answer; the page asks for more as the user scrolls on
@@ -83,20 +81,21 @@ def find_period(periods, bucket):
                             "the dashboard."))
 
 
+def shown_groups(name, params, dataset, query, field, env):
+    """The groups of the tile, counted as its source counts them."""
+    if name == "group":
+        rids, counts = group_counts(dataset, query, field)
+        return to_groups(counts, field, dataset, env,
+                         get_group_limit(params))
+    date_field, interval, periods = get_chart_periods(params, dataset, env)
+    counts = count_per_period(dataset, query, date_field, periods, field)
+    return to_groups(sum(counts, Counter()), field, dataset, env,
+                     MAX_STACKS)
+
+
 def shown_keys(name, params, dataset, query, field, env):
     """The values a tile shows on their own; the rest is "Other"."""
-    if name == "group":
-        rids = get_rids(search(dataset, query))
-        counts = count_values(dataset, rids, field)
-        limit = clamp(params.get("limit"), DEFAULT_LIMIT, 1, MAX_GROUPS)
-        groups = to_groups(counts, field, dataset, env, limit)
-    else:
-        date_field = get_date_field(dataset, params.get("date_field"), env)
-        interval, periods = get_periods(params, DEFAULT_PERIODS, env)
-        counts = count_per_period(dataset, query, date_field, periods,
-                                  field)
-        groups = to_groups(sum(counts, Counter()), field, dataset, env,
-                           MAX_STACKS)
+    groups = shown_groups(name, params, dataset, query, field, env)
     return {group["key"] for group in groups} - {OTHER}
 
 
@@ -138,8 +137,8 @@ def select_tile(tile, pick, env):
     field = get_split_field(name, params, dataset, env)
     whole = dict(query)
     if name == "timeseries" and pick.get("bucket"):
-        date_field = get_date_field(dataset, params.get("date_field"), env)
-        interval, periods = get_periods(params, DEFAULT_PERIODS, env)
+        date_field, interval, periods = get_chart_periods(
+            params, dataset, env)
         start, end = find_period(periods, pick["bucket"])
         query[date_field.index] = timeline.to_range(start, end)
     rids = get_rids(search(dataset, query))
@@ -207,16 +206,14 @@ def get_facets(dataset, split_field, env):
 def clean_scope(scope, facets):
     """The values picked per facet, of the facets offered only."""
     if not isinstance(scope, dict):
-        raise ValidationError(_("Invalid parameter ${name}",
-                                mapping={"name": "scope"}))
+        raise invalid("scope")
     names = {field.name for field in facets}
     cleaned = {}
     for name, value in scope.items():
         if value in (None, ""):
             continue
         if name not in names or not isinstance(value, basestring):
-            raise ValidationError(_("Invalid parameter ${name}",
-                                    mapping={"name": "scope"}))
+            raise invalid("scope")
         cleaned[name] = value
     return cleaned
 
@@ -273,11 +270,18 @@ def to_slot(brain, column, dataset, env):
 
 
 def card_slots(brain, names, dataset, env):
+    """The slots of the columns of the names the user may see."""
     return [to_slot(brain, column, dataset, env)
             for column in dataset.find_columns(names, env)]
 
 
-def get_state(brain, dataset):
+def card_slot(brain, name, dataset, env):
+    """The slot of one column, or None without it."""
+    slots = card_slots(brain, [name], dataset, env) if name else []
+    return slots[0] if slots else None
+
+
+def get_state(brain):
     """The workflow state of the object, for its color."""
     state = getattr(brain, "review_state", None)
     return state if isinstance(state, basestring) else None
@@ -295,21 +299,20 @@ def opens(dataset, below=None):
     return bool(parent) and (below is None or parent.dataset != below)
 
 
-def to_row(brain, dataset, env, below=None):
+def to_card_row(brain, dataset, env, below=None):
+    """An object as a row of the list of a tile, after the card of its
+    dataset: a title, lines below it and a note at the side."""
     card = dataset.get_card(env)
-    title = card_slots(brain, [card.title], dataset, env) \
-        if card.title else []
-    note = card_slots(brain, [card.note], dataset, env) \
-        if card.note else []
+    title = card_slot(brain, card.title, dataset, env)
     return {
         "uid": brain.UID,
         "dataset": dataset.name,
         "url": dataset.get_url(brain),
-        "state": get_state(brain, dataset),
-        "title": title[0]["value"] if title else brain.getId,
+        "state": get_state(brain),
+        "title": title["value"] if title else brain.getId,
         "subtitle": card_slots(brain, card.subtitle, dataset, env),
         "detail": card_slots(brain, card.detail, dataset, env),
-        "note": note[0] if note else None,
+        "note": card_slot(brain, card.note, dataset, env),
         "opens": opens(dataset, below),
     }
 
@@ -321,7 +324,7 @@ def to_fact(brain, column, dataset, env):
 
 
 def describe_object(brain, dataset, env):
-    row = to_row(brain, dataset, env)
+    row = to_card_row(brain, dataset, env)
     row["facts"] = [to_fact(brain, column, dataset, env)
                     for column in dataset.get_facts(env)]
     return row
@@ -330,8 +333,7 @@ def describe_object(brain, dataset, env):
 def get_offset(body):
     offset = body.get("offset", 0)
     if not is_number(offset) or offset < 0:
-        raise ValidationError(_("Invalid parameter ${name}",
-                                mapping={"name": "offset"}))
+        raise invalid("offset")
     return offset
 
 
@@ -368,7 +370,7 @@ def list_answer(dataset, rids, split_field, body, env, below=None):
         "total": len(narrowed),
         "offset": offset,
         "facets": [facet for facet in described if facet],
-        "rows": [to_row(get_brain(dataset, rid), dataset, env, below)
+        "rows": [to_card_row(get_brain(dataset, rid), dataset, env, below)
                  for rid in page],
     }
 
@@ -377,12 +379,10 @@ def open_object(body, env):
     """An object opened in a tile, with the objects below it."""
     target = body.get("object")
     if not isinstance(target, dict) or not is_name(target.get("dataset")):
-        raise ValidationError(_("Invalid parameter ${name}",
-                                mapping={"name": "object"}))
+        raise invalid("object")
     uid = target.get("uid")
     if not isinstance(uid, basestring) or not uid:
-        raise ValidationError(_("Invalid parameter ${name}",
-                                mapping={"name": "object"}))
+        raise invalid("object")
     dataset = get_dataset(target["dataset"], env)
     brain = find_brain(dataset, uid, env)
     if dataset.parent and not dataset.children:
@@ -402,13 +402,11 @@ def check_tile_request(body):
     tile = body.get("tile")
     pick = body.get("pick") or {}
     if not isinstance(tile, dict) or not isinstance(pick, dict):
-        raise ValidationError(_("Invalid parameter ${name}",
-                                mapping={"name": "tile"}))
+        raise invalid("tile")
     for name in ("key", "bucket"):
         value = pick.get(name)
         if value is not None and not isinstance(value, basestring):
-            raise ValidationError(_("Invalid parameter ${name}",
-                                    mapping={"name": name}))
+            raise invalid(name)
     return tile, pick
 
 
@@ -416,11 +414,10 @@ def select(body, env):
     """The dataset and the UIDs of the objects of a part of a tile,
     narrowed by the facets picked; for the page that lists them."""
     if not isinstance(body, dict):
-        raise ValidationError(_("Invalid parameter ${name}",
-                                mapping={"name": "drill"}))
+        raise invalid("drill")
     tile, pick = check_tile_request(body)
     dataset, rids, field = select_tile(tile, pick, env)
-    narrowed, facets, scope = narrow(dataset, rids, field, body, env)
+    narrowed = narrow(dataset, rids, field, body, env)[0]
     uids = [get_index_value(dataset.catalog, "UID", rid)
             for rid in sort_rids(dataset, narrowed)]
     return dataset, [uid for uid in uids if uid]
