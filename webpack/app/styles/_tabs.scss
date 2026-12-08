@@ -29,16 +29,29 @@
       display: none;
     }
 
-    // More dashboards than room: the last one fades out at the edge,
-    // so that the list reads as going on
-    &.is-overflowing {
-      mask-image: linear-gradient(to right, #000 calc(100% - 32px),
-                                  transparent);
+  }
+
+  // The way to the dashboards that do not fit: a button at each end of
+  // the list, shown while there is more in its direction
+  .sd-tabs-scroll {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    align-self: stretch;
+    padding: 0 4px;
+    border: 0;
+    background: none;
+    color: var(--sd-ink-2);
+    cursor: pointer;
+
+    &:hover {
+      color: var(--sd-ink);
+      background: var(--sd-hover);
     }
   }
 
   // A short line between the dashboards and what can be done with them
-  > ul + .sd-tab-add {
+  .sd-tab-add {
     position: relative;
     margin-left: 9px;
 
@@ -54,26 +67,29 @@
     }
   }
 
+  // The tabs of SENAITE (Bootstrap 4): links, the one open framed and
+  // standing on the line below
   .sd-tab {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    border: 0;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--sd-radius) var(--sd-radius) 0 0;
     background: none;
-    padding: 10px 12px;
-    border-bottom: 2px solid transparent;
-    color: var(--sd-ink-2);
-    font-weight: 500;
+    color: var(--sd-accent);
     white-space: nowrap;
     cursor: pointer;
 
     &:hover {
-      color: var(--sd-ink);
+      border-color: var(--sd-line) var(--sd-line) var(--sd-line-strong);
     }
 
     &[aria-current="page"] {
-      color: var(--sd-ink);
-      border-bottom-color: var(--sd-accent);
+      border-color: var(--sd-line-strong) var(--sd-line-strong)
+        var(--sd-surface);
+      background: var(--sd-surface);
+      color: var(--sd-ink-2);
     }
   }
 }
@@ -86,9 +102,11 @@
   border: 0;
   background: none;
   color: var(--sd-accent);
+  flex: none;
   padding: 8px 10px;
   border-radius: var(--sd-radius-small);
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 
   &:hover {
@@ -110,8 +128,8 @@
   align-items: center;
   font-size: 12px;
   font-weight: 500;
-  padding: 1px 8px;
-  border-radius: 999px;
+  padding: 1px 6px;
+  border-radius: var(--sd-radius-small);
   background: var(--sd-hover);
   color: var(--sd-ink-2);
   white-space: nowrap;

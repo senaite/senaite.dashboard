@@ -12,7 +12,6 @@ import Toast from "./Toast";
 import ViewActions from "./ViewActions";
 import TileSettings from "../settings/TileSettings";
 import useDashboard from "../hooks/useDashboard";
-import useTheme from "../hooks/useTheme";
 import {nudgeTile, placeTile, settle} from "../layout";
 import {newTileId, tileFromPreset} from "../model";
 import {t} from "../i18n";
@@ -49,7 +48,6 @@ export default function App({api, boot}) {
     presets: boot.presets, categories: boot.categories
   });
   const permissions = boot.permissions;
-  const [theme, setTheme] = useTheme();
 
   const context = useMemo(() => ({
     api,
@@ -147,8 +145,7 @@ export default function App({api, boot}) {
                        datasetsUrl={boot.datasets_url}
                        onEdit={() => setEditing(true)}
                        onEditDraft={() => open(view.id, true)}
-                       onDialog={setDialog}
-                       theme={theme} onTheme={setTheme}/>
+                       onDialog={setDialog}/>
         ) : null}
       </Tabs>
 

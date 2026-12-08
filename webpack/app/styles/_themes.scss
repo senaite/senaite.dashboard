@@ -8,10 +8,13 @@
 // the listing tone is too pale for a mark on white (sample due, to be
 // verified), the stronger A700 tone of the same color is used.
 //
-// A theme is picked with `data-sd-theme` on the root element: "light",
-// "dark" or "auto", which follows the system setting. The name of a
-// theme is also its `color-scheme`, so form controls and scrollbars
-// follow it.
+// The dashboard shows the light theme, as SENAITE has no dark one and a
+// dark dashboard in a light SENAITE would be a page of its own. The dark
+// theme is kept for when SENAITE has one: `data-sd-theme` on the root
+// element picks "light", "dark" or "auto", which follows the system
+// setting, and SENAITE or an add-on may set it. The dashboard offers no
+// choice itself. The name of a theme is also its `color-scheme`, so form
+// controls and scrollbars follow it.
 
 @use "sass:map";
 

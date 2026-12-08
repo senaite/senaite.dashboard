@@ -18,9 +18,9 @@
   padding: 6px;
   list-style: none;
   background: var(--sd-surface);
-  border: 1px solid var(--sd-line);
+  border: 1px solid var(--sd-line-strong);
   border-radius: var(--sd-radius);
-  box-shadow: 0 12px 32px var(--sd-shadow);
+  box-shadow: 0 6px 12px var(--sd-shadow);
 
   button {
     display: flex;

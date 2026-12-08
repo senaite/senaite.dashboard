@@ -3,9 +3,10 @@
 .sd-app,
 .sd-drawer,
 .sd-dialog {
-  --sd-radius: 6px;
-  --sd-radius-small: 4px;
-  --sd-focus-ring: 0 0 0 3px var(--sd-focus-ring);
+  // The corners of SENAITE's buttons and fields (Bootstrap 4)
+  --sd-radius: 4px;
+  --sd-radius-small: 3px;
+  --sd-focus-ring: 0 0 0 3px var(--sd-focus);
   color: var(--sd-ink);
   font-size: 14px;
   line-height: 1.45;
