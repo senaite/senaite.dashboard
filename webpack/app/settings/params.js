@@ -26,14 +26,17 @@ function forDataset(params, dataset) {
       filters[name] = value;
     }
   });
-  const groupable = dataset.fields.filter((field) => field.groupable);
+  // Grouping needs a field the dataset can group by, which a field it
+  // only filters on (a field of the sample without an index) is not
+  const groupable = dataset.fields.filter((field) => field.groupable)
+    .map((field) => field.name);
   return {
     ...params,
     dataset: dataset.name,
     filters,
-    group_by: names.includes(params.group_by) ? params.group_by
-      : (groupable[0] || {}).name,
-    stack_by: names.includes(params.stack_by) ? params.stack_by : null,
+    group_by: groupable.includes(params.group_by) ? params.group_by
+      : groupable[0],
+    stack_by: groupable.includes(params.stack_by) ? params.stack_by : null,
     columns: (params.columns || []).filter((name) =>
       dataset.columns.some((column) => column.name === name)),
     span: dataset.spans.some((span) => span.name === params.span)
