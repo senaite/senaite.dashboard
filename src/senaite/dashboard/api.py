@@ -19,6 +19,7 @@ from senaite.dashboard.library.builders import span  # noqa: F401
 from senaite.dashboard.library.builders import table  # noqa: F401
 from senaite.dashboard.library.builders import tile_params  # noqa: F401
 from senaite.dashboard.library.builders import to_presets  # noqa: F401
+from senaite.dashboard.library.builders import values  # noqa: F401
 from senaite.dashboard.library.builders import worksheets  # noqa: F401
 from senaite.dashboard.query.datasets import COL_DATE  # noqa: F401
 from senaite.dashboard.query.datasets import COL_DUE  # noqa: F401

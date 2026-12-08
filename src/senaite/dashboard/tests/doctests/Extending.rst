@@ -106,6 +106,30 @@ linked by an index holding their UIDs:
     >>> point.groupable
     False
 
+With `direct=True` the catalog of the dataset may index the field
+itself; the analyses use it where it does, and search the samples
+first where it does not:
+
+    >>> api.JoinedField(samples, "getSamplePointUID", "getAncestorsUIDs",
+    ...                 _("Sample"), direct=True).direct
+    True
+
+A field that needs an index is only offered where the catalog has it:
+
+    >>> SERIALS = api.Dataset(
+    ...     name="instrument-serials",
+    ...     title=_("Instruments"),
+    ...     catalog=SETUP_CATALOG,
+    ...     portal_type="Instrument",
+    ...     fields=[
+    ...         api.Field("created", _("Created"), api.DATE),
+    ...         api.Field("getSerialNo", _("Serial number"), api.TEXT,
+    ...                   needs_index=True),
+    ...     ],
+    ... )
+    >>> [field.name for field in SERIALS.get_fields(env)]
+    ['created']
+
 
 Values
 ------
@@ -135,6 +159,14 @@ placed at. The age of an instrument in days is such a number:
     >>> registry.unregisterUtility(
     ...     AGES, IDashboardDataset, name="instrument-ages")
     True
+
+The library builds a tile of values with `api.values`, with limits of
+its own where the objects have no specification:
+
+    >>> tile = api.values(_("Age"), api.tile_params("instrument-ages", {}),
+    ...                   high=365)
+    >>> tile["type"], tile["source"], tile["options"]
+    ('values', 'values', {'max': 365})
 
 
 Cards and links

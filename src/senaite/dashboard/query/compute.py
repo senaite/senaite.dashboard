@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Data sources: what computes the data of a tile.
+"""The entry point: a tile's source looked up, checked, run and cached.
 
 `compute` is the one entry point. It looks the source up, checks the
 parameters against what the source declares, runs it with the

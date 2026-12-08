@@ -85,6 +85,20 @@ def span(title, params):
                             (3, 2))
 
 
+def values(title, params, low=None, high=None):
+    """Values of objects over time, e.g. the results of one analysis.
+
+    :param low: a lower limit of the tile's own, instead of the
+        specification's
+    :param high: an upper limit, likewise
+    """
+    options = {"min": low, "max": high}
+    options = {key: value for key, value in options.items()
+               if value is not None}
+    return make_preset_tile("values", "values", title, params, options,
+                            (8, 4))
+
+
 def translate_title(title, languages=None):
     """Translate a title, into several languages for a stored tile."""
     if not languages:
