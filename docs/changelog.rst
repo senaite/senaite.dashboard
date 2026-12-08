@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #32 Draw Levey-Jennings charts and set their baseline in the editor
 - #31 Levey-Jennings statistics and Westgard rules for charts of values
 - #30 Bring the internal documentation up to date, add a values builder
 - #29 Share the setup of the tests, test the points of reference analyses

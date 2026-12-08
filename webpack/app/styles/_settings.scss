@@ -208,3 +208,15 @@
     margin-bottom: 8px;
   }
 }
+
+// Two dates of a period side by side, with a word between them
+.sd-range {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  .sd-input {
+    flex: 1;
+    min-width: 0;
+  }
+}

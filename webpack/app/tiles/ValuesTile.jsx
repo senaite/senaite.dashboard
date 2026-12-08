@@ -10,18 +10,32 @@ import {formatNumber} from "../format";
 const LEGEND_HEIGHT = 30;
 const FOOT_HEIGHT = 24;
 
-// How many objects have a value, of how many found, and how many of
-// those are out of their range
+// A count of the line below the chart, in the color of what it counts
+function FootCount({count, name, className}) {
+  if (!count) {
+    return null;
+  }
+  return (
+    <span className={className}>
+      {format(name, {count: formatNumber(count)})}
+    </span>
+  );
+}
+
+// How many objects have a value, of how many found, how many of those
+// are out of their range and, on a baseline, how many reject their run
+// or warn
 function Foot({data}) {
   return (
     <div className="sd-valuechart-foot">
       <span>{format("of_total", {shown: formatNumber(data.measured),
                                  total: formatNumber(data.total)})}</span>
-      {data.out ? (
-        <span className="is-out">
-          {format("out_of_range_count", {count: formatNumber(data.out)})}
-        </span>
-      ) : null}
+      <FootCount count={data.rejected} name="rejected_count"
+                 className="is-out"/>
+      <FootCount count={data.warnings} name="warning_count"
+                 className="is-warning"/>
+      <FootCount count={data.out} name="out_of_range_count"
+                 className="is-out"/>
     </div>
   );
 }

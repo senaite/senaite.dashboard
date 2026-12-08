@@ -113,6 +113,15 @@ export function DecimalInput({value, onChange, label}) {
   );
 }
 
+// A day, as the ISO date "2026-09-01", or nothing
+export function DateInput({value, onChange, label}) {
+  return (
+    <input className="sd-input is-date" type="date" value={value || ""}
+           aria-label={label}
+           onChange={(event) => onChange(event.target.value || null)}/>
+  );
+}
+
 export function TextInput({value, onChange, label, placeholder, required}) {
   return (
     <input className="sd-input" type="text" value={value || ""}

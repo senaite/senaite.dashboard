@@ -393,6 +393,20 @@ Results over time
     points from the catalog (see above). Text results and those the
     user may not read are left out either way.
 
+Levey-Jennings charts
+    A tile of values with a baseline (`params.baseline`, a period
+    as `{"min": date, "max": date}`) is a Levey-Jennings chart. The
+    values of that period give each series, one control on one
+    reference sample, its mean and standard deviation; the chart draws
+    the mean and the lines at 1, 2 and 3 SD instead of the range, and
+    marks the points that break a Westgard rule: amber for a warning
+    (1-2s), red for a rule that rejects the run (1-3s, 2-2s, R-4s,
+    4-1s, 10x). The rules run along one control; across the levels of
+    one run they would need the run, which a point does not know. One
+    control is drawn in its unit, several in standard deviations. The
+    baseline is a fixed period: placeholders such as `$today-90d` work
+    but move it with the calendar, which hides a drift.
+
 What the catalog cannot answer otherwise (out of range rates over
 thousands of results, history) belongs in a data source of its own,
 for example on top of a copy of the data in a relational database.
