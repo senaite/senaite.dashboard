@@ -256,7 +256,7 @@ function zText(z) {
   return `${sign}${formatValue(Math.round(Math.abs(z) * 10) / 10)} SD`;
 }
 
-// The Westgard rules a point breaks, as they are written: 1-3s, R-4s
+// The Westgard rules a point breaks, as they are written: 1-3s, 2-2s
 function rulesText(rules) {
   return rules.map((rule) => rule.replace("_", "-")).join(", ");
 }

@@ -400,9 +400,10 @@ Levey-Jennings charts
     reference sample, its mean and standard deviation; the chart draws
     the mean and the lines at 1, 2 and 3 SD instead of the range, and
     marks the points that break a Westgard rule: amber for a warning
-    (1-2s), red for a rule that rejects the run (1-3s, 2-2s, R-4s,
-    4-1s, 10x). The rules run along one control; across the levels of
-    one run they would need the run, which a point does not know. One
+    (1-2s), red for a rule that rejects the run (1-3s, 2-2s, 4-1s,
+    10x). The rules run along one control. R-4s is not checked: it
+    compares the levels within one run, and needs the run of a point,
+    its worksheet, which a point does not know yet. One
     control is drawn in its unit, several in standard deviations. The
     baseline is a fixed period: placeholders such as `$today-90d` work
     but move it with the calendar, which hides a drift.

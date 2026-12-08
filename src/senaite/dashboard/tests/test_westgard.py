@@ -44,8 +44,9 @@ class RulesTestCase(unittest.TestCase):
     def test_two_in_a_row_beyond_2_sd_on_one_side(self):
         self.assertEqual(rules_at_end([2.2, 2.5]), ["2_2s"])
 
-    def test_two_in_a_row_beyond_2_sd_on_either_side(self):
-        self.assertEqual(rules_at_end([-2.1, 2.3]), ["R_4s"])
+    def test_two_runs_beyond_2_sd_on_either_side_only_warn(self):
+        # R-4s is a rule within one run, not along one control
+        self.assertEqual(rules_at_end([-2.1, 2.3]), ["1_2s"])
 
     def test_four_in_a_row_beyond_1_sd(self):
         self.assertEqual(rules_at_end([1.2, 1.5, 1.1, 1.8]), ["4_1s"])
