@@ -1,4 +1,4 @@
-import React, {useState} from "react";
+import React, {useEffect, useRef, useState} from "react";
 
 import Icon from "./Icon";
 import Loader from "./Loader";
@@ -78,8 +78,40 @@ function TabBadge({dashboard, manage}) {
 
 // The dashboards a user can switch between. Each is a page of its own,
 // so this is navigation, not a tab widget.
+// Whether the list scrolls, and the active tab in view: with more
+// dashboards than room, the list scrolls rather than taking a line of
+// its own, and the one open must not be hidden at its end
+function useTabList(activeId, count) {
+  const ref = useRef(null);
+  const [overflowing, setOverflowing] = useState(false);
+  useEffect(() => {
+    const list = ref.current;
+    if (!list) {
+      return undefined;
+    }
+    const measure = () => setOverflowing(
+      list.scrollWidth > list.clientWidth + 1);
+    measure();
+    if (typeof ResizeObserver === "undefined") {
+      return undefined;
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [count]);
+  useEffect(() => {
+    const list = ref.current;
+    const active = list && list.querySelector("[aria-current='page']");
+    if (active && active.scrollIntoView) {
+      active.scrollIntoView({block: "nearest", inline: "nearest"});
+    }
+  }, [activeId]);
+  return [ref, overflowing];
+}
+
 export function Tabs({dashboards, activeId, manage, progress, onOpen,
                      children}) {
+  const [listRef, overflowing] = useTabList(activeId, dashboards.length);
   return (
     <nav className="sd-tabs" aria-label={t("dashboards")}>
       {progress ? (
@@ -87,7 +119,7 @@ export function Tabs({dashboards, activeId, manage, progress, onOpen,
           <Loader label={format("loading_progress", progress)}/>
         </div>
       ) : null}
-      <ul>
+      <ul ref={listRef} className={overflowing ? "is-overflowing" : null}>
         {dashboards.map((dashboard) => (
           <li key={dashboard.id}>
             <button type="button" className="sd-tab"
