@@ -40,13 +40,13 @@ export default function TileSettings({tile, onChange, onClose, context,
             onSaveToLibrary(description);
           }}/>
       ) : null}
-      <Section title={t("tile_title")}>
+      <Section title={t("tile_title")} help="tile_title">
         <TextInput label={t("tile_title")} value={titleText(tile.title)}
                    onChange={(text) => update({
                      title: withTitle(tile.title, text)})}/>
       </Section>
       {types.length > 1 ? (
-        <Section title={t("tile_type")}>
+        <Section title={t("tile_type")} help="tile_type">
           <Segmented label={t("tile_type")} value={tile.type}
                      options={types.map((item) => ({
                        value: item.name, title: t(item.label),

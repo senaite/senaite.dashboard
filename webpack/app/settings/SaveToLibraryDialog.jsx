@@ -13,7 +13,7 @@ export default function SaveToLibraryDialog({onSave, onClose}) {
             onClose={onClose}
             onSubmit={() => onSave(description.trim())}>
       <p className="sd-hint">{t("save_to_library_hint")}</p>
-      <Field label={t("description")}>
+      <Field label={t("description")} help="library_description">
         <TextInput label={t("description")} value={description}
                    onChange={setDescription}/>
       </Field>

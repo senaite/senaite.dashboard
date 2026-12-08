@@ -27,9 +27,6 @@ UI_STRINGS = OrderedDict([
     ("back_to_dashboard", _("Back to the dashboard")),
     ("baseline", _("Baseline")),
     ("baseline_from", _("Baseline from")),
-    ("baseline_hint",
-     _("The values of this period give the mean and the standard deviation "
-       "of a Levey-Jennings chart")),
     ("baseline_to", _("Baseline to")),
     ("before_now", _("Before now")),
     ("cancel", _("Cancel")),
@@ -126,6 +123,7 @@ UI_STRINGS = OrderedDict([
     ("group_by", _("Group by")),
     ("hide", _("Remove")),
     ("hours", _("h")),
+    ("help", _("Help")),
     ("index", _("Index")),
     ("interval", _("Interval")),
     ("interval_day", _("Daily")),
@@ -152,16 +150,12 @@ UI_STRINGS = OrderedDict([
     ("library_hint", _("Pick a tile to add it to the dashboard. You can "
                        "change it afterwards.")),
     ("limit", _("Entries")),
-    ("limit_hint", _("Drawn and checked instead of the specification")),
     ("link", _("Link")),
-    ("link_hint", _("Page the title leads to, e.g. samples")),
     ("loading", _("Loading")),
     ("loading_progress", _("Loading data, {done} of {total} ready")),
     ("lower_limit", _("Lower limit")),
     ("manage_datasets", _("Manage datasets")),
     ("manage_datasets_hint", _("Make more types available to tiles")),
-    ("markdown_hint", _("**bold**, *italic*, # heading, - list, "
-                        "[text](samples) for a link")),
     ("me", _("Me")),
     ("measured", _("Measured")),
     ("median", _("Median")),
@@ -297,6 +291,237 @@ UI_STRINGS = OrderedDict([
 ])
 
 
+# The help texts behind the "?" of a field (components/Help.jsx), by
+# its topic, a line each. The page gets each as `help_<topic>`, its
+# lines joined by newlines. A line that starts with "Example:",
+# "Empty:" or "Note:", or with a choice in quotes, is drawn with an
+# icon; a translation starts the same line with "Beispiel:",
+# "Leer:", "Achtung:" or the translated choice.
+HELP_TEXTS = OrderedDict([
+    ("advanced", (
+        _("The parameters of the tile as JSON, for what the fields above do "
+          "not offer."),
+        _("A change applies when you leave the field, and only if the text "
+          "is a valid JSON object."),
+        _("Note: a mistake here can leave the tile without data."),
+    )),
+    ("baseline", (
+        _("The period whose values give the mean and the standard deviation "
+          "of the chart. With a baseline the chart becomes a Levey-Jennings "
+          "chart: each point is drawn in standard deviations from that "
+          "mean, with the Westgard rules it breaks."),
+        _("Empty: no Levey-Jennings chart; the chart shows the "
+          "specification of the values, if they have one."),
+    )),
+    ("chart_style", (
+        _("How the course over time is drawn."),
+        _("\"Columns\": one column per period."),
+        _("\"Area\": a filled line, good to show a share of the whole."),
+        _("\"Line\": just the line, best to compare several series."),
+    )),
+    ("color", (
+        _("The color of the number, to tell tiles apart at a glance or to "
+          "mark what needs attention."),
+    )),
+    ("column_kind", (
+        _("How a table shows the values of this column: as text, a date, a "
+          "number or a status."),
+    )),
+    ("column_lab_only", (
+        _("A column for the laboratory only. Tables of client contacts "
+          "leave it out."),
+    )),
+    ("column_name", (
+        _("The metadata column of the catalog the values come from. Tables "
+          "read the values from there, without waking up the objects."),
+    )),
+    ("columns", (
+        _("The columns of the table, in the order of the dataset. A manager "
+          "decides on the datasets page which columns a dataset offers."),
+    )),
+    ("dashboard_title", (
+        _("The name of the dashboard on its tab. It is kept per language: "
+          "you change it in the language you are using now."),
+    )),
+    ("dataset", (
+        _("What the tile counts or lists, e.g. samples, analyses or "
+          "worksheets. Managers make datasets available on the datasets "
+          "page."),
+        _("Note: when you change it, the filters and fields that the new "
+          "dataset does not have are dropped."),
+    )),
+    ("dataset_lab_only", (
+        _("Only users of the laboratory can pick this dataset for a tile. "
+          "Client contacts do not see it at all."),
+    )),
+    ("dataset_title", (
+        _("The name of the dataset, as tiles offer it under \"Show\". It is "
+          "kept per language."),
+    )),
+    ("dataset_type", (
+        _("The type of objects the dataset is made of, e.g. samples or "
+          "analyses."),
+        _("Note: it is set once. A saved dataset keeps its type."),
+    )),
+    ("date_field", (
+        _("The date that puts an object into a period, e.g. when it was "
+          "created or received."),
+    )),
+    ("date_field_values", (
+        _("The date each value is placed at on the chart. The most recent "
+          "objects by this date are shown."),
+    )),
+    ("examples", (
+        _("Values found in the catalog for this entry, to recognize what it "
+          "holds."),
+    )),
+    ("field_index", (
+        _("The index of the catalog the field searches in."),
+    )),
+    ("field_kind", (
+        _("What the values of the field are. It decides how tiles filter by "
+          "it and how they show it."),
+        _("Example: a date gets periods like \"this week\", a status shows "
+          "its title and color, a reference the title of the object it "
+          "points to."),
+    )),
+    ("field_lab_only", (
+        _("A field for the laboratory only. Client contacts cannot filter "
+          "or group by it."),
+    )),
+    ("filters", (
+        _("Which objects the tile takes into account. Each filter narrows "
+          "the objects down; all filters apply together."),
+        _("Example: status \"received\" and sample type \"Water\"."),
+        _("Empty: no filter; the tile takes every object of the dataset the "
+          "user may see."),
+    )),
+    ("for_roles", (
+        _("The roles that see this dashboard."),
+        _("Empty: nobody selected; everybody sees it."),
+    )),
+    ("group_by", (
+        _("The field whose values make the groups, e.g. the sample type or "
+          "the status. Each group shows how many objects have that value."),
+    )),
+    ("interval", (
+        _("The length of one period of the course: a day, a week or a "
+          "month."),
+    )),
+    ("library_description", (
+        _("A line on what the tile shows. It helps others pick the right "
+          "tile from the library."),
+    )),
+    ("limit_groups", (
+        _("How many groups the tile shows, the largest first, at most 50. "
+          "The smaller ones add up to \"Other\"."),
+    )),
+    ("limit_points", (
+        _("How many values the chart shows, the most recent first. Up to "
+          "500; up to 2000 for users of the laboratory where the catalog "
+          "keeps the values."),
+    )),
+    ("limit_rows", (
+        _("How many rows the table shows, at most 50. If there are more, "
+          "the table says how many it shows of how many."),
+    )),
+    ("link", (
+        _("The page the title of the tile leads to, as a path of the site "
+          "or a full address."),
+        _("Example: samples"),
+        _("Empty: the title leads to the listing of the dataset."),
+    )),
+    ("links", (
+        _("The links the tile shows, each with a title and an address. An "
+          "address without http:// is a path of the site, e.g. samples."),
+    )),
+    ("lower_limit", (
+        _("The lowest value that is still in order. It is drawn and checked "
+          "instead of the specification, e.g. for a discharge target that "
+          "is in no specification."),
+        _("Empty: the specification of the values applies."),
+    )),
+    ("note_style", (
+        _("How the note stands out."),
+        _("\"Plain\": text only."),
+        _("\"Notice\": highlighted, for information."),
+        _("\"Important\": highlighted as a warning, for what must not be "
+          "missed."),
+    )),
+    ("note_text", (
+        _("The text of the note, in Markdown. It is kept per language."),
+        _("Example: **bold**, *italic*, # heading, - list, [text](samples) "
+          "for a link."),
+    )),
+    ("periods", (
+        _("How many periods the course goes back, counted from today. At "
+          "most 92 days, 104 weeks or 60 months."),
+    )),
+    ("points_to", (
+        _("For a reference: the type of the objects it points to. Tiles "
+          "then show the titles of those objects instead of their ids."),
+    )),
+    ("scope", (
+        _("Who the dashboard is for."),
+        _("\"Only for me\": a personal dashboard nobody else sees."),
+        _("\"For everybody\": a global dashboard. It starts as a draft; "
+          "users see it once you publish it."),
+    )),
+    ("sort_on", (
+        _("The date the rows are sorted by, the newest or the oldest first."),
+    )),
+    ("source", (
+        _("What the tile does with the objects."),
+        _("\"Count\": how many there are, with their course if you like."),
+        _("\"Group\": how many per value of a field."),
+        _("\"Over time\": how many per day, week or month."),
+        _("\"List\": a table of the first objects."),
+        _("\"Duration\": how long it takes from one date to another."),
+        _("\"Values\": the results themselves, e.g. as a control chart."),
+    )),
+    ("span", (
+        _("Which time is measured, from one date to another, e.g. from "
+          "reception to verification. The tile shows the average, with the "
+          "median and the 90th percentile. Managers set the spans on the "
+          "datasets page."),
+    )),
+    ("stack_by", (
+        _("Splits each period by the values of a field, e.g. by sample "
+          "type, at most 12 of them."),
+        _("Empty: one total per period."),
+    )),
+    ("start", (
+        _("What the new dashboard starts with: no tiles, or a copy of the "
+          "tiles of the dashboard you are looking at."),
+    )),
+    ("tile_title", (
+        _("The heading of the tile. It is kept per language: you change it "
+          "in the language you are using now."),
+    )),
+    ("tile_type", (
+        _("How the tile shows its data. Which displays are offered depends "
+          "on the kind of data."),
+    )),
+    ("trend", (
+        _("Draws a small line under the number with its course over the "
+          "last periods."),
+    )),
+    ("upper_limit", (
+        _("The highest value that is still in order. It is drawn and "
+          "checked instead of the specification."),
+        _("Empty: the specification of the values applies."),
+    )),
+])
+
+
+def translate_help(lines):
+    """A help text, its lines translated and joined by newlines"""
+    return u"\n".join(translate(line, to_utf8=False) for line in lines)
+
+
 def get_ui_strings():
-    return OrderedDict((key, translate(msg, to_utf8=False))
-                       for key, msg in UI_STRINGS.items())
+    strings = OrderedDict((key, translate(msg, to_utf8=False))
+                          for key, msg in UI_STRINGS.items())
+    for topic, lines in HELP_TEXTS.items():
+        strings["help_" + topic] = translate_help(lines)
+    return strings

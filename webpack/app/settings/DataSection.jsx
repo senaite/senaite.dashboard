@@ -2,7 +2,7 @@ import React from "react";
 
 import FilterEditor from "./FilterEditor";
 import SOURCE_FIELDS, {options} from "./SourceFields";
-import {Field, Section, Segmented, Select} from "./controls";
+import {Field, Label, Section, Segmented, Select} from "./controls";
 import {datasetsFor, paramsOnDataset, switchSource} from "./params";
 import {t} from "../i18n";
 import {typesFor} from "../tiles/registry";
@@ -17,7 +17,7 @@ function SourceField({tile, update, context}) {
             typesFor(source.output).length)
     .map((source) => ({value: source.name, title: source.title}));
   return (
-    <Field label={t("source")} group>
+    <Field label={t("source")} help="source" group>
       <Segmented label={t("source")} value={tile.source} options={kinds}
                  onChange={(name) => update(
                    switchSource(tile, name, context))}/>
@@ -32,7 +32,7 @@ function MissingDataset({tile, update, context}) {
   return (
     <Section title={t("data")}>
       <SourceField tile={tile} update={update} context={context}/>
-      <Field label={t("dataset")} hint={t("dataset_missing")}>
+      <Field label={t("dataset")} help="dataset" hint={t("dataset_missing")}>
         <Select label={t("dataset")} options={options(datasets)} value=""
                 allowEmpty="–"
                 onChange={(name) => name && update({
@@ -63,7 +63,7 @@ export default function DataSection({tile, update, context}) {
   return (
     <Section title={t("data")}>
       <SourceField tile={tile} update={update} context={context}/>
-      <Field label={t("dataset")}>
+      <Field label={t("dataset")} help="dataset">
         <Select label={t("dataset")} options={options(datasets)}
                 value={dataset.name}
                 onChange={(name) => update({
@@ -76,7 +76,10 @@ export default function DataSection({tile, update, context}) {
                       limits={context.limits}
                       defaultTrend={context.defaultTrend}/>
       ) : null}
-      <h4 className="sd-subtitle">{t("filters")}</h4>
+      <h4 className="sd-subtitle">
+        <Label text={t("filters")} help="filters"
+               className="sd-section-text"/>
+      </h4>
       <FilterEditor api={context.api} dataset={dataset}
                     filters={params.filters || {}}
                     onChange={(filters) => setParam({filters})}/>

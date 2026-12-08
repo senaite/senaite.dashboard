@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from "react";
 
+import {Label} from "./controls";
 import {t} from "../i18n";
 
 // The parameters of the tile as JSON, for what the other controls
@@ -47,7 +48,7 @@ export default function AdvancedSection({tile, update}) {
   };
   return (
     <details className="sd-advanced">
-      <summary>{t("advanced")}</summary>
+      <summary><Label text={t("advanced")} help="advanced"/></summary>
       <textarea className="sd-input is-code" rows={12} value={text}
                 spellCheck={false} aria-label={t("advanced")}
                 onFocus={() => { editing.current = true; }}

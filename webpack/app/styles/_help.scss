@@ -1,0 +1,129 @@
+// Help: the "?" next to a label and the card it opens
+// (components/Help.jsx)
+
+// A label and its "?" on one line
+.sd-labelrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+}
+
+// The "?": a small ring in the grey of the labels, in the accent while
+// it is pointed at or its card is open
+.sd-help {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--sd-line-strong);
+  border-radius: 50%;
+  color: var(--sd-muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  text-transform: none;
+  cursor: pointer;
+  user-select: none;
+
+  &:hover,
+  &[aria-expanded="true"] {
+    border-color: var(--sd-accent);
+    color: var(--sd-accent);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--sd-accent);
+    color: var(--sd-accent);
+    box-shadow: var(--sd-focus-ring);
+  }
+}
+
+// The card, placed on the page by the script
+.sd-tip {
+  --sd-radius: 4px;
+  --sd-focus-ring: 0 0 0 3px var(--sd-focus);
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 10px 12px 11px;
+  border: 1px solid var(--sd-line-strong);
+  border-radius: var(--sd-radius);
+  background: var(--sd-surface);
+  box-shadow: 0 4px 14px var(--sd-shadow);
+  color: var(--sd-ink);
+  font-size: 13px;
+  font-weight: normal;
+  line-height: 1.45;
+  text-align: left;
+  text-transform: none;
+  white-space: normal;
+
+  * {
+    box-sizing: border-box;
+  }
+
+  p {
+    margin: 0 0 6px;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.sd-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+
+  strong {
+    font-weight: 600;
+  }
+}
+
+.sd-tip-ring {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--sd-accent);
+  border-radius: 50%;
+  color: var(--sd-accent);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+// A line with an icon: an example, what empty means, a choice, a note
+.sd-tip-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--sd-ink-2);
+
+  b {
+    color: var(--sd-ink);
+    font-weight: 600;
+  }
+
+  &.is-note .sd-tip-icon {
+    color: var(--sd-warning);
+  }
+}
+
+.sd-tip-icon {
+  flex: none;
+  width: 18px;
+  height: 14px;
+  margin-top: 2px;
+  color: var(--sd-muted);
+}

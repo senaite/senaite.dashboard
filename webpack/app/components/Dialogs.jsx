@@ -13,12 +13,12 @@ export function NewDashboardDialog({manage, canCopy, onCreate, onClose}) {
             onClose={onClose}
             onSubmit={() => title.trim() && onCreate({
               title: title.trim(), scope, copy: start === "copy"})}>
-      <Field label={t("dashboard_title")}>
+      <Field label={t("dashboard_title")} help="dashboard_title">
         <TextInput label={t("dashboard_title")} value={title}
                    onChange={setTitle} required/>
       </Field>
       {manage ? (
-        <Field label={t("for_roles")} group>
+        <Field label={t("for_roles")} help="scope" group>
           <Segmented label={t("for_roles")} value={scope}
                      options={[
                        {value: "personal", title: t("new_personal"),
@@ -29,7 +29,7 @@ export function NewDashboardDialog({manage, canCopy, onCreate, onClose}) {
         </Field>
       ) : null}
       {canCopy ? (
-        <Field label={t("new_dashboard_hint")} group>
+        <Field label={t("new_dashboard_hint")} help="start" group>
           <Segmented label={t("new_dashboard_hint")} value={start}
                      options={[
                        {value: "empty", title: t("start_empty")},
@@ -66,12 +66,13 @@ export function DashboardSettingsDialog({view, roles, onSave, onClose}) {
     <Dialog title={t("settings")} submitLabel={t("save")} onClose={onClose}
             onSubmit={() => title.trim() && onSave({
               title: title.trim(), roles: global ? selected : undefined})}>
-      <Field label={t("dashboard_title")}>
+      <Field label={t("dashboard_title")} help="dashboard_title">
         <TextInput label={t("dashboard_title")} value={title}
                    onChange={setTitle} required/>
       </Field>
       {global ? (
-        <Field label={t("for_roles")} group hint={selected.length ? null
+        <Field label={t("for_roles")} help="for_roles" group
+               hint={selected.length ? null
           : t("for_everybody")}>
           <RoleChecks roles={roles} selected={selected} label={t("for_roles")}
                       onChange={setSelected}/>
