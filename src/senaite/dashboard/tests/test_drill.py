@@ -3,11 +3,7 @@
 
 import unittest
 
-from bika.lims import api as lims_api
 from DateTime import DateTime
-from plone.app.testing import TEST_USER_ID
-from plone.app.testing import login
-from plone.app.testing import setRoles
 from senaite.core.catalog import CONTACT_CATALOG
 from senaite.dashboard import api
 from senaite.dashboard.browser import listing
@@ -20,8 +16,7 @@ from senaite.dashboard.query.datasets import COL_DATE
 from senaite.dashboard.query.datasets import COL_DUE
 from senaite.dashboard.query.datasets import Column
 from senaite.dashboard.query.datasets import default_card
-from senaite.dashboard.tests.layers import DASHBOARD_TESTING
-from zope.component import getGlobalSiteManager
+from senaite.dashboard.tests.base import DashboardTestCase
 
 CONTACTS = api.Dataset(
     name="drill-contacts",
@@ -94,24 +89,14 @@ class RowsTestCase(unittest.TestCase):
         self.assertFalse(drill.opens(CONTACTS))
 
 
-class DrillTestCase(unittest.TestCase):
-    layer = DASHBOARD_TESTING
+class DrillTestCase(DashboardTestCase):
 
     def setUp(self):
-        self.portal = self.layer["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["LabManager"])
-        login(self.portal, "test-user")
-        self.env = api.Environment()
-        getGlobalSiteManager().registerUtility(
-            CONTACTS, IDashboardDataset, name="drill-contacts")
-        container = self.portal.bika_setup.bika_labcontacts
+        super(DrillTestCase, self).setUp()
+        self.as_lab_manager()
+        self.register(CONTACTS, IDashboardDataset, "drill-contacts")
         for first, last in ((u"Tomas", u"Weber"), (u"Marta", u"Ruiz")):
-            lims_api.create(container, "LabContact", Firstname=first,
-                            Lastname=last)
-
-    def tearDown(self):
-        getGlobalSiteManager().unregisterUtility(
-            CONTACTS, IDashboardDataset, name="drill-contacts")
+            self.add_lab_contact(first, last)
 
     def tile(self, source="count"):
         return {"source": source, "params": {"dataset": "drill-contacts"}}

@@ -4,9 +4,6 @@
 import unittest
 
 from bika.lims import api as lims_api
-from plone.app.testing import TEST_USER_ID
-from plone.app.testing import login
-from plone.app.testing import setRoles
 from senaite.core.catalog import CONTACT_CATALOG
 from senaite.dashboard import api
 from senaite.dashboard.interfaces import IDashboardDataset
@@ -15,8 +12,8 @@ from senaite.dashboard.query import compute
 from senaite.dashboard.query import results
 from senaite.dashboard.query import sources
 from senaite.dashboard.routes import data
+from senaite.dashboard.tests.base import DashboardTestCase
 from senaite.dashboard.tests.layers import DASHBOARD_TESTING
-from zope.component import getGlobalSiteManager
 
 # The value of a lab contact is the length of its first name; one
 # without an "a" in it has no value, as a result the user may not read
@@ -53,26 +50,15 @@ PLAIN = api.Dataset(
 DATASETS = {"values-contacts": CONTACTS, "values-plain": PLAIN}
 
 
-class ValuesTestCase(unittest.TestCase):
-    layer = DASHBOARD_TESTING
+class ValuesTestCase(DashboardTestCase):
 
     def setUp(self):
-        self.portal = self.layer["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["LabManager"])
-        login(self.portal, "test-user")
-        self.env = api.Environment()
+        super(ValuesTestCase, self).setUp()
+        self.as_lab_manager()
         for name, dataset in DATASETS.items():
-            getGlobalSiteManager().registerUtility(
-                dataset, IDashboardDataset, name=name)
-        container = self.portal.bika_setup.bika_labcontacts
+            self.register(dataset, IDashboardDataset, name)
         for first in VALUES:
-            lims_api.create(container, "LabContact", Firstname=first,
-                            Lastname=u"Example")
-
-    def tearDown(self):
-        for name, dataset in DATASETS.items():
-            getGlobalSiteManager().unregisterUtility(
-                dataset, IDashboardDataset, name=name)
+            self.add_lab_contact(first)
 
     def values(self, dataset="values-contacts", **params):
         params["dataset"] = dataset
