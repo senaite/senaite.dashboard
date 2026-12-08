@@ -238,6 +238,20 @@ def get_reference(analysis):
     return analysis.getSample()
 
 
+def to_reference_point(point, brain, reference_uid, reference_id,
+                       reference_title):
+    """The point of a reference analysis in the series of its reference
+    sample, labelled with the reference analyses group of its worksheet.
+    """
+    return dict(point, **{
+        "label": api.safe_unicode(brain.getReferenceAnalysesGroupID
+                                  or reference_id),
+        "series": u"{}-{}".format(brain.getKeyword, reference_uid),
+        "series_title": u"{}, {}".format(
+            point["series_title"], api.safe_unicode(reference_title)),
+    })
+
+
 def reference_point(brain, env):
     """A reference analysis as a point of a control chart, or None.
 
@@ -252,11 +266,5 @@ def reference_point(brain, env):
     if point is None:
         return None
     reference = get_reference(api.get_object(brain))
-    title = api.safe_unicode(reference.Title())
-    point.update({
-        "label": api.safe_unicode(brain.getReferenceAnalysesGroupID
-                                  or reference.getId()),
-        "series": u"{}-{}".format(brain.getKeyword, api.get_uid(reference)),
-        "series_title": u"{}, {}".format(point["series_title"], title),
-    })
-    return point
+    return to_reference_point(point, brain, api.get_uid(reference),
+                              reference.getId(), reference.Title())

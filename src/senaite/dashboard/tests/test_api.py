@@ -1,11 +1,7 @@
 # -*- coding: utf-8 -*-
 """What an add-on builds with senaite.dashboard.api alone."""
 
-import unittest
 
-from plone.app.testing import TEST_USER_ID
-from plone.app.testing import login
-from plone.app.testing import setRoles
 from senaite.core.catalog import SETUP_CATALOG
 from senaite.dashboard import api
 from senaite.dashboard import app
@@ -13,8 +9,7 @@ from senaite.dashboard.interfaces import IDashboardDataSource
 from senaite.dashboard.interfaces import IDashboardDataset
 from senaite.dashboard.query.compute import compute
 from senaite.dashboard.query.compute import get_cost
-from senaite.dashboard.tests.layers import DASHBOARD_TESTING
-from zope.component import getGlobalSiteManager
+from senaite.dashboard.tests.base import DashboardTestCase
 
 CONTACTS = api.Dataset(
     name="lab-contacts",
@@ -56,27 +51,14 @@ class BareSource(object):
         return {"value": 1}
 
 
-class ApiTestCase(unittest.TestCase):
-    layer = DASHBOARD_TESTING
+class ApiTestCase(DashboardTestCase):
 
     def setUp(self):
-        self.portal = self.layer["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["LabManager"])
-        login(self.portal, "test-user")
-        self.env = api.Environment()
-        self.registrations = [
-            (CONTACTS, IDashboardDataset, "lab-contacts"),
-            (TwiceSource(), IDashboardDataSource, "twice"),
-            (BareSource(), IDashboardDataSource, "bare"),
-        ]
-        gsm = getGlobalSiteManager()
-        for component, provided, name in self.registrations:
-            gsm.registerUtility(component, provided, name=name)
-
-    def tearDown(self):
-        gsm = getGlobalSiteManager()
-        for component, provided, name in self.registrations:
-            gsm.unregisterUtility(component, provided, name=name)
+        super(ApiTestCase, self).setUp()
+        self.as_lab_manager()
+        self.register(CONTACTS, IDashboardDataset, "lab-contacts")
+        self.register(TwiceSource(), IDashboardDataSource, "twice")
+        self.register(BareSource(), IDashboardDataSource, "bare")
 
     def test_a_dataset_of_an_addon(self):
         result = compute("count", {"dataset": "lab-contacts"}, self.env)

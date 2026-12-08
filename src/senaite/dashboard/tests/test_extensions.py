@@ -1,12 +1,7 @@
 # -*- coding: utf-8 -*-
 """Integration tests: what add-ons add to datasets and the library."""
 
-import unittest
 
-from plone.app.testing import TEST_USER_ID
-from plone.app.testing import login
-from plone.app.testing import setRoles
-from senaite.dashboard.env import Environment
 from senaite.dashboard.exceptions import ValidationError
 from senaite.dashboard.interfaces import IDashboardDatasetExtension
 from senaite.dashboard.interfaces import IDashboardPresetProvider
@@ -18,11 +13,10 @@ from senaite.dashboard.query.fields import CHOICE
 from senaite.dashboard.query.fields import TEXT
 from senaite.dashboard.query.fields import Field
 from senaite.dashboard.query.labels import get_labels
-from senaite.dashboard.query.registry import get_dataset
 from senaite.dashboard.query.counting import order_keys
+from senaite.dashboard.query.registry import get_dataset
 from senaite.dashboard.query.vocabularies import get_choices
-from senaite.dashboard.tests.layers import DASHBOARD_TESTING
-from zope.component import getGlobalSiteManager
+from senaite.dashboard.tests.base import DashboardTestCase
 
 PRIORITY = Field("getPriority", u"Priority", CHOICE,
                  choices=[("1", u"Highest"), ("3", u"Medium"),
@@ -48,26 +42,13 @@ class FakeBrain(object):
     getPriority = "1"
 
 
-class ExtensionsTestCase(unittest.TestCase):
-    layer = DASHBOARD_TESTING
+class ExtensionsTestCase(DashboardTestCase):
 
     def setUp(self):
-        self.portal = self.layer["portal"]
-        setRoles(self.portal, TEST_USER_ID, ["LabManager"])
-        login(self.portal, "test-user")
-        self.env = Environment()
-        gsm = getGlobalSiteManager()
-        gsm.registerUtility(EXTENSION, IDashboardDatasetExtension,
-                            name="test")
-        gsm.registerUtility(Presets(), IDashboardPresetProvider,
-                            name="test")
-
-    def tearDown(self):
-        gsm = getGlobalSiteManager()
-        gsm.unregisterUtility(EXTENSION, IDashboardDatasetExtension,
-                              name="test")
-        gsm.unregisterUtility(provided=IDashboardPresetProvider,
-                              name="test")
+        super(ExtensionsTestCase, self).setUp()
+        self.as_lab_manager()
+        self.register(EXTENSION, IDashboardDatasetExtension, "test")
+        self.register(Presets(), IDashboardPresetProvider, "test")
 
     def samples(self):
         return get_dataset("samples", self.env)
