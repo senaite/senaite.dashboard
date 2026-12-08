@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #33 Leave out R-4s, a rule within one run, until points know their run
 - #32 Draw Levey-Jennings charts and set their baseline in the editor
 - #31 Levey-Jennings statistics and Westgard rules for charts of values
 - #30 Bring the internal documentation up to date, add a values builder

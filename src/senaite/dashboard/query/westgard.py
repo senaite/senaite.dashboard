@@ -10,14 +10,16 @@ Westgard rules look at the z-scores in the order of time:
     1_2s   one value beyond 2 SD                    a warning
     1_3s   one value beyond 3 SD                    random error
     2_2s   two in a row beyond 2 SD, same side      systematic error
-    R_4s   two in a row, one beyond +2 SD and one   random error
-           beyond -2 SD
     4_1s   four in a row beyond 1 SD, same side     systematic error
     10_x   ten in a row on the same side of the mean  systematic error
 
 All but 1_2s reject the run. The rules run along one series, i.e. one
-control; across the levels of a run they would need the run, which
-the points do not know.
+control over its runs, which Westgard allows for these.
+
+R_4s is not checked: one control beyond +2 SD and another beyond -2 SD
+is a rule within one run, across the levels measured in it. Along one
+control it would compare two runs, and reject runs that are only
+warnings. It needs the run of a point, its worksheet, first.
 
 Pure functions only: values in, numbers and rule names out.
 """
@@ -79,11 +81,6 @@ def rule_2_2s(zs, index):
     return pair is not None and same_side_beyond(pair, 2)
 
 
-def rule_r_4s(zs, index):
-    pair = last(zs, index, 2)
-    return pair is not None and min(pair) < -2 and max(pair) > 2
-
-
 def rule_4_1s(zs, index):
     run = last(zs, index, 4)
     return run is not None and same_side_beyond(run, 1)
@@ -97,7 +94,6 @@ def rule_10_x(zs, index):
 RULES = OrderedDict([
     ("1_3s", rule_1_3s),
     ("2_2s", rule_2_2s),
-    ("R_4s", rule_r_4s),
     ("4_1s", rule_4_1s),
     ("10_x", rule_10_x),
     (WARNING, rule_1_2s),
