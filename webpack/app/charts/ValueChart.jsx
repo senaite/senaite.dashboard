@@ -5,7 +5,7 @@ import {line} from "d3-shape";
 import Tooltip, {TooltipRow} from "./Tooltip";
 import {AXIS, DANGER, GRID, MUTED, SURFACE} from "./theme";
 import {format, t} from "../i18n";
-import {formatDate, formatValue, toTime} from "../format";
+import {formatDate, formatPeriod, formatValue, toTime} from "../format";
 
 const MARGIN = {top: 10, right: 12, bottom: 24};
 const LABEL_CHAR_WIDTH = 7;
@@ -69,7 +69,7 @@ function dateTicks(x, width) {
   const ticks = [];
   for (let index = 0; index < count; index++) {
     const time = first + (last - first) * (index + 0.5) / count;
-    const label = formatDate(time).replace(/,? \d{4}$/, "");
+    const label = formatPeriod(time, "day");
     if (!seen.has(label)) {
       seen.add(label);
       ticks.push({time, label});

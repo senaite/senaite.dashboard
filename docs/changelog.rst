@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #27 Group a tile only by fields the dataset can group by
 - #26 Fit the look of SENAITE, scroll the tabs, no theme menu
 - #25 Title the reference column of controls as SENAITE does
 - #24 Keep the tabs on one line and scroll them

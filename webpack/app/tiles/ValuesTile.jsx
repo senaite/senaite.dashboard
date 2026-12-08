@@ -35,20 +35,19 @@ function isSet(value) {
 // The limits a tile sets itself take the place of the specification's,
 // and decide which points are out of range
 function withTileLimits(series, options) {
-  if (!isSet(options.min) && !isSet(options.max)) {
+  const min = isSet(options.min) ? options.min : null;
+  const max = isSet(options.max) ? options.max : null;
+  if (min === null && max === null) {
     return series;
   }
-  const outside = (value) => (isSet(options.min) && value < options.min) ||
-    (isSet(options.max) && value > options.max);
+  const outside = (value) => (min !== null && value < min) ||
+    (max !== null && value > max);
   return series.map((serie) => ({
     ...serie,
-    min: isSet(options.min) ? options.min : null,
-    max: isSet(options.max) ? options.max : null,
+    min,
+    max,
     points: serie.points.map((point) => ({
-      ...point,
-      min: isSet(options.min) ? options.min : null,
-      max: isSet(options.max) ? options.max : null,
-      out: outside(point.value)
+      ...point, min, max, out: outside(point.value)
     }))
   }));
 }
