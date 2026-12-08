@@ -94,18 +94,19 @@
   }
 }
 
+// Set like a tab: same padding, weight and (invisible) frame, so its
+// label stands on the line of the tab labels
 .sd-tab-add {
   order: 1;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 0;
+  border: 1px solid transparent;
   background: none;
   color: var(--sd-accent);
   flex: none;
-  padding: 8px 10px;
+  padding: 8px 16px;
   border-radius: var(--sd-radius-small);
-  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
 
