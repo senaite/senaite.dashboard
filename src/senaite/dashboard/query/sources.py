@@ -43,6 +43,7 @@ from senaite.dashboard.query.counting import to_series
 from senaite.dashboard.query.datasets import COL_DATE
 from senaite.dashboard.query.datasets import COL_DUE
 from senaite.dashboard.query.datasets import COL_STATE
+from senaite.dashboard.query.fields import to_date_query
 from senaite.dashboard.query.labels import get_state_title
 from senaite.dashboard.query.params import DATASET_PARAMS
 from senaite.dashboard.query.params import MAPPING
@@ -50,9 +51,15 @@ from senaite.dashboard.query.params import NAME
 from senaite.dashboard.query.params import NAMES
 from senaite.dashboard.query.params import NUMBER
 from senaite.dashboard.query.params import clean_trend
+from senaite.dashboard.query.params import invalid
 from senaite.dashboard.query.params import is_number
 from senaite.dashboard.query.registry import find_dataset
 from senaite.dashboard.query.search import search
+from senaite.dashboard.query.variables import UNSET
+from senaite.dashboard.query.variables import resolve
+from senaite.dashboard.query.westgard import is_rejected
+from senaite.dashboard.query.westgard import mean_sd
+from senaite.dashboard.query.westgard import with_rules
 from zope.interface import implementer
 
 MAX_ROWS = 50
@@ -414,6 +421,14 @@ def common(points, key):
     return values.pop() if len(values) == 1 else None
 
 
+def group_by_series(points):
+    """The points per series key, in the order they come."""
+    series = OrderedDict()
+    for point in points:
+        series.setdefault(point["series"], []).append(point)
+    return series
+
+
 def to_values_series(points):
     """The points per series, each in the order of time.
 
@@ -421,9 +436,6 @@ def to_values_series(points):
     are those all its points share, so that a chart can draw them as a
     band.
     """
-    series = OrderedDict()
-    for point in points:
-        series.setdefault(point["series"], []).append(point)
     return [{
         "key": key,
         "label": items[0].get("series_title") or key,
@@ -431,7 +443,60 @@ def to_values_series(points):
         "min": common(items, "min"),
         "max": common(items, "max"),
         "points": sorted(items, key=lambda point: point["at"]),
-    } for key, items in series.items()]
+    } for key, items in group_by_series(points).items()]
+
+
+# Levey-Jennings
+
+def get_baseline_query(query, field, baseline, env):
+    """The query of the tile, for the period of its baseline instead.
+
+    :param baseline: {"min": date, "max": date}, as a date filter,
+        placeholders included
+    """
+    period = to_date_query(resolve(baseline, env))
+    if period is UNSET:
+        raise invalid("baseline")
+    baseline_query = dict(query, sort_on=field.index,
+                          sort_order="ascending", sort_limit=MAX_POINTS)
+    baseline_query[field.index] = period
+    return baseline_query
+
+
+def to_statistics(points):
+    """The mean, standard deviation and number of the points of a
+    baseline, or None when they tell none."""
+    values = [point["value"] for point in points]
+    statistics = mean_sd(values)
+    if statistics is None:
+        return None
+    mean, sd = statistics
+    return {"mean": mean, "sd": sd, "count": len(values)}
+
+
+def get_baselines(points):
+    """The statistics of the baseline of each series, by its key."""
+    return {key: to_statistics(items)
+            for key, items in group_by_series(points).items()}
+
+
+def with_baseline(serie, statistics):
+    """A series with its baseline, its points with the Westgard rules
+    they break; a series without a baseline stays as it is."""
+    if statistics is None:
+        return dict(serie, baseline=None)
+    return dict(serie, baseline=statistics, points=with_rules(
+        serie["points"], statistics["mean"], statistics["sd"]))
+
+
+def count_rejected(series):
+    return sum(1 for serie in series for point in serie["points"]
+               if is_rejected(point.get("rules", [])))
+
+
+def count_warnings(series):
+    return sum(1 for serie in series for point in serie["points"]
+               if point.get("rules") and not is_rejected(point["rules"]))
 
 
 class ValuesSource(DataSource):
@@ -442,21 +507,38 @@ class ValuesSource(DataSource):
     whether the user may read it at all. An object without a number, or
     with one the user may not read, is left out.
 
+    With a `baseline`, a period as {"min": date, "max": date}, it is a
+    Levey-Jennings chart: the points of that period give each series
+    its mean and standard deviation, and every point shown is told in
+    standard deviations from that mean, with the Westgard rules it
+    breaks (see westgard.py).
+
     Answer: {"total": objects found, "measured": points shown,
     "out": points out of their range, "series": [{"key", "label",
     "unit", "min", "max", "points": [{"at", "value", "text", "label",
-    "limit", "out", "min", "max", "url", "uid"}, ...]}, ...]}
+    "limit", "out", "min", "max", "url", "uid"}, ...]}, ...]}; with a
+    baseline, every series has "baseline": {"mean", "sd", "count"} or
+    None, its points "z" and "rules", and the answer "rejected" and
+    "warnings", the points that reject their run and those that warn.
     """
     title = _("Values")
     output = "points"
-    params = with_dataset({"date_field": NAME, "limit": NUMBER})
+    params = with_dataset({"date_field": NAME, "limit": NUMBER,
+                           "baseline": MAPPING})
 
     def cost(self, params):
         """Every point wakes an object up, which costs far more than a
         catalog search: a request may chart a few hundred, not the
         thousands its budget of searches would allow. Points read from
         the catalog cost a fifth of that; a client contact, whose points
-        are checked one by one, gets no more than MAX_POINTS of them."""
+        are checked one by one, gets no more than MAX_POINTS of them.
+        A baseline reads up to MAX_POINTS more."""
+        cost = self.points_cost(params)
+        if isinstance(params.get("baseline"), dict):
+            cost += SCAN_COST + MAX_POINTS // 2
+        return cost
+
+    def points_cost(self, params):
         limit = params.get("limit")
         if not is_number(limit):
             limit = DEFAULT_POINTS
@@ -465,6 +547,13 @@ class ValuesSource(DataSource):
             limit = clamp(limit, DEFAULT_POINTS, 1, MAX_CATALOG_POINTS)
             return SCAN_COST + limit // 10
         return SCAN_COST + clamp(limit, DEFAULT_POINTS, 1, MAX_POINTS) // 2
+
+    def get_points(self, dataset, results, field, limit, env):
+        """The points of the first `limit` objects of the results."""
+        get_point = get_values(dataset).get_point_function(dataset.catalog)
+        points = [to_point(brain, get_point, dataset, field, env)
+                  for brain in results[:limit]]
+        return [point for point in points if point is not None]
 
     def __call__(self, params, env):
         dataset, query = get_dataset_query(params, env)
@@ -476,13 +565,26 @@ class ValuesSource(DataSource):
         query["sort_order"] = "descending"
         query["sort_limit"] = limit
         results = search(dataset, query)
-        get_point = values.get_point_function(dataset.catalog)
-        points = [to_point(brain, get_point, dataset, field, env)
-                  for brain in results[:limit]]
-        points = [point for point in points if point is not None]
-        return {
+        points = self.get_points(dataset, results, field, limit, env)
+        answer = {
             "total": results.actual_result_count,
             "measured": len(points),
             "out": sum(1 for point in points if point["out"]),
             "series": to_values_series(points),
         }
+        if params.get("baseline"):
+            answer = self.add_baseline(answer, dataset, query, field,
+                                       params["baseline"], env)
+        return answer
+
+    def add_baseline(self, answer, dataset, query, field, baseline, env):
+        """The answer as a Levey-Jennings chart, on the baseline."""
+        baseline_query = get_baseline_query(query, field, baseline, env)
+        results = search(dataset, baseline_query)
+        baselines = get_baselines(self.get_points(
+            dataset, results, field, MAX_POINTS, env))
+        series = [with_baseline(serie, baselines.get(serie["key"]))
+                  for serie in answer["series"]]
+        return dict(answer, series=series,
+                    rejected=count_rejected(series),
+                    warnings=count_warnings(series))
