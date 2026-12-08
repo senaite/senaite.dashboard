@@ -6,12 +6,16 @@
   gap: 8px;
   border-bottom: 1px solid var(--sd-line-strong);
   margin-bottom: 20px;
-  flex-wrap: wrap;
+  // One line: the dashboards give way to the actions next to them and
+  // scroll, rather than pushing them onto a line of their own
+  flex-wrap: nowrap;
 
   // Scrolls sideways when the tabs do not fit, without a scrollbar;
   // it overlaps the line below so the active tab underlines it
   > ul {
     display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
     gap: 4px;
     margin: 0 0 -1px;
     padding: 0;
@@ -23,6 +27,13 @@
 
     &::-webkit-scrollbar {
       display: none;
+    }
+
+    // More dashboards than room: the last one fades out at the edge,
+    // so that the list reads as going on
+    &.is-overflowing {
+      mask-image: linear-gradient(to right, #000 calc(100% - 32px),
+                                  transparent);
     }
   }
 
