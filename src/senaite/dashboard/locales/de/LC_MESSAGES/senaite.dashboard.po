@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: senaite.dashboard\n"
-"POT-Creation-Date: 2026-12-07 23:43+0000\n"
+"POT-Creation-Date: 2026-12-08 06:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -176,7 +176,7 @@ msgid "An empty dashboard"
 msgstr "Einem leeren Dashboard"
 
 #: senaite/dashboard/library/builtin.py:31
-#: senaite/dashboard/query/builtin.py:291
+#: senaite/dashboard/query/builtin.py:317
 msgid "Analyses"
 msgstr "Analysen"
 
@@ -324,7 +324,7 @@ msgstr "Anzahl"
 msgid "Create"
 msgstr "Anlegen"
 
-#: senaite/dashboard/query/builtin.py:409
+#: senaite/dashboard/query/builtin.py:468
 msgid "Created"
 msgstr "Angelegt"
 
@@ -881,7 +881,7 @@ msgstr "Orange"
 msgid "Other"
 msgstr "Andere"
 
-#: senaite/dashboard/query/builtin.py:362
+#: senaite/dashboard/query/builtin.py:388
 #: senaite/dashboard/strings.py:205
 msgid "Out of range"
 msgstr "Außerhalb des Bereichs"
@@ -927,7 +927,7 @@ msgstr "Eine Kachel auswählen, um sie dem Dashboard hinzuzufügen. Sie lässt s
 msgid "Plain"
 msgstr "Normal"
 
-#: senaite/dashboard/query/builtin.py:347
+#: senaite/dashboard/query/builtin.py:373
 msgid "Point of capture"
 msgstr "Erfassungsort"
 
@@ -959,11 +959,11 @@ msgstr "Veröffentlicher"
 msgid "Quick links"
 msgstr "Schnellzugriff"
 
-#: senaite/dashboard/query/builtin.py:275
+#: senaite/dashboard/query/builtin.py:301
 msgid "Received"
 msgstr "Eingegangen"
 
-#: senaite/dashboard/query/builtin.py:274
+#: senaite/dashboard/query/builtin.py:300
 msgid "Received by"
 msgstr "Angenommen von"
 
@@ -979,11 +979,11 @@ msgstr "Eingegangene Proben ohne alle Ergebnisse"
 msgid "Received samples, the earliest due date first"
 msgstr "Eingegangene Proben, früheste Fälligkeit zuerst"
 
-#: senaite/dashboard/query/builtin.py:302
+#: senaite/dashboard/query/builtin.py:328
 msgid "Received to published"
 msgstr "Eingang bis Veröffentlichung"
 
-#: senaite/dashboard/query/builtin.py:383
+#: senaite/dashboard/query/builtin.py:409
 msgid "Received to result"
 msgstr "Eingang bis Ergebnis"
 
@@ -995,9 +995,14 @@ msgstr "Zuletzt veröffentlicht"
 msgid "Red"
 msgstr "Rot"
 
+#: senaite/dashboard/query/builtin.py:445
 #: senaite/dashboard/strings.py:134
 msgid "Reference"
 msgstr "Verweis"
+
+#: senaite/dashboard/query/builtin.py:426
+msgid "Reference analyses"
+msgstr "Referenzanalysen"
 
 #: senaite/dashboard/strings.py:215
 msgid "Refresh"
@@ -1007,11 +1012,11 @@ msgstr "Aktualisieren"
 msgid "Refreshing"
 msgstr "Wird aktualisiert"
 
-#: senaite/dashboard/query/builtin.py:276
+#: senaite/dashboard/query/builtin.py:302
 msgid "Registered"
 msgstr "Registriert"
 
-#: senaite/dashboard/query/builtin.py:273
+#: senaite/dashboard/query/builtin.py:299
 msgid "Registered by"
 msgstr "Registriert von"
 
@@ -1059,11 +1064,11 @@ msgstr "Wiederherstellen"
 msgid "Restore default dashboards"
 msgstr "Standard-Dashboards wiederherstellen"
 
-#: senaite/dashboard/query/builtin.py:352
+#: senaite/dashboard/query/builtin.py:378
 msgid "Result captured"
 msgstr "Ergebnis erfasst"
 
-#: senaite/dashboard/query/builtin.py:373
+#: senaite/dashboard/query/builtin.py:399
 msgid "Result with unit"
 msgstr "Ergebnis mit Einheit"
 
@@ -1107,11 +1112,11 @@ msgstr "SENAITE DASHBOARD"
 msgid "SENAITE DASHBOARD (uninstall)"
 msgstr "SENAITE DASHBOARD (Deinstallation)"
 
-#: senaite/dashboard/query/builtin.py:355
+#: senaite/dashboard/query/builtin.py:381
 msgid "Sample"
 msgstr "Probe"
 
-#: senaite/dashboard/query/builtin.py:304
+#: senaite/dashboard/query/builtin.py:330
 msgid "Sampled to received"
 msgstr "Probenahme bis Eingang"
 
@@ -1120,7 +1125,7 @@ msgid "Samplers"
 msgstr "Probenehmer"
 
 #: senaite/dashboard/library/builtin.py:30
-#: senaite/dashboard/query/builtin.py:253
+#: senaite/dashboard/query/builtin.py:279
 msgid "Samples"
 msgstr "Proben"
 
@@ -1276,7 +1281,7 @@ msgstr "Status"
 msgid "Style"
 msgstr "Stil"
 
-#: senaite/dashboard/query/builtin.py:364
+#: senaite/dashboard/query/builtin.py:390
 msgid "Submitted by"
 msgstr "Eingereicht von"
 
@@ -1473,7 +1478,7 @@ msgstr "Zu viele Kacheln in einer Anfrage"
 msgid "Total"
 msgstr "Gesamt"
 
-#: senaite/dashboard/query/builtin.py:300
+#: senaite/dashboard/query/builtin.py:326
 msgid "Turnaround (received to verified)"
 msgstr "Durchlaufzeit (Eingang bis Verifizierung)"
 
@@ -1578,7 +1583,7 @@ msgstr "Was eine Tabelle von jedem Objekt zeigen darf. Die Werte kommen aus dem 
 msgid "What a tile may filter and group by. Fields only for the laboratory are not offered to client contacts."
 msgstr "Wonach eine Kachel filtern und gruppieren darf. Felder nur für das Labor werden Kundenkontakten nicht angeboten."
 
-#: senaite/dashboard/query/builtin.py:412
+#: senaite/dashboard/query/builtin.py:471
 msgid "Worksheet"
 msgstr "Arbeitsblatt"
 
