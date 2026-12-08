@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
-"""The datasets senaite.dashboard ships with: samples, analyses and
-worksheets.
+"""The datasets senaite.dashboard ships with: samples, analyses,
+reference analyses and worksheets.
 
 Each names its catalog, the fields a tile may filter and group by, the
 columns a table may show and the spans of time a tile may measure.
@@ -233,6 +233,32 @@ def analysis_brain_point(brain, env):
     }
 
 
+def get_reference(analysis):
+    """The reference sample a reference analysis measures."""
+    return analysis.getSample()
+
+
+def reference_point(brain, env):
+    """A reference analysis as a point of a control chart, or None.
+
+    A series is one analysis of one reference sample: a control and a
+    blank of the same analysis lie far apart and are no series together.
+    The range is the one the reference sample expects.
+    """
+    point = analysis_point(brain, env)
+    if point is None:
+        return None
+    reference = get_reference(api.get_object(brain))
+    title = api.safe_unicode(reference.Title())
+    point.update({
+        "label": api.safe_unicode(brain.getReferenceAnalysesGroupID
+                                  or reference.getId()),
+        "series": u"{}-{}".format(brain.getKeyword, api.get_uid(reference)),
+        "series_title": u"{}, {}".format(point["series_title"], title),
+    })
+    return point
+
+
 def own_uid(brain, dataset):
     return brain.UID
 
@@ -391,6 +417,39 @@ ANALYSES = Dataset(
     values=Values(analysis_point, "getResultCaptureDate",
                   brain_point=analysis_brain_point,
                   columns=RESULT_COLUMNS),
+)
+
+# The controls and blanks measured on worksheets, against the results
+# their reference sample expects: what a control chart shows
+REFERENCE_ANALYSES = Dataset(
+    name="reference-analyses",
+    title=_("Reference analyses"),
+    catalog=ANALYSIS_CATALOG,
+    portal_type="ReferenceAnalysis",
+    icon="analysis",
+    lab_only=True,
+    states=["assigned", "to_be_verified", "verified", "retracted"],
+    fields=[
+        Field("review_state", _c("Status"), STATE),
+        Field("getKeyword", _c("Analysis"), KEYWORD),
+        Field("getInstrumentUID", _c("Instrument"), REFERENCE,
+              "Instrument"),
+        Field("getWorksheetUID", _c("Worksheet"), REFERENCE, "Worksheet",
+              groupable=False),
+        Field("getResultCaptureDate", _("Result captured"), DATE),
+        Field("is_out_of_range", _("Out of range"), BOOLEAN,
+              needs_index=True),
+    ],
+    columns=[
+        Column("Title", _c("Analysis")),
+        Column("getReferenceAnalysesGroupID", _("Reference")),
+        Column("result_with_unit", _("Result with unit"),
+               guard=can_view_result, getter=result_with_unit),
+        Column("review_state", _c("Status"), COL_STATE),
+        Column("getResultCaptureDate", _("Result captured"), COL_DATE),
+    ],
+    sort=("getResultCaptureDate", "descending"),
+    values=Values(reference_point, "getResultCaptureDate"),
 )
 
 WORKSHEETS = Dataset(

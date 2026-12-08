@@ -305,7 +305,8 @@ A tile names a data source and its parameters:
      "layout": {"x": 0, "y": 0, "w": 3, "h": 2}}
 
 Datasets
-    `samples`, `analyses` and `worksheets`, those of add-ons, and
+    `samples`, `analyses`, `reference-analyses` and `worksheets`,
+    those of add-ons, and
     those managers define in the browser. A dataset names the catalog,
     the fields a tile may filter and group by, the columns a table may
     show and the spans of time it can measure. Nothing outside of it
@@ -357,6 +358,14 @@ Data sources
     between two dates, e.g. the turnaround time) and `values` (the
     numbers of the most recent objects, e.g. the results of analyses,
     each at its date).
+
+Control charts
+    `reference-analyses` are the controls and blanks measured on
+    worksheets, for the laboratory only. A tile of values on them is a
+    control chart: one series per analysis and reference sample, so
+    that a control and a blank of the same analysis are not drawn as
+    one, against the range the reference sample expects, by instrument
+    if the tile filters on one.
 
 Results over time
     A tile of type `values` shows the results of analyses as points

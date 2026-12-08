@@ -15,6 +15,7 @@ from senaite.dashboard.library.presets import get_presets
 from senaite.dashboard.query import builtin
 from senaite.dashboard.query import search
 from senaite.dashboard.query import sources
+from senaite.dashboard.query.registry import get_datasets
 from senaite.dashboard.query.states import get_granted_states
 from senaite.dashboard.tests.base import DashboardTestCase
 
@@ -200,3 +201,29 @@ class ResultPermissionTestCase(DashboardTestCase):
         # Owner is a local role of a client contact on their client
         self.assertEqual(self.granted("Client", "Authenticated"),
                          frozenset())
+
+
+class ReferenceAnalysesTestCase(DashboardTestCase):
+    """Controls and blanks on worksheets, for control charts."""
+
+    def test_for_the_laboratory_only(self):
+        names = [dataset.name for dataset
+                 in get_datasets(self.as_user("contact"))]
+        self.assertNotIn("reference-analyses", names)
+
+    def test_charted_as_values(self):
+        description = builtin.REFERENCE_ANALYSES.describe(
+            self.as_user("manager"))
+        self.assertEqual(description["values"]["date_field"],
+                         "getResultCaptureDate")
+
+    def test_out_of_range_only_where_indexed(self):
+        drop_indexes()
+        manager = self.as_user("manager")
+        names = [field.name for field in
+                 builtin.REFERENCE_ANALYSES.get_fields(manager)]
+        self.assertNotIn("is_out_of_range", names)
+        add_indexes()
+        names = [field.name for field in
+                 builtin.REFERENCE_ANALYSES.get_fields(manager)]
+        self.assertIn("is_out_of_range", names)

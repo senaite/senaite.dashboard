@@ -13,6 +13,11 @@
       name="analyses"
       />
   <utility
+      component=".builtin.REFERENCE_ANALYSES"
+      provides="senaite.dashboard.interfaces.IDashboardDataset"
+      name="reference-analyses"
+      />
+  <utility
       component=".builtin.WORKSHEETS"
       provides="senaite.dashboard.interfaces.IDashboardDataset"
       name="worksheets"

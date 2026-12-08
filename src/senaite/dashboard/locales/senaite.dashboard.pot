@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-12-07 23:43+0000\n"
+"POT-Creation-Date: 2026-12-08 06:17+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -175,7 +175,7 @@ msgid "An empty dashboard"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:31
-#: senaite/dashboard/query/builtin.py:291
+#: senaite/dashboard/query/builtin.py:317
 msgid "Analyses"
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Create"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:409
+#: senaite/dashboard/query/builtin.py:468
 msgid "Created"
 msgstr ""
 
@@ -880,7 +880,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:362
+#: senaite/dashboard/query/builtin.py:388
 #: senaite/dashboard/strings.py:205
 msgid "Out of range"
 msgstr ""
@@ -926,7 +926,7 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:347
+#: senaite/dashboard/query/builtin.py:373
 msgid "Point of capture"
 msgstr ""
 
@@ -958,11 +958,11 @@ msgstr ""
 msgid "Quick links"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:275
+#: senaite/dashboard/query/builtin.py:301
 msgid "Received"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:274
+#: senaite/dashboard/query/builtin.py:300
 msgid "Received by"
 msgstr ""
 
@@ -978,11 +978,11 @@ msgstr ""
 msgid "Received samples, the earliest due date first"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:302
+#: senaite/dashboard/query/builtin.py:328
 msgid "Received to published"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:383
+#: senaite/dashboard/query/builtin.py:409
 msgid "Received to result"
 msgstr ""
 
@@ -994,8 +994,13 @@ msgstr ""
 msgid "Red"
 msgstr ""
 
+#: senaite/dashboard/query/builtin.py:445
 #: senaite/dashboard/strings.py:134
 msgid "Reference"
+msgstr ""
+
+#: senaite/dashboard/query/builtin.py:426
+msgid "Reference analyses"
 msgstr ""
 
 #: senaite/dashboard/strings.py:215
@@ -1006,11 +1011,11 @@ msgstr ""
 msgid "Refreshing"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:276
+#: senaite/dashboard/query/builtin.py:302
 msgid "Registered"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:273
+#: senaite/dashboard/query/builtin.py:299
 msgid "Registered by"
 msgstr ""
 
@@ -1058,11 +1063,11 @@ msgstr ""
 msgid "Restore default dashboards"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:352
+#: senaite/dashboard/query/builtin.py:378
 msgid "Result captured"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:373
+#: senaite/dashboard/query/builtin.py:399
 msgid "Result with unit"
 msgstr ""
 
@@ -1106,11 +1111,11 @@ msgstr ""
 msgid "SENAITE DASHBOARD (uninstall)"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:355
+#: senaite/dashboard/query/builtin.py:381
 msgid "Sample"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:304
+#: senaite/dashboard/query/builtin.py:330
 msgid "Sampled to received"
 msgstr ""
 
@@ -1119,7 +1124,7 @@ msgid "Samplers"
 msgstr ""
 
 #: senaite/dashboard/library/builtin.py:30
-#: senaite/dashboard/query/builtin.py:253
+#: senaite/dashboard/query/builtin.py:279
 msgid "Samples"
 msgstr ""
 
@@ -1275,7 +1280,7 @@ msgstr ""
 msgid "Style"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:364
+#: senaite/dashboard/query/builtin.py:390
 msgid "Submitted by"
 msgstr ""
 
@@ -1472,7 +1477,7 @@ msgstr ""
 msgid "Total"
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:300
+#: senaite/dashboard/query/builtin.py:326
 msgid "Turnaround (received to verified)"
 msgstr ""
 
@@ -1577,7 +1582,7 @@ msgstr ""
 msgid "What a tile may filter and group by. Fields only for the laboratory are not offered to client contacts."
 msgstr ""
 
-#: senaite/dashboard/query/builtin.py:412
+#: senaite/dashboard/query/builtin.py:471
 msgid "Worksheet"
 msgstr ""
 
