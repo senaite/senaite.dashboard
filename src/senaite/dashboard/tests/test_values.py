@@ -91,6 +91,26 @@ class ValuesTestCase(DashboardTestCase):
         answer = self.values(limit=1)
         self.assertLessEqual(answer["measured"], 1)
 
+    def test_a_baseline_of_values_that_do_not_vary_tells_none(self):
+        answer = self.values(baseline={"min": "2000-01-01"})
+        self.assertIsNone(answer["series"][0]["baseline"])
+        self.assertEqual((answer["rejected"], answer["warnings"]), (0, 0))
+
+    def test_a_baseline_needs_a_period(self):
+        self.assertRaises(api.ValidationError, self.values,
+                          baseline={"min": None})
+
+    def test_without_a_baseline_no_rules(self):
+        answer = self.values()
+        self.assertNotIn("rejected", answer)
+        self.assertNotIn("baseline", answer["series"][0])
+
+    def test_a_baseline_costs_its_points(self):
+        cost = compute.get_source("values").cost
+        params = {"dataset": "values-contacts"}
+        self.assertGreater(cost(dict(params, baseline={"min": "$today"})),
+                           cost(params))
+
     def test_a_dataset_without_values(self):
         self.assertRaises(api.ValidationError, self.values, "values-plain")
 

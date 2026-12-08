@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #31 Levey-Jennings statistics and Westgard rules for charts of values
 - #30 Bring the internal documentation up to date, add a values builder
 - #29 Share the setup of the tests, test the points of reference analyses
 - #28 Split counting and results out of the sources and the datasets
