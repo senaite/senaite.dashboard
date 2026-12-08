@@ -10,11 +10,12 @@ the outputs it accepts (see webpack/app/tiles/index.js):
     items   group           numbers per value of a field
     series  timeseries      numbers per period, maybe per value
     rows    list            the first objects with some columns
+    points  values          values of objects placed at a date
 
+How objects are counted per value and per period is in counting.py.
 Every search runs as the current user (see search.py).
 """
 
-from collections import Counter
 from collections import OrderedDict
 
 from bika.lims import api
@@ -24,14 +25,24 @@ from senaite.dashboard import messagefactory as _
 from senaite.dashboard.exceptions import ValidationError
 from senaite.dashboard.interfaces import IDashboardDataSource
 from senaite.dashboard.query import timeline
+from senaite.dashboard.query.counting import DEFAULT_LIMIT
+from senaite.dashboard.query.counting import DEFAULT_PERIODS
+from senaite.dashboard.query.counting import TOTAL
+from senaite.dashboard.query.counting import clamp
+from senaite.dashboard.query.counting import count_per_period
+from senaite.dashboard.query.counting import get_chart_periods
+from senaite.dashboard.query.counting import get_dataset_query
+from senaite.dashboard.query.counting import get_date_field
+from senaite.dashboard.query.counting import get_group_field
+from senaite.dashboard.query.counting import get_group_limit
+from senaite.dashboard.query.counting import get_periods
+from senaite.dashboard.query.counting import group_counts
+from senaite.dashboard.query.counting import to_groups
+from senaite.dashboard.query.counting import to_iso
+from senaite.dashboard.query.counting import to_series
 from senaite.dashboard.query.datasets import COL_DATE
 from senaite.dashboard.query.datasets import COL_DUE
 from senaite.dashboard.query.datasets import COL_STATE
-from senaite.dashboard.query.fields import CHOICE
-from senaite.dashboard.query.fields import DATE
-from senaite.dashboard.query.fields import STATE
-from senaite.dashboard.query.fields import USER
-from senaite.dashboard.query.labels import get_labels
 from senaite.dashboard.query.labels import get_state_title
 from senaite.dashboard.query.params import DATASET_PARAMS
 from senaite.dashboard.query.params import MAPPING
@@ -41,21 +52,9 @@ from senaite.dashboard.query.params import NUMBER
 from senaite.dashboard.query.params import clean_trend
 from senaite.dashboard.query.params import is_number
 from senaite.dashboard.query.registry import find_dataset
-from senaite.dashboard.query.registry import get_dataset
-from senaite.dashboard.query.search import NONE
-from senaite.dashboard.query.search import build_query
-from senaite.dashboard.query.search import count_values
-from senaite.dashboard.query.search import get_rids
 from senaite.dashboard.query.search import search
 from zope.interface import implementer
 
-# Key of the bucket for values the user may not see or that do not fit
-OTHER = "__other__"
-# Key of the one series of a chart that is not split
-TOTAL = "total"
-
-MAX_GROUPS = 50
-MAX_STACKS = 12
 MAX_ROWS = 50
 # A chart of values shows the most recent objects only, and wakes each up
 MAX_POINTS = 500
@@ -71,23 +70,8 @@ MAX_SPAN_OBJECTS = 5000
 # thousands
 SCAN_COST = 10
 
-DEFAULT_PERIODS = 12
-DEFAULT_LIMIT = 10
 # A list without columns of its own shows the first ones of its dataset
 DEFAULT_COLUMNS = 4
-
-
-def clamp(value, default, low, high):
-    """The number within the bounds, or the default when there is none."""
-    if value is None:
-        return default
-    return max(low, min(high, value))
-
-
-def to_iso(value):
-    if isinstance(value, DateTime):
-        return value.ISO8601()
-    return None
 
 
 def get_sort_order(value):
@@ -142,133 +126,6 @@ class DataSource(object):
 
     def __call__(self, params, env):
         raise NotImplementedError
-
-
-# Fields
-
-def get_dataset_query(params, env):
-    """Return the dataset of the tile and its catalog query."""
-    dataset = get_dataset(params.get("dataset"), env)
-    return dataset, build_query(dataset, params.get("filters"), env)
-
-
-def get_date_field(dataset, name, env):
-    """The date field of the name; `created` when there is none."""
-    name = name or "created"
-    field = dataset.get_field(name, env)
-    if field.kind != DATE:
-        raise ValidationError(_("${name} is not a date",
-                                mapping={"name": name}))
-    return field
-
-
-def get_group_field(dataset, name, env):
-    field = dataset.get_field(name, env)
-    if not dataset.is_groupable(field):
-        raise ValidationError(_("Cannot group by ${name}",
-                                mapping={"name": name}))
-    return field
-
-
-# Groups
-
-def get_key_order(field, dataset):
-    """The order a field's values have by nature, if any."""
-    if field.kind == STATE:
-        return dataset.get_states()
-    if field.kind == CHOICE:
-        return field.get_choice_values()
-    return None
-
-
-def order_keys(counts, field, dataset):
-    """States and choices in their order, everything else by count."""
-    order = get_key_order(field, dataset)
-    if order is None:
-        return sorted(counts, key=lambda k: (-counts[k], k))
-    return sorted(counts, key=lambda k: (
-        order.index(k) if k in order else len(order), k))
-
-
-def get_group_labels(keys, field, dataset, env):
-    """Labels for the keys; None for keys the user may not see."""
-    labels = get_labels(
-        [key for key in keys if key != NONE], field, dataset, env)
-    none = _("Not assigned") if field.kind == USER else _("Not set")
-    labels[NONE] = translate(none, to_utf8=False)
-    return labels
-
-
-def to_group(key, label, value):
-    return {"key": key, "label": label, "value": value}
-
-
-def to_groups(counts, field, dataset, env, limit):
-    """Return [{key, label, value}] for the largest groups.
-
-    Smaller groups and groups the user may not see add up to "Other".
-    """
-    keys = order_keys(counts, field, dataset)
-    shown = keys[:limit]
-    labels = get_group_labels(shown, field, dataset, env)
-    groups = [to_group(key, labels[key], counts[key])
-              for key in shown if labels.get(key)]
-    other = sum(counts.values()) - sum(group["value"] for group in groups)
-    if other:
-        label = translate(_("Other"), to_utf8=False)
-        groups.append(to_group(OTHER, label, other))
-    return groups
-
-
-# Periods
-
-def count_period(dataset, query, field, period, stack_field):
-    """Count the objects of one period, per value of the stack field."""
-    start, end = period
-    period_query = dict(query)
-    period_query[field.index] = timeline.to_range(start, end)
-    rids = get_rids(search(dataset, period_query))
-    if stack_field is None:
-        return Counter({TOTAL: len(rids)})
-    return count_values(dataset, rids, stack_field)
-
-
-def count_per_period(dataset, query, field, periods, stack_field=None):
-    """Counters of the objects per period."""
-    return [count_period(dataset, query, field, period, stack_field)
-            for period in periods]
-
-
-def get_periods(params, default_periods, env):
-    interval = params.get("interval", timeline.WEEK)
-    periods = params.get("periods", default_periods)
-    return interval, timeline.get_periods(interval, periods, env.now)
-
-
-def stack_values(counts, key, shown):
-    """The values of one series of a stack; "Other" takes the rest."""
-    if key != OTHER:
-        return [count.get(key, 0) for count in counts]
-    return [sum(v for k, v in count.items() if k not in shown)
-            for count in counts]
-
-
-def to_series(counts, stack_field, dataset, env):
-    """One series per value of the stack field, or one in all."""
-    if stack_field is None:
-        return [{
-            "key": TOTAL,
-            "label": translate(_("Total"), to_utf8=False),
-            "values": [count[TOTAL] for count in counts],
-        }]
-    totals = sum(counts, Counter())
-    groups = to_groups(totals, stack_field, dataset, env, MAX_STACKS)
-    shown = {group["key"] for group in groups} - {OTHER}
-    return [{
-        "key": group["key"],
-        "label": group["label"],
-        "values": stack_values(counts, group["key"], shown),
-    } for group in groups]
 
 
 # Rows
@@ -406,14 +263,13 @@ class GroupSource(DataSource):
     def __call__(self, params, env):
         dataset, query = get_dataset_query(params, env)
         field = get_group_field(dataset, params.get("group_by"), env)
-        limit = clamp(params.get("limit"), DEFAULT_LIMIT, 1, MAX_GROUPS)
-        rids = get_rids(search(dataset, query))
-        counts = count_values(dataset, rids, field)
+        rids, counts = group_counts(dataset, query, field)
         return {
             # Objects, not values: an object may have several values
             "total": len(rids),
             "kind": field.kind,
-            "items": to_groups(counts, field, dataset, env, limit),
+            "items": to_groups(counts, field, dataset, env,
+                               get_group_limit(params)),
         }
 
 
@@ -436,8 +292,7 @@ class TimeseriesSource(DataSource):
 
     def __call__(self, params, env):
         dataset, query = get_dataset_query(params, env)
-        field = get_date_field(dataset, params.get("date_field"), env)
-        interval, periods = get_periods(params, DEFAULT_PERIODS, env)
+        field, interval, periods = get_chart_periods(params, dataset, env)
         stack_field = None
         if params.get("stack_by"):
             stack_field = get_group_field(dataset, params["stack_by"], env)
@@ -541,10 +396,12 @@ def get_points_limit(params, dataset, env):
     return clamp(params.get("limit"), DEFAULT_POINTS, 1, most)
 
 
-def to_point(brain, dataset, field, env):
-    """The point of an object, with where it is and where it leads."""
-    point = get_values(dataset).get_point_function(dataset.catalog)(
-        brain, env)
+def to_point(brain, get_point, dataset, field, env):
+    """The point of an object, with where it is and where it leads.
+
+    :param get_point: the point function of the dataset's values
+    """
+    point = get_point(brain, env)
     date = to_iso(getattr(brain, field.index, None))
     if point is None or date is None:
         return None
@@ -619,12 +476,13 @@ class ValuesSource(DataSource):
         query["sort_order"] = "descending"
         query["sort_limit"] = limit
         results = search(dataset, query)
-        points = [to_point(brain, dataset, field, env)
+        get_point = values.get_point_function(dataset.catalog)
+        points = [to_point(brain, get_point, dataset, field, env)
                   for brain in results[:limit]]
         points = [point for point in points if point is not None]
         return {
             "total": results.actual_result_count,
             "measured": len(points),
-            "out": len([point for point in points if point["out"]]),
+            "out": sum(1 for point in points if point["out"]),
             "series": to_values_series(points),
         }

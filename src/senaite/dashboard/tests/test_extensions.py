@@ -19,7 +19,7 @@ from senaite.dashboard.query.fields import TEXT
 from senaite.dashboard.query.fields import Field
 from senaite.dashboard.query.labels import get_labels
 from senaite.dashboard.query.registry import get_dataset
-from senaite.dashboard.query.sources import order_keys
+from senaite.dashboard.query.counting import order_keys
 from senaite.dashboard.query.vocabularies import get_choices
 from senaite.dashboard.tests.layers import DASHBOARD_TESTING
 from zope.component import getGlobalSiteManager

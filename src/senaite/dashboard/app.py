@@ -20,9 +20,9 @@ from senaite.dashboard.query import catalogs
 from senaite.dashboard.query import custom
 from senaite.dashboard.query import timeline
 from senaite.dashboard.query.compute import describe_sources
+from senaite.dashboard.query.counting import MAX_GROUPS
 from senaite.dashboard.query.registry import get_datasets
 from senaite.dashboard.query.sources import MAX_CATALOG_POINTS
-from senaite.dashboard.query.sources import MAX_GROUPS
 from senaite.dashboard.query.sources import MAX_POINTS
 from senaite.dashboard.query.sources import MAX_ROWS
 from senaite.dashboard.strings import get_ui_strings

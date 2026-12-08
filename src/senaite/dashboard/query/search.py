@@ -68,13 +68,9 @@ def exclude_value(query, index, value):
     return query
 
 
-def get_indexes(catalog_id):
-    return api.get_tool(catalog_id).indexes()
-
-
 def restrict(query, dataset, env):
     """The query with what the user must not see left out."""
-    indexes = get_indexes(dataset.catalog)
+    indexes = dataset.get_indexes()
     if not env.is_lab and "object_provides" in indexes:
         query = exclude_value(query, "object_provides", INTERNAL_USE)
     if not env.can(ViewRetractedAnalyses) and "review_state" in indexes:

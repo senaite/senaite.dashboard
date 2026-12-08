@@ -13,6 +13,7 @@ from senaite.core.catalog import ANALYSIS_CATALOG
 from senaite.core.permissions import ViewResults
 from senaite.dashboard.library.presets import get_presets
 from senaite.dashboard.query import builtin
+from senaite.dashboard.query import results
 from senaite.dashboard.query import search
 from senaite.dashboard.query import sources
 from senaite.dashboard.query.registry import get_datasets
@@ -27,7 +28,7 @@ INDEXES = (
     ("getSubmittedBy", "FieldIndex"),
 )
 
-COLUMNS = builtin.RESULT_COLUMNS
+COLUMNS = results.RESULT_COLUMNS
 
 INDEXED_PRESETS = ["analyses-by-sample-point", "analyses-out-of-range",
                    "analyses-to-verify-by-submitter"]
@@ -165,7 +166,7 @@ class WithIndexesTestCase(DashboardTestCase):
 
     def test_a_point_from_the_catalog(self):
         manager = self.as_user("manager")
-        point = builtin.analysis_brain_point(FakeBrain("verified"), manager)
+        point = results.analysis_brain_point(FakeBrain("verified"), manager)
         self.assertEqual(point["value"], 12.4)
         self.assertEqual(point["text"], u"12.4 mg/L")
         self.assertEqual((point["min"], point["max"]), (0.0, 10.0))
@@ -173,7 +174,7 @@ class WithIndexesTestCase(DashboardTestCase):
 
     def test_a_result_that_is_no_number_is_no_point(self):
         manager = self.as_user("manager")
-        self.assertIsNone(builtin.analysis_brain_point(
+        self.assertIsNone(results.analysis_brain_point(
             FakeBrain("verified", numeric_result=None), manager))
 
 

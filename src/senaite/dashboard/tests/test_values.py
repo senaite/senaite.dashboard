@@ -12,6 +12,7 @@ from senaite.dashboard import api
 from senaite.dashboard.interfaces import IDashboardDataset
 from senaite.dashboard.query import builtin
 from senaite.dashboard.query import compute
+from senaite.dashboard.query import results
 from senaite.dashboard.query import sources
 from senaite.dashboard.routes import data
 from senaite.dashboard.tests.layers import DASHBOARD_TESTING
@@ -141,9 +142,9 @@ class AnalysesTestCase(unittest.TestCase):
         self.assertIsNone(builtin.SAMPLES.values)
 
     def test_a_number_from_a_result(self):
-        self.assertEqual(builtin.to_number("12.40"), 12.4)
-        self.assertIsNone(builtin.to_number("< 0.5"))
-        self.assertIsNone(builtin.to_number(""))
+        self.assertEqual(results.to_number("12.40"), 12.4)
+        self.assertIsNone(results.to_number("< 0.5"))
+        self.assertIsNone(results.to_number(""))
 
 
 class BudgetTestCase(unittest.TestCase):
