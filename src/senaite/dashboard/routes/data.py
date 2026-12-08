@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Routes for the data of tiles and the choices of the tile editor.
 
-Below @@API/senaite/v1/dashboard. The page asks for the data of all
-tiles of a dashboard in one request; a request may cause only so many
-catalog searches.
+Below @@API/senaite/v1/dashboard. The page asks for the data of one
+tile per request, three at a time, so that a slow tile does not hold
+up the others. A request may still ask for many tiles; together they
+may cause only so many catalog searches.
 """
 
 from senaite.dashboard import messagefactory as _

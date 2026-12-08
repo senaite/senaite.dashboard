@@ -19,5 +19,6 @@ Read in this order:
     A dashboard as the page shows it to the current user.
 
 `ids` makes the ids of dashboards, `defaults` the dashboards a new
-site starts with.
+site starts with, `usage` tells where a dataset defined in the browser
+is used before a manager removes it.
 """

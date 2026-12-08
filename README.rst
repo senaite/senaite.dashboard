@@ -239,10 +239,17 @@ the tile library. The web layer on top ties them together:
         |
         +-- query/        how a tile gets its numbers
               compute.py    the entry point: check, run, cache
-              sources.py    count, group, timeseries, list, span
+              sources.py    count, group, timeseries, list, span,
+                            values
+              counting.py   counts per value and per period
+              drill.py      the objects behind a number of a tile
               registry.py   where a tile finds its dataset
-              datasets.py   fields, columns, spans of a dataset
-              builtin.py    samples, analyses, worksheets
+              datasets.py   fields, columns, spans, values of a
+                            dataset
+              builtin.py    samples, analyses, reference analyses,
+                            worksheets
+              results.py    a result as text and as a point
+              states.py     permissions told by the workflow state
               custom.py     datasets defined in the browser, with
               catalogs.py   what the catalogs offer to them and
               inspection.py proposals with examples
@@ -378,11 +385,13 @@ Results over time
     (`options.min`, `options.max`), e.g. a discharge target that is in
     no specification; they take the place of the specification's.
 
-    The catalog keeps the result of an analysis as text and nothing
-    of its specification, so the source wakes the analyses up, the
-    most recent first and at most 500: to read whether the user may
-    see the result at all, its number, its detection limit and its
-    range. Text results and those the user may not read are left out.
+    Without the columns of senaite.core #3103 the catalog keeps the
+    result of an analysis as text and nothing of its specification, so
+    the source wakes the analyses up, the most recent first and at most
+    500: to read whether the user may see the result at all, its
+    number, its detection limit and its range. With them it reads the
+    points from the catalog (see above). Text results and those the
+    user may not read are left out either way.
 
 What the catalog cannot answer otherwise (out of range rates over
 thousands of results, history) belongs in a data source of its own,
@@ -502,15 +511,31 @@ so:
 .. code-block:: python
 
     api.JoinedField(SAMPLES, "getSamplePointUID", "getAncestorsUIDs",
-                    _("Sample"))
+                    _("Sample"), direct=True)
+
+With `direct=True` the catalog of this dataset may index the field
+itself, under the same name; where it does, the field is searched in
+one search and a tile can group by it. Without the index it is searched
+through the linked objects, as above.
+
+A field that only works where the catalog has its index sets
+`needs_index=True`. It is offered where the index exists and left out
+everywhere else, so a dataset can declare a field that a newer
+senaite.core or another add-on indexes. The analyses declare *Out of
+range* and *Submitted by* so (senaite.core #3103).
 
 A dataset whose objects carry a number gives it `values`: a function
 returning the point of an object, or None, and the date field the
-points are placed at. The analyses do so:
+points are placed at. The function may wake the object up; one that
+reads the point from the brain alone is given as `brain_point`, with
+the metadata `columns` it needs, and is used where the catalog has
+them. The analyses do so:
 
 .. code-block:: python
 
-    values=api.Values(analysis_point, "getResultCaptureDate")
+    values=api.Values(analysis_point, "getResultCaptureDate",
+                      brain_point=analysis_brain_point,
+                      columns=RESULT_COLUMNS)
 
 A field or column of the same name as one of the dataset replaces it.
 A column with a `getter` shows a value the catalog keeps no metadata
@@ -591,7 +616,8 @@ A source that causes more than one catalog search says so in
 A preset provider returns the tiles it adds to the library. With
 `categories`, `[(id, title)]`, it gets categories of its own. The
 builders the library itself is made of (`kpi`, `group`, `chart`,
-`table`, `span`, `tile_params`, `samples`, `analyses`, `worksheets`)
+`table`, `span`, `values`, `tile_params`, `samples`, `analyses`,
+`worksheets`)
 and `to_presets(category, entries)`, which turns `(id, description,
 tile)` entries into presets, are in `senaite.dashboard.api` too.
 

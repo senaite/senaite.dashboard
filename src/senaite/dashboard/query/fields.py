@@ -100,6 +100,11 @@ class JoinedField(Field):
         itself, under the same name (the analyses of senaite.core with
         #3103); where it does, the field is searched there in one search
         and can be grouped by
+
+    The title, kind and choices are those of the linked field when this
+    one is declared. An extension that replaces the linked field later
+    changes what `linked_field` returns, and so the values offered, but
+    not these.
     """
 
     def __init__(self, dataset, index, via, group, direct=False):
