@@ -78,26 +78,44 @@ function TabBadge({dashboard, manage}) {
 
 // The dashboards a user can switch between. Each is a page of its own,
 // so this is navigation, not a tab widget.
-// Whether the list scrolls, and the active tab in view: with more
-// dashboards than room, the list scrolls rather than taking a line of
-// its own, and the one open must not be hidden at its end
+// The list of dashboards, when there are more than room: it scrolls
+// sideways, by the buttons at its ends and by the wheel, and keeps the
+// dashboard open in view
 function useTabList(activeId, count) {
   const ref = useRef(null);
-  const [overflowing, setOverflowing] = useState(false);
+  const [ends, setEnds] = useState({left: false, right: false});
   useEffect(() => {
     const list = ref.current;
     if (!list) {
       return undefined;
     }
-    const measure = () => setOverflowing(
-      list.scrollWidth > list.clientWidth + 1);
+    const measure = () => setEnds({
+      left: list.scrollLeft > 1,
+      right: list.scrollLeft + list.clientWidth < list.scrollWidth - 1
+    });
+    // A wheel turned over the list scrolls it sideways, where it can
+    const wheel = (event) => {
+      if (list.scrollWidth <= list.clientWidth || !event.deltaY) {
+        return;
+      }
+      event.preventDefault();
+      list.scrollLeft += event.deltaY;
+    };
     measure();
-    if (typeof ResizeObserver === "undefined") {
-      return undefined;
+    list.addEventListener("scroll", measure);
+    list.addEventListener("wheel", wheel, {passive: false});
+    const observer = typeof ResizeObserver === "undefined"
+      ? null : new ResizeObserver(measure);
+    if (observer) {
+      observer.observe(list);
     }
-    const observer = new ResizeObserver(measure);
-    observer.observe(list);
-    return () => observer.disconnect();
+    return () => {
+      list.removeEventListener("scroll", measure);
+      list.removeEventListener("wheel", wheel);
+      if (observer) {
+        observer.disconnect();
+      }
+    };
   }, [count]);
   useEffect(() => {
     const list = ref.current;
@@ -106,12 +124,30 @@ function useTabList(activeId, count) {
       active.scrollIntoView({block: "nearest", inline: "nearest"});
     }
   }, [activeId]);
-  return [ref, overflowing];
+  const scroll = (direction) => {
+    const list = ref.current;
+    if (list) {
+      list.scrollBy({left: direction * list.clientWidth * 0.8,
+                     behavior: "smooth"});
+    }
+  };
+  return {ref, ends, scroll};
+}
+
+function ScrollButton({direction, onScroll}) {
+  return (
+    <button type="button" className="sd-tabs-scroll" tabIndex={-1}
+            aria-label={t(direction < 0 ? "scroll_back" : "scroll_on")}
+            onClick={() => onScroll(direction)}>
+      <Icon name={direction < 0 ? "chevron-left" : "chevron-right"}
+            size={16}/>
+    </button>
+  );
 }
 
 export function Tabs({dashboards, activeId, manage, progress, onOpen,
                      children}) {
-  const [listRef, overflowing] = useTabList(activeId, dashboards.length);
+  const list = useTabList(activeId, dashboards.length);
   return (
     <nav className="sd-tabs" aria-label={t("dashboards")}>
       {progress ? (
@@ -119,7 +155,10 @@ export function Tabs({dashboards, activeId, manage, progress, onOpen,
           <Loader label={format("loading_progress", progress)}/>
         </div>
       ) : null}
-      <ul ref={listRef} className={overflowing ? "is-overflowing" : null}>
+      {list.ends.left ? (
+        <ScrollButton direction={-1} onScroll={list.scroll}/>
+      ) : null}
+      <ul ref={list.ref}>
         {dashboards.map((dashboard) => (
           <li key={dashboard.id}>
             <button type="button" className="sd-tab"
@@ -136,6 +175,9 @@ export function Tabs({dashboards, activeId, manage, progress, onOpen,
           </li>
         ))}
       </ul>
+      {list.ends.right ? (
+        <ScrollButton direction={1} onScroll={list.scroll}/>
+      ) : null}
       {children}
     </nav>
   );

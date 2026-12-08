@@ -11,8 +11,8 @@
   width: 420px;
   max-width: 100vw;
   background: var(--sd-surface);
-  border-left: 1px solid var(--sd-line);
-  box-shadow: -12px 0 32px var(--sd-shadow);
+  border-left: 1px solid var(--sd-line-strong);
+  box-shadow: -2px 0 8px var(--sd-shadow);
   animation: sd-slide-in 0.18s ease-out;
 }
 
@@ -98,18 +98,22 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
+  padding: 3px 10px;
   border: 1px solid var(--sd-line-strong);
-  border-radius: 999px;
+  border-radius: var(--sd-radius-small);
   background: var(--sd-surface);
   color: var(--sd-ink-2);
   font-size: 13px;
   cursor: pointer;
 
+  &:hover {
+    background: var(--sd-hover);
+  }
+
   &[aria-pressed="true"] {
-    background: var(--sd-ink);
-    border-color: var(--sd-ink);
-    color: var(--sd-bg);
+    background: var(--sd-ink-2);
+    border-color: var(--sd-ink-2);
+    color: var(--sd-surface);
   }
 
   &.is-value {
@@ -124,7 +128,7 @@
       border: 0;
       background: none;
       padding: 2px;
-      border-radius: 50%;
+      border-radius: var(--sd-radius-small);
       color: var(--sd-ink-2);
       cursor: pointer;
 
@@ -135,37 +139,30 @@
   }
 }
 
+// The tiles of the library: a list with a line between them, as the
+// rows of a listing, not a stack of cards
 .sd-presets {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--sd-line);
 }
 
 .sd-preset {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 10px 10px 10px 12px;
-  border: 1px solid var(--sd-line);
-  border-radius: var(--sd-radius);
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--sd-line);
 
   &:hover {
-    border-color: var(--sd-line-strong);
+    background: var(--sd-hover);
   }
 }
 
 .sd-preset-icon {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  background: var(--sd-hover);
-  color: var(--sd-ink-2);
+  color: var(--sd-muted);
   flex: none;
 }
 

@@ -183,9 +183,12 @@ surfaces, text, lines, accent, feedback colors, the colors of the
 workflow states and the colors of groups without a meaning of their
 own. A new theme is a new map; nothing else changes. The theme on
 screen is named by `data-sd-theme` on the root element of the page:
-`light`, `dark`, or `auto`, which follows the system. Users switch it
-in the menu next to the actions of a dashboard; the choice is kept in
-the browser, and the page starts in the light theme.
+`light`, `dark`, or `auto`, which follows the system. Without it the
+page is light.
+
+SENAITE has no dark mode, so the dashboard offers no choice of its
+own: it would be the only dark part of the page. The dark theme is
+kept ready for the day SENAITE, or an add-on, sets `data-sd-theme`.
 
 The light theme takes the colors of SENAITE: the ink and greys of
 `senaite.core`, the grey of the logo and the link blue as accent. The

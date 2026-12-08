@@ -68,31 +68,43 @@
   }
 }
 
+// A choice among a few: a row of joined buttons, the one chosen filled,
+// as the state filters of the SENAITE listings
 .sd-segmented {
   display: inline-flex;
   flex-wrap: wrap;
-  padding: 3px;
-  gap: 2px;
-  border-radius: 9px;
-  background: var(--sd-band);
 
   button {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 5px 10px;
-    border: 0;
-    border-radius: 7px;
-    background: none;
+    margin-left: -1px;
+    padding: 4px 10px;
+    border: 1px solid var(--sd-line-strong);
+    border-radius: 0;
+    background: var(--sd-surface);
     color: var(--sd-ink-2);
     font-size: 13px;
-    font-weight: 500;
     cursor: pointer;
 
+    &:first-child {
+      margin-left: 0;
+      border-radius: var(--sd-radius-small) 0 0 var(--sd-radius-small);
+    }
+
+    &:last-child {
+      border-radius: 0 var(--sd-radius-small) var(--sd-radius-small) 0;
+    }
+
+    &:hover {
+      background: var(--sd-hover);
+    }
+
     &[aria-checked="true"] {
-      background: var(--sd-surface);
-      color: var(--sd-ink);
-      box-shadow: 0 1px 2px var(--sd-shadow);
+      position: relative;
+      border-color: var(--sd-ink-2);
+      background: var(--sd-ink-2);
+      color: var(--sd-surface);
     }
   }
 }

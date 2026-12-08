@@ -3,9 +3,10 @@
 .sd-dialog {
   width: min(480px, calc(100vw - 32px));
   padding: 0;
-  border: 0;
-  border-radius: 14px;
-  box-shadow: 0 24px 64px var(--sd-shadow-strong);
+  // As a modal of SENAITE: a small radius, a line and a short shadow
+  border: 1px solid var(--sd-line-strong);
+  border-radius: var(--sd-radius);
+  box-shadow: 0 8px 16px var(--sd-shadow);
   background: var(--sd-surface);
 
   &::backdrop {
