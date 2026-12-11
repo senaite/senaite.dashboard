@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #35 Stand the tabs on the line below, also next to taller actions
 - #33 Leave out R-4s, a rule within one run, until points know their run
 - #32 Draw Levey-Jennings charts and set their baseline in the editor
 - #31 Levey-Jennings statistics and Westgard rules for charts of values
