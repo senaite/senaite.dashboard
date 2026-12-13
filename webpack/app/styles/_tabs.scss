@@ -11,8 +11,10 @@
   flex-wrap: nowrap;
 
   // Scrolls sideways when the tabs do not fit, without a scrollbar;
-  // it overlaps the line below so the active tab underlines it
+  // it sits at the bottom of the row, also when the actions next to it
+  // are taller, and overlaps the line below so the tabs stand on it
   > ul {
+    align-self: flex-end;
     display: flex;
     flex: 0 1 auto;
     min-width: 0;
@@ -50,9 +52,11 @@
     }
   }
 
-  // A short line between the dashboards and what can be done with them
+  // A short line between the dashboards and what can be done with them;
+  // at the bottom of the row, so its label stays on the line of the tabs
   .sd-tab-add {
     position: relative;
+    align-self: flex-end;
     margin-left: 9px;
 
     &::before {
