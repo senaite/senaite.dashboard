@@ -1,7 +1,9 @@
 import React from "react";
 
 import Icon from "../components/Icon";
-import {Field, Section, Select, TextInput} from "../settings/controls";
+import HelpTip from "../components/Help";
+import {Field, Label, Section, Select, TextInput}
+  from "../settings/controls";
 import {spanDates} from "./draft";
 import {t, titleText, withTitle} from "../i18n";
 
@@ -112,12 +114,16 @@ function FieldsSection({draft, inspection, setDraft}) {
           <thead>
             <tr>
               <th scope="col"><span className="sd-sr">{t("use")}</span></th>
-              <th scope="col">{t("index")}</th>
+              <th scope="col"><Label text={t("index")} help="field_index"/></th>
               <th scope="col">{t("dashboard_title")}</th>
-              <th scope="col">{t("kind")}</th>
-              <th scope="col">{t("points_to")}</th>
-              <th scope="col">{t("lab_only")}</th>
-              <th scope="col">{t("examples")}</th>
+              <th scope="col"><Label text={t("kind")} help="field_kind"/></th>
+              <th scope="col">
+                <Label text={t("points_to")} help="points_to"/>
+              </th>
+              <th scope="col">
+                <Label text={t("lab_only")} help="field_lab_only"/>
+              </th>
+              <th scope="col"><Label text={t("examples")} help="examples"/></th>
             </tr>
           </thead>
           <tbody>
@@ -145,11 +151,15 @@ function ColumnsSection({draft, inspection, setDraft}) {
           <thead>
             <tr>
               <th scope="col"><span className="sd-sr">{t("use")}</span></th>
-              <th scope="col">{t("column")}</th>
+              <th scope="col">
+                <Label text={t("column")} help="column_name"/>
+              </th>
               <th scope="col">{t("dashboard_title")}</th>
-              <th scope="col">{t("kind")}</th>
-              <th scope="col">{t("lab_only")}</th>
-              <th scope="col">{t("examples")}</th>
+              <th scope="col"><Label text={t("kind")} help="column_kind"/></th>
+              <th scope="col">
+                <Label text={t("lab_only")} help="column_lab_only"/>
+              </th>
+              <th scope="col"><Label text={t("examples")} help="examples"/></th>
             </tr>
           </thead>
           <tbody>
@@ -215,11 +225,11 @@ export default function DatasetEditor({draft, inspection, types, setDraft,
   return (
     <>
       <Section title={t("dataset_general")}>
-        <Field label={t("dashboard_title")}>
+        <Field label={t("dashboard_title")} help="dataset_title">
           <TitleInput title={draft.title} label={t("dashboard_title")}
                       onChange={(title) => setDraft({...draft, title})}/>
         </Field>
-        <Field label={t("dataset_type")}
+        <Field label={t("dataset_type")} help="dataset_type"
                hint={draft.name ? t("dataset_type_fixed") : null}>
           {draft.name ? (
             <span className="sd-ds-type">
@@ -236,6 +246,7 @@ export default function DatasetEditor({draft, inspection, types, setDraft,
                  onChange={() => setDraft({
                    ...draft, lab_only: !draft.lab_only})}/>
           {t("dataset_lab_only")}
+          <HelpTip topic="dataset_lab_only" title={t("dataset_lab_only")}/>
         </label>
         <p className="sd-ds-warning">
           <Icon name="alert" size={16}/> {t("dataset_warning")}

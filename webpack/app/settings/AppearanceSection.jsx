@@ -48,7 +48,7 @@ export default function AppearanceSection({tile, update}) {
   const fields = [];
   if (tile.type === "kpi") {
     fields.push(
-      <Field key="color" label={t("color")} group>
+      <Field key="color" label={t("color")} help="color" group>
         <div className="sd-swatches" role="radiogroup"
              aria-label={t("color")}>
           {Object.entries(NAMED).map(([name, color]) => (
@@ -63,7 +63,8 @@ export default function AppearanceSection({tile, update}) {
   }
   if (tile.type === "chart") {
     fields.push(
-      <Field key="style" label={t("style")} group>
+      <Field key="style" label={t("style")} help="chart_style"
+             group>
         <Segmented label={t("style")} value={tile.options.style || "bars"}
                    options={["bars", "area", "line"].map((value) => ({
                      value, title: t(`style_${value}`)}))}
@@ -74,18 +75,18 @@ export default function AppearanceSection({tile, update}) {
     // Limits of the tile's own, e.g. a discharge target that is in no
     // specification; they take the place of the specification's
     fields.push(
-      <Field key="min" label={t("lower_limit")} hint={t("limit_hint")}>
+      <Field key="min" label={t("lower_limit")} help="lower_limit">
         <DecimalInput label={t("lower_limit")} value={tile.options.min}
                       onChange={(min) => setOption({min})}/>
       </Field>,
-      <Field key="max" label={t("upper_limit")}>
+      <Field key="max" label={t("upper_limit")} help="upper_limit">
         <DecimalInput label={t("upper_limit")} value={tile.options.max}
                       onChange={(max) => setOption({max})}/>
       </Field>);
   }
   if (tile.source) {
     fields.push(
-      <Field key="link" label={t("link")} hint={t("link_hint")}>
+      <Field key="link" label={t("link")} help="link">
         <TextInput label={t("link")} value={tile.options.link}
                    placeholder="samples"
                    onChange={(link) => setOption({link})}/>
@@ -93,13 +94,14 @@ export default function AppearanceSection({tile, update}) {
   }
   if (tile.type === "note") {
     fields.push(
-      <Field key="note_style" label={t("style")} group>
+      <Field key="note_style" label={t("style")} help="note_style"
+             group>
         <Segmented label={t("style")} value={tile.options.style || "plain"}
                    options={NOTE_STYLES.map((value) => ({
                      value, title: t(`note_${value}`)}))}
                    onChange={(value) => setOption({style: value})}/>
       </Field>,
-      <Field key="text" label={t("type_note")} hint={t("markdown_hint")}>
+      <Field key="text" label={t("type_note")} help="note_text">
         <textarea className="sd-input" rows={10}
                   value={titleText(tile.options.text)}
                   placeholder={t("note_placeholder")}
@@ -110,8 +112,10 @@ export default function AppearanceSection({tile, update}) {
   }
   if (tile.type === "links") {
     fields.push(
-      <LinksEditor key="links" links={tile.options.links || []}
-                   onChange={(links) => setOption({links})}/>);
+      <Field key="links" label={t("type_links")} help="links" group>
+        <LinksEditor links={tile.options.links || []}
+                     onChange={(links) => setOption({links})}/>
+      </Field>);
   }
   return fields.length
     ? <Section title={t("appearance")}>{fields}</Section> : null;

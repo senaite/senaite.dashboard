@@ -221,7 +221,8 @@ the tile library. The web layer on top ties them together:
                   base, dashboard, data, library, datasets
     browser/      the pages, with what their script starts from
     app.py        what the pages start from
-    strings.py    the texts of the pages
+    strings.py    the texts of the pages, and the help behind the "?"
+                  of a field
         |
         +-- dashboards/   what users see and change
         |     model.py      tiles and overlays (pure functions)
@@ -283,6 +284,16 @@ actions, `hooks/useTileData.js` the data of the tiles and
 `hooks/useSaveQueue.js` saves changes in order. A tile is drawn by the
 component of its type (`tiles/`), and edited in
 `settings/TileSettings.jsx`.
+
+A field of the settings, the dialogs and the datasets page has a "?"
+next to its label (`components/Help.jsx`): on hover, focus or a tap it
+opens a card with what the field does. A field names its topic,
+`help="<topic>"` on `Field`, `Section` or `Label`; the text is
+`HELP_TEXTS[<topic>]` in `strings.py`, a message per line, so that a
+translation never holds a line break. A line that starts with
+"Example:", "Empty:" or "Note:", or with a choice in quotes, gets an
+icon. `tests/doctests/FieldHelp.rst` checks that every "?" has its
+text, every text a "?", and every line its German translation.
 
 The page carries everything it needs to start (dashboards, datasets,
 the tile library, translated texts), so the first paint does not wait

@@ -155,8 +155,9 @@ $sd-themes: (
   }
 }
 
-// Everything the dashboard draws: the page and what it opens on top
-$sd-roots: ".sd-app, .sd-drawer, .sd-dialog";
+// Everything the dashboard draws: the page and what it opens on top,
+// and the help card, which sits on the page itself
+$sd-roots: ".sd-app, .sd-drawer, .sd-dialog, .sd-tip";
 
 #{$sd-roots} {
   @include sd-theme(light);

@@ -1,17 +1,29 @@
 import React, {useState} from "react";
 
+import HelpTip from "../components/Help";
 import Icon from "../components/Icon";
 
 // Form controls of the settings panel, labelled the same way
 
+// A label with the "?" of its help text `help_<help>`, if it has one
+export function Label({text, help, className = "sd-field-label"}) {
+  return (
+    <span className="sd-labelrow">
+      <span className={className}>{text}</span>
+      {help ? <HelpTip topic={help} title={text}/> : null}
+    </span>
+  );
+}
+
 // A control with its label. A group of buttons or checkboxes labels
 // itself and must not sit in a label: a click on the label would press
-// its first button.
-export function Field({label, hint, group, children}) {
+// its first button. `hint` says something about the state of the
+// field; what the field is for goes into its `help`.
+export function Field({label, help, hint, group, children}) {
   const Tag = group ? "div" : "label";
   return (
     <Tag className="sd-field">
-      <span className="sd-field-label">{label}</span>
+      <Label text={label} help={help}/>
       {children}
       {hint ? <span className="sd-field-hint">{hint}</span> : null}
     </Tag>
@@ -130,10 +142,12 @@ export function TextInput({value, onChange, label, placeholder, required}) {
   );
 }
 
-export function Section({title, children}) {
+export function Section({title, help, children}) {
   return (
     <section className="sd-section">
-      <h3 className="sd-section-title">{title}</h3>
+      <h3 className="sd-section-title">
+        <Label text={title} help={help} className="sd-section-text"/>
+      </h3>
       {children}
     </section>
   );
