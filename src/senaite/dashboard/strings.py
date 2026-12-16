@@ -202,6 +202,7 @@ UI_STRINGS = OrderedDict([
     ("open_draft", _("Open the draft")),
     ("open_list", _("Open list")),
     ("open_object", _("Open")),
+    ("opening", _("Opening {title}")),
     ("or", _("or ...")),
     ("out_of_range", _("Out of range")),
     ("out_of_range_count", _("{count} out of range")),

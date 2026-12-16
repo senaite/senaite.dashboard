@@ -4,7 +4,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: senaite.dashboard\n"
-"POT-Creation-Date: 2026-12-08 22:33+0000\n"
+"POT-Creation-Date: 2026-12-16 08:37+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI +ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -34,15 +34,15 @@ msgstr "${name} ist kein Datum"
 msgid "${name} needs the type it points to"
 msgstr "${name} braucht den Typ, auf den es verweist"
 
-#: senaite/dashboard/strings.py:208
+#: senaite/dashboard/strings.py:209
 msgid "90% within"
 msgstr "90 % innerhalb"
 
-#: senaite/dashboard/strings.py:304
+#: senaite/dashboard/strings.py:305
 msgid "A change applies when you leave the field, and only if the text is a valid JSON object."
 msgstr "Eine Änderung gilt, sobald Sie das Feld verlassen, und nur, wenn der Text ein gültiges JSON-Objekt ist."
 
-#: senaite/dashboard/strings.py:331
+#: senaite/dashboard/strings.py:332
 msgid "A column for the laboratory only. Tables of client contacts leave it out."
 msgstr "Eine Spalte nur für das Labor. Tabellen von Kundenkontakten lassen sie weg."
 
@@ -54,7 +54,7 @@ msgstr "Eine Spalte muss ein Mapping sein"
 msgid "A column needs a name"
 msgstr "Eine Spalte braucht einen Namen"
 
-#: senaite/dashboard/strings.py:257
+#: senaite/dashboard/strings.py:258
 msgid "A copy of this one"
 msgstr "Einer Kopie von diesem"
 
@@ -82,7 +82,7 @@ msgstr "Ein Dataset braucht einen Titel"
 msgid "A date filter needs a min or a max"
 msgstr "Ein Datumsfilter braucht einen Anfang oder ein Ende"
 
-#: senaite/dashboard/strings.py:389
+#: senaite/dashboard/strings.py:390
 msgid "A field for the laboratory only. Client contacts cannot filter or group by it."
 msgstr "Ein Feld nur für das Labor. Kundenkontakte können danach weder filtern noch gruppieren."
 
@@ -98,7 +98,7 @@ msgstr "Ein Feld braucht einen Index"
 msgid "A filter takes at most ${count} values"
 msgstr "Ein Filter nimmt höchstens ${count} Werte"
 
-#: senaite/dashboard/strings.py:412
+#: senaite/dashboard/strings.py:413
 msgid "A line on what the tile shows. It helps others pick the right tile from the library."
 msgstr "Eine Zeile dazu, was die Kachel zeigt. Sie hilft anderen, die richtige Kachel aus der Bibliothek zu wählen."
 
@@ -158,7 +158,7 @@ msgstr "Link hinzufügen"
 msgid "Add span"
 msgstr "Zeitspanne hinzufügen"
 
-#: senaite/dashboard/strings.py:230
+#: senaite/dashboard/strings.py:231
 msgid "Add the default dashboards that are missing"
 msgstr "Fehlende Standard-Dashboards wieder anlegen"
 
@@ -166,7 +166,7 @@ msgstr "Fehlende Standard-Dashboards wieder anlegen"
 msgid "Add tile"
 msgstr "Kachel hinzufügen"
 
-#: senaite/dashboard/strings.py:283
+#: senaite/dashboard/strings.py:284
 msgid "Address"
 msgstr "Adresse"
 
@@ -183,7 +183,7 @@ msgstr "Alle"
 msgid "All default dashboards are there already."
 msgstr "Alle Standard-Dashboards sind bereits vorhanden."
 
-#: senaite/dashboard/strings.py:256
+#: senaite/dashboard/strings.py:257
 msgid "An empty dashboard"
 msgstr "Einem leeren Dashboard"
 
@@ -212,7 +212,7 @@ msgstr "Analysen der letzten 30 Tage nach Status"
 msgid "Analysts"
 msgstr "Analytiker"
 
-#: senaite/dashboard/strings.py:285
+#: senaite/dashboard/strings.py:286
 msgid "Any"
 msgstr "Beliebig"
 
@@ -224,7 +224,7 @@ msgstr "Darstellung"
 msgid "Aqua"
 msgstr "Türkis"
 
-#: senaite/dashboard/strings.py:259
+#: senaite/dashboard/strings.py:260
 msgid "Area"
 msgstr "Fläche"
 
@@ -244,7 +244,7 @@ msgstr "Höchstens ${count} Einträge"
 msgid "Average time from reception to verification, last 90 days"
 msgstr "Mittlere Zeit vom Probeneingang bis zur Verifizierung, letzte 90 Tage"
 
-#: senaite/dashboard/strings.py:287
+#: senaite/dashboard/strings.py:288
 msgid "Back to my view"
 msgstr "Zurück zu meiner Ansicht"
 
@@ -256,7 +256,7 @@ msgstr "Zurück zum Dashboard"
 msgid "Back to {title}"
 msgstr "Zurück zu {title}"
 
-#: senaite/dashboard/strings.py:272
+#: senaite/dashboard/strings.py:273
 msgid "Bars"
 msgstr "Balken"
 
@@ -400,7 +400,7 @@ msgstr "Datum"
 msgid "Default dashboards added as drafts. Publish them to show them to users."
 msgstr "Standard-Dashboards als Entwürfe angelegt. Veröffentlichen Sie sie, damit Benutzer sie sehen."
 
-#: senaite/dashboard/strings.py:226
+#: senaite/dashboard/strings.py:227
 msgid "Default dashboards that are missing are added as drafts. Dashboards that are there stay as they are. Users see the new ones once you publish them."
 msgstr "Fehlende Standard-Dashboards werden als Entwürfe angelegt. Vorhandene Dashboards bleiben unverändert. Benutzer sehen die neuen erst, wenn Sie sie veröffentlichen."
 
@@ -432,7 +432,7 @@ msgstr "Änderungen verwerfen"
 msgid "Discard the unsaved changes?"
 msgstr "Ungespeicherte Änderungen verwerfen?"
 
-#: senaite/dashboard/strings.py:269
+#: senaite/dashboard/strings.py:270
 msgid "Display"
 msgstr "Anzeigen als"
 
@@ -440,7 +440,7 @@ msgstr "Anzeigen als"
 msgid "Done"
 msgstr "Fertig"
 
-#: senaite/dashboard/strings.py:274
+#: senaite/dashboard/strings.py:275
 msgid "Donut"
 msgstr "Ring"
 
@@ -452,7 +452,7 @@ msgstr "Entwurf"
 msgid "Drag tiles by their title to move them, drag the corner to resize. Changes are saved automatically."
 msgstr "Kacheln am Titel ziehen, um sie zu verschieben, an der Ecke ziehen, um die Größe zu ändern. Änderungen werden automatisch gespeichert."
 
-#: senaite/dashboard/strings.py:506
+#: senaite/dashboard/strings.py:507
 msgid "Draws a small line under the number with its course over the last periods."
 msgstr "Zeichnet unter der Zahl eine kleine Linie mit ihrem Verlauf über die letzten Zeiträume."
 
@@ -464,7 +464,7 @@ msgstr "Als Nächstes fällig"
 msgid "Duration"
 msgstr "Dauer"
 
-#: senaite/dashboard/strings.py:241
+#: senaite/dashboard/strings.py:242
 msgid "Earlier dashboards"
 msgstr "Frühere Dashboards"
 
@@ -472,27 +472,27 @@ msgstr "Frühere Dashboards"
 msgid "Edit for everybody"
 msgstr "Für alle bearbeiten"
 
-#: senaite/dashboard/strings.py:313
+#: senaite/dashboard/strings.py:314
 msgid "Empty: no Levey-Jennings chart; the chart shows the specification of the values, if they have one."
 msgstr "Leer: keine Levey-Jennings-Karte; das Diagramm zeigt die Spezifikation der Werte, falls sie eine haben."
 
-#: senaite/dashboard/strings.py:396
+#: senaite/dashboard/strings.py:397
 msgid "Empty: no filter; the tile takes every object of the dataset the user may see."
 msgstr "Leer: kein Filter; die Kachel nimmt jedes Objekt des Datasets, das der Benutzer sehen darf."
 
-#: senaite/dashboard/strings.py:401
+#: senaite/dashboard/strings.py:402
 msgid "Empty: nobody selected; everybody sees it."
 msgstr "Leer: niemand ausgewählt; alle sehen es."
 
-#: senaite/dashboard/strings.py:491
+#: senaite/dashboard/strings.py:492
 msgid "Empty: one total per period."
 msgstr "Leer: eine Summe pro Zeitraum."
 
-#: senaite/dashboard/strings.py:442
+#: senaite/dashboard/strings.py:443
 msgid "Empty: the specification of the values applies."
 msgstr "Leer: Es gilt die Spezifikation der Werte."
 
-#: senaite/dashboard/strings.py:432
+#: senaite/dashboard/strings.py:433
 msgid "Empty: the title leads to the listing of the dataset."
 msgstr "Leer: Der Titel führt zur Liste des Datasets."
 
@@ -500,7 +500,7 @@ msgstr "Leer: Der Titel führt zur Liste des Datasets."
 msgid "Entries"
 msgstr "Einträge"
 
-#: senaite/dashboard/strings.py:236
+#: senaite/dashboard/strings.py:237
 msgid "Everybody can add the tile from the library afterwards. Say in a few words what it shows."
 msgstr "Danach kann jeder die Kachel aus der Bibliothek hinzufügen. Beschreiben Sie in wenigen Worten, was sie zeigt."
 
@@ -512,19 +512,19 @@ msgstr "Wer ein Objekt sehen darf, sieht auch alles, was Sie hier davon freigebe
 msgid "Everything is published. What you change here stays in the draft until you publish again."
 msgstr "Alles ist veröffentlicht. Was Sie hier ändern, bleibt im Entwurf, bis Sie erneut veröffentlichen."
 
-#: senaite/dashboard/strings.py:453
+#: senaite/dashboard/strings.py:454
 msgid "Example: **bold**, *italic*, # heading, - list, [text](samples) for a link."
 msgstr "Beispiel: **fett**, *kursiv*, # Überschrift, - Liste, [Text](samples) für einen Link."
 
-#: senaite/dashboard/strings.py:384
+#: senaite/dashboard/strings.py:385
 msgid "Example: a date gets periods like \"this week\", a status shows its title and color, a reference the title of the object it points to."
 msgstr "Beispiel: Ein Datum bietet Zeiträume wie „diese Woche“, ein Status zeigt seinen Titel und seine Farbe, ein Verweis den Titel des Objekts, auf das er zeigt."
 
-#: senaite/dashboard/strings.py:431
+#: senaite/dashboard/strings.py:432
 msgid "Example: samples"
 msgstr "Beispiel: samples"
 
-#: senaite/dashboard/strings.py:395
+#: senaite/dashboard/strings.py:396
 msgid "Example: status \"received\" and sample type \"Water\"."
 msgstr "Beispiel: Status „empfangen“ und Probentyp „Wasser“."
 
@@ -552,7 +552,7 @@ msgstr "Filter"
 msgid "Filters must be a mapping"
 msgstr "Filter müssen ein Objekt sein"
 
-#: senaite/dashboard/strings.py:461
+#: senaite/dashboard/strings.py:462
 msgid "For a reference: the type of the objects it points to. Tiles then show the titles of those objects instead of their ids."
 msgstr "Bei einem Verweis: die Art der Objekte, auf die er zeigt. Kacheln zeigen dann die Titel dieser Objekte statt ihrer IDs."
 
@@ -564,7 +564,7 @@ msgstr "Für alle"
 msgid "For everybody (draft)"
 msgstr "Für alle (Entwurf)"
 
-#: senaite/dashboard/strings.py:252
+#: senaite/dashboard/strings.py:253
 msgid "From"
 msgstr "Von"
 
@@ -608,7 +608,7 @@ msgstr "Gruppieren nach"
 msgid "Help"
 msgstr "Hilfe"
 
-#: senaite/dashboard/strings.py:327
+#: senaite/dashboard/strings.py:328
 msgid "How a table shows the values of this column: as text, a date, a number or a status."
 msgstr "Wie eine Tabelle die Werte dieser Spalte zeigt: als Text, Datum, Zahl oder Status."
 
@@ -616,31 +616,31 @@ msgstr "Wie eine Tabelle die Werte dieser Spalte zeigt: als Text, Datum, Zahl od
 msgid "How long it takes from one date to another, e.g. from reception to release."
 msgstr "Wie lange es von einem Datum zum anderen dauert, z. B. vom Eingang bis zur Freigabe."
 
-#: senaite/dashboard/strings.py:416
+#: senaite/dashboard/strings.py:417
 msgid "How many groups the tile shows, the largest first, at most 50. The smaller ones add up to \"Other\"."
 msgstr "Wie viele Gruppen die Kachel zeigt, die größten zuerst, höchstens 50. Die kleineren ergeben zusammen „Andere“."
 
-#: senaite/dashboard/strings.py:457
+#: senaite/dashboard/strings.py:458
 msgid "How many periods the course goes back, counted from today. At most 92 days, 104 weeks or 60 months."
 msgstr "Wie viele Zeiträume der Verlauf zurückreicht, ab heute gezählt. Höchstens 92 Tage, 104 Wochen oder 60 Monate."
 
-#: senaite/dashboard/strings.py:425
+#: senaite/dashboard/strings.py:426
 msgid "How many rows the table shows, at most 50. If there are more, the table says how many it shows of how many."
 msgstr "Wie viele Zeilen die Tabelle zeigt, höchstens 50. Gibt es mehr, sagt die Tabelle, wie viele sie von wie vielen zeigt."
 
-#: senaite/dashboard/strings.py:420
+#: senaite/dashboard/strings.py:421
 msgid "How many values the chart shows, the most recent first. Up to 500; up to 2000 for users of the laboratory where the catalog keeps the values."
 msgstr "Wie viele Werte das Diagramm zeigt, die jüngsten zuerst. Bis zu 500; bis zu 2000 für Benutzer des Labors, wo der Katalog die Werte enthält."
 
-#: senaite/dashboard/strings.py:317
+#: senaite/dashboard/strings.py:318
 msgid "How the course over time is drawn."
 msgstr "Wie der Verlauf gezeichnet wird."
 
-#: senaite/dashboard/strings.py:445
+#: senaite/dashboard/strings.py:446
 msgid "How the note stands out."
 msgstr "Wie sich die Notiz abhebt."
 
-#: senaite/dashboard/strings.py:502
+#: senaite/dashboard/strings.py:503
 msgid "How the tile shows its data. Which displays are offered depends on the kind of data."
 msgstr "Wie die Kachel ihre Daten zeigt. Welche Darstellungen angeboten werden, hängt von der Art der Daten ab."
 
@@ -673,7 +673,7 @@ msgstr "Ungültiger Platzhalter ${name}"
 msgid "Kind"
 msgstr "Art"
 
-#: senaite/dashboard/strings.py:250
+#: senaite/dashboard/strings.py:251
 msgid "Kind of data"
 msgstr "Art der Daten"
 
@@ -713,7 +713,7 @@ msgstr "Letzte 90 Tage"
 msgid "Latest samples"
 msgstr "Neueste Proben"
 
-#: senaite/dashboard/strings.py:261
+#: senaite/dashboard/strings.py:262
 msgid "Line"
 msgstr "Linie"
 
@@ -721,7 +721,7 @@ msgstr "Linie"
 msgid "Link"
 msgstr "Link"
 
-#: senaite/dashboard/strings.py:276
+#: senaite/dashboard/strings.py:277
 msgid "Links"
 msgstr "Links"
 
@@ -766,7 +766,7 @@ msgstr "Datasets verwalten"
 msgid "Me"
 msgstr "Ich"
 
-#: senaite/dashboard/strings.py:251
+#: senaite/dashboard/strings.py:252
 msgid "Measure"
 msgstr "Messen"
 
@@ -786,7 +786,7 @@ msgstr "Monatlich"
 msgid "More actions"
 msgstr "Weitere Aktionen"
 
-#: senaite/dashboard/strings.py:242
+#: senaite/dashboard/strings.py:243
 msgid "More dashboards"
 msgstr "Weitere Dashboards"
 
@@ -884,19 +884,19 @@ msgid "Not set"
 msgstr "Nicht gesetzt"
 
 #: senaite/dashboard/library/builtin.py:251
-#: senaite/dashboard/strings.py:277
+#: senaite/dashboard/strings.py:278
 msgid "Note"
 msgstr "Notiz"
 
-#: senaite/dashboard/strings.py:306
+#: senaite/dashboard/strings.py:307
 msgid "Note: a mistake here can leave the tile without data."
 msgstr "Achtung: Ein Fehler hier kann die Kachel ohne Daten lassen."
 
-#: senaite/dashboard/strings.py:364
+#: senaite/dashboard/strings.py:365
 msgid "Note: it is set once. A saved dataset keeps its type."
 msgstr "Achtung: Sie wird einmal festgelegt. Ein gespeichertes Dataset behält seinen Typ."
 
-#: senaite/dashboard/strings.py:350
+#: senaite/dashboard/strings.py:351
 msgid "Note: when you change it, the filters and fields that the new dataset does not have are dropped."
 msgstr "Achtung: Beim Wechsel entfallen die Filter und Felder, die das neue Dataset nicht hat."
 
@@ -924,11 +924,11 @@ msgstr "Nur für mich"
 msgid "Only for the laboratory"
 msgstr "Nur für das Labor"
 
-#: senaite/dashboard/strings.py:212
+#: senaite/dashboard/strings.py:213
 msgid "Only for you"
 msgstr "Nur für Sie"
 
-#: senaite/dashboard/strings.py:354
+#: senaite/dashboard/strings.py:355
 msgid "Only users of the laboratory can pick this dataset for a tile. Client contacts do not see it at all."
 msgstr "Nur Benutzer des Labors können dieses Dataset für eine Kachel wählen. Kundenkontakte sehen es gar nicht."
 
@@ -992,6 +992,10 @@ msgstr "Mir zugewiesene offene Arbeitsblätter"
 msgid "Open worksheets per analyst"
 msgstr "Offene Arbeitsblätter pro Analyst"
 
+#: senaite/dashboard/strings.py:205
+msgid "Opening {title}"
+msgstr "{title} wird geöffnet"
+
 #: senaite/dashboard/strings.py:39
 msgid "Orange"
 msgstr "Orange"
@@ -1001,7 +1005,7 @@ msgid "Other"
 msgstr "Andere"
 
 #: senaite/dashboard/query/builtin.py:173
-#: senaite/dashboard/strings.py:206
+#: senaite/dashboard/strings.py:207
 msgid "Out of range"
 msgstr "Außerhalb des Bereichs"
 
@@ -1010,7 +1014,7 @@ msgid "Out of range (30 days)"
 msgstr "Außerhalb des Bereichs (30 Tage)"
 
 #: senaite/dashboard/query/sources.py:290
-#: senaite/dashboard/strings.py:273
+#: senaite/dashboard/strings.py:274
 msgid "Over time"
 msgstr "Zeitverlauf"
 
@@ -1026,11 +1030,11 @@ msgstr "Übersicht"
 msgid "Parameters must be a mapping"
 msgstr "Parameter müssen ein Objekt sein"
 
-#: senaite/dashboard/strings.py:211
+#: senaite/dashboard/strings.py:212
 msgid "Periods"
 msgstr "Zeiträume"
 
-#: senaite/dashboard/strings.py:213
+#: senaite/dashboard/strings.py:214
 msgid "Pick a dataset on the left, or make a new one."
 msgstr "Wählen Sie links ein Dataset oder legen Sie ein neues an."
 
@@ -1046,7 +1050,7 @@ msgstr "Normal"
 msgid "Point of capture"
 msgstr "Erfassungsort"
 
-#: senaite/dashboard/strings.py:214
+#: senaite/dashboard/strings.py:215
 msgid "Points to"
 msgstr "Verweist auf"
 
@@ -1054,7 +1058,7 @@ msgstr "Verweist auf"
 msgid "Preservers"
 msgstr "Konservierer"
 
-#: senaite/dashboard/strings.py:215
+#: senaite/dashboard/strings.py:216
 msgid "Publish"
 msgstr "Veröffentlichen"
 
@@ -1118,11 +1122,11 @@ msgstr "Verweis"
 msgid "Reference analyses"
 msgstr "Referenzanalysen"
 
-#: senaite/dashboard/strings.py:217
+#: senaite/dashboard/strings.py:218
 msgid "Refresh"
 msgstr "Aktualisieren"
 
-#: senaite/dashboard/strings.py:218
+#: senaite/dashboard/strings.py:219
 msgid "Refreshing"
 msgstr "Wird aktualisiert"
 
@@ -1150,7 +1154,7 @@ msgstr "Diese Woche registriert"
 msgid "Regulatory inspectors"
 msgstr "Behördliche Prüfer"
 
-#: senaite/dashboard/strings.py:232
+#: senaite/dashboard/strings.py:233
 msgid "Rejects the run"
 msgstr "Verwirft den Lauf"
 
@@ -1158,7 +1162,7 @@ msgstr "Verwirft den Lauf"
 msgid "Remove"
 msgstr "Entfernen"
 
-#: senaite/dashboard/strings.py:220
+#: senaite/dashboard/strings.py:221
 msgid "Remove from the library"
 msgstr "Aus der Bibliothek entfernen"
 
@@ -1170,15 +1174,15 @@ msgstr "Aus der Bibliothek entfernt"
 msgid "Removes the dashboards view and routes; the dashboards stay"
 msgstr "Entfernt die Dashboard-Ansicht und ihre Routen; die Dashboards bleiben erhalten"
 
-#: senaite/dashboard/strings.py:222
+#: senaite/dashboard/strings.py:223
 msgid "Reset to default"
 msgstr "Auf Standard zurücksetzen"
 
-#: senaite/dashboard/strings.py:224
+#: senaite/dashboard/strings.py:225
 msgid "Restore"
 msgstr "Wiederherstellen"
 
-#: senaite/dashboard/strings.py:225
+#: senaite/dashboard/strings.py:226
 msgid "Restore default dashboards"
 msgstr "Standard-Dashboards wiederherstellen"
 
@@ -1303,15 +1307,15 @@ msgstr "Proben mit allen Ergebnissen, die auf Verifizierung warten"
 msgid "Sampling coordinators"
 msgstr "Probenahme-Koordination"
 
-#: senaite/dashboard/strings.py:234
+#: senaite/dashboard/strings.py:235
 msgid "Save"
 msgstr "Speichern"
 
-#: senaite/dashboard/strings.py:235
+#: senaite/dashboard/strings.py:236
 msgid "Save to library"
 msgstr "In Bibliothek speichern"
 
-#: senaite/dashboard/strings.py:239
+#: senaite/dashboard/strings.py:240
 msgid "Saved"
 msgstr "Gespeichert"
 
@@ -1327,11 +1331,11 @@ msgstr "In der Bibliothek gespeichert. Jeder kann sie jetzt hinzufügen."
 msgid "Saved. Load the dashboard again to use it."
 msgstr "Gespeichert. Laden Sie das Dashboard neu, um es zu verwenden."
 
-#: senaite/dashboard/strings.py:240
+#: senaite/dashboard/strings.py:241
 msgid "Saving"
 msgstr "Wird gespeichert"
 
-#: senaite/dashboard/strings.py:243
+#: senaite/dashboard/strings.py:244
 msgid "Search tiles"
 msgstr "Kacheln suchen"
 
@@ -1343,7 +1347,7 @@ msgstr "Senden Sie ein JSON-Objekt"
 msgid "Send the request as application/json"
 msgstr "Senden Sie die Anfrage als application/json"
 
-#: senaite/dashboard/strings.py:246
+#: senaite/dashboard/strings.py:247
 msgid "Settings"
 msgstr "Einstellungen"
 
@@ -1355,11 +1359,11 @@ msgstr "Abkürzungen zu den meistgenutzten Seiten"
 msgid "Show"
 msgstr "Anzeigen"
 
-#: senaite/dashboard/strings.py:271
+#: senaite/dashboard/strings.py:272
 msgid "Show the course"
 msgstr "Verlauf zeigen"
 
-#: senaite/dashboard/strings.py:247
+#: senaite/dashboard/strings.py:248
 msgid "Show {count} more"
 msgstr "{count} weitere zeigen"
 
@@ -1371,7 +1375,7 @@ msgstr "Site-Administratoren"
 msgid "Slate"
 msgstr "Schiefergrau"
 
-#: senaite/dashboard/strings.py:249
+#: senaite/dashboard/strings.py:250
 msgid "Sort by"
 msgstr "Sortieren nach"
 
@@ -1379,15 +1383,15 @@ msgstr "Sortieren nach"
 msgid "Spans of time"
 msgstr "Zeitspannen"
 
-#: senaite/dashboard/strings.py:254
+#: senaite/dashboard/strings.py:255
 msgid "Specification"
 msgstr "Spezifikation"
 
-#: senaite/dashboard/strings.py:255
+#: senaite/dashboard/strings.py:256
 msgid "Split by"
 msgstr "Aufteilen nach"
 
-#: senaite/dashboard/strings.py:489
+#: senaite/dashboard/strings.py:490
 msgid "Splits each period by the values of a field, e.g. by sample type, at most 12 of them."
 msgstr "Teilt jeden Zeitraum nach den Werten eines Felds auf, z. B. nach Probentyp, höchstens 12 davon."
 
@@ -1399,7 +1403,7 @@ msgstr "Beginnen mit"
 msgid "Status"
 msgstr "Status"
 
-#: senaite/dashboard/strings.py:258
+#: senaite/dashboard/strings.py:259
 msgid "Style"
 msgstr "Stil"
 
@@ -1407,7 +1411,7 @@ msgstr "Stil"
 msgid "Submitted by"
 msgstr "Eingereicht von"
 
-#: senaite/dashboard/strings.py:278
+#: senaite/dashboard/strings.py:279
 msgid "Table"
 msgstr "Tabelle"
 
@@ -1415,7 +1419,7 @@ msgstr "Tabelle"
 msgid "Text"
 msgstr "Text"
 
-#: senaite/dashboard/strings.py:323
+#: senaite/dashboard/strings.py:324
 msgid "The color of the number, to tell tiles apart at a glance or to mark what needs attention."
 msgstr "Die Farbe der Zahl, um Kacheln auf einen Blick zu unterscheiden oder hervorzuheben, was Aufmerksamkeit braucht."
 
@@ -1423,7 +1427,7 @@ msgstr "Die Farbe der Zahl, um Kacheln auf einen Blick zu unterscheiden oder her
 msgid "The column ${name} cannot be shown"
 msgstr "Die Spalte ${name} kann nicht angezeigt werden"
 
-#: senaite/dashboard/strings.py:339
+#: senaite/dashboard/strings.py:340
 msgid "The columns of the table, in the order of the dataset. A manager decides on the datasets page which columns a dataset offers."
 msgstr "Die Spalten der Tabelle, in der Reihenfolge des Datasets. Welche Spalten ein Dataset anbietet, legt ein Manager auf der Seite „Datasets“ fest."
 
@@ -1435,31 +1439,31 @@ msgstr "Das Dataset bietet dieses Feld nicht mehr an"
 msgid "The dataset of this tile is gone, or not for you"
 msgstr "Das Dataset dieser Kachel gibt es nicht mehr, oder es ist nicht für Sie bestimmt"
 
-#: senaite/dashboard/strings.py:371
+#: senaite/dashboard/strings.py:372
 msgid "The date each value is placed at on the chart. The most recent objects by this date are shown."
 msgstr "Das Datum, an dem jeder Wert im Diagramm steht. Gezeigt werden die nach diesem Datum jüngsten Objekte."
 
-#: senaite/dashboard/strings.py:367
+#: senaite/dashboard/strings.py:368
 msgid "The date that puts an object into a period, e.g. when it was created or received."
 msgstr "Das Datum, das ein Objekt einem Zeitraum zuordnet, z. B. wann es angelegt oder empfangen wurde."
 
-#: senaite/dashboard/strings.py:471
+#: senaite/dashboard/strings.py:472
 msgid "The date the rows are sorted by, the newest or the oldest first."
 msgstr "Das Datum, nach dem die Zeilen sortiert werden, die neuesten oder die ältesten zuerst."
 
-#: senaite/dashboard/strings.py:209
+#: senaite/dashboard/strings.py:210
 msgid "The draft has changes that are not published yet. Everybody else sees this version."
 msgstr "Der Entwurf hat Änderungen, die noch nicht veröffentlicht sind. Alle anderen sehen diese Fassung."
 
-#: senaite/dashboard/strings.py:404
+#: senaite/dashboard/strings.py:405
 msgid "The field whose values make the groups, e.g. the sample type or the status. Each group shows how many objects have that value."
 msgstr "Das Feld, dessen Werte die Gruppen bilden, z. B. der Probentyp oder der Status. Jede Gruppe zeigt, wie viele Objekte diesen Wert haben."
 
-#: senaite/dashboard/strings.py:498
+#: senaite/dashboard/strings.py:499
 msgid "The heading of the tile. It is kept per language: you change it in the language you are using now."
 msgstr "Die Überschrift der Kachel. Sie wird pro Sprache gespeichert: Sie ändern sie in der Sprache, die Sie gerade verwenden."
 
-#: senaite/dashboard/strings.py:510
+#: senaite/dashboard/strings.py:511
 msgid "The highest value that is still in order. It is drawn and checked instead of the specification."
 msgstr "Der höchste Wert, der noch in Ordnung ist. Er wird statt der Spezifikation gezeichnet und geprüft."
 
@@ -1467,11 +1471,11 @@ msgstr "Der höchste Wert, der noch in Ordnung ist. Er wird statt der Spezifikat
 msgid "The index ${name} cannot be used"
 msgstr "Der Index ${name} kann nicht verwendet werden"
 
-#: senaite/dashboard/strings.py:379
+#: senaite/dashboard/strings.py:380
 msgid "The index of the catalog the field searches in."
 msgstr "Der Index des Katalogs, in dem das Feld sucht."
 
-#: senaite/dashboard/strings.py:408
+#: senaite/dashboard/strings.py:409
 msgid "The length of one period of the course: a day, a week or a month."
 msgstr "Die Länge eines Zeitraums im Verlauf: ein Tag, eine Woche oder ein Monat."
 
@@ -1479,15 +1483,15 @@ msgstr "Die Länge eines Zeitraums im Verlauf: ein Tag, eine Woche oder ein Mona
 msgid "The library keeps at most ${count} saved tiles"
 msgstr "Die Bibliothek fasst höchstens ${count} gespeicherte Kacheln"
 
-#: senaite/dashboard/strings.py:435
+#: senaite/dashboard/strings.py:436
 msgid "The links the tile shows, each with a title and an address. An address without http:// is a path of the site, e.g. samples."
 msgstr "Die Links, die die Kachel zeigt, jeder mit Titel und Adresse. Eine Adresse ohne http:// ist ein Pfad der Site, z. B. samples."
 
-#: senaite/dashboard/strings.py:439
+#: senaite/dashboard/strings.py:440
 msgid "The lowest value that is still in order. It is drawn and checked instead of the specification, e.g. for a discharge target that is in no specification."
 msgstr "Der niedrigste Wert, der noch in Ordnung ist. Er wird statt der Spezifikation gezeichnet und geprüft, z. B. für einen Einleitwert, der in keiner Spezifikation steht."
 
-#: senaite/dashboard/strings.py:335
+#: senaite/dashboard/strings.py:336
 msgid "The metadata column of the catalog the values come from. Tables read the values from there, without waking up the objects."
 msgstr "Die Metadaten-Spalte des Katalogs, aus der die Werte kommen. Tabellen lesen die Werte dort, ohne die Objekte zu laden."
 
@@ -1495,11 +1499,11 @@ msgstr "Die Metadaten-Spalte des Katalogs, aus der die Werte kommen. Tabellen le
 msgid "The most recently registered samples"
 msgstr "Die zuletzt registrierten Proben"
 
-#: senaite/dashboard/strings.py:343
+#: senaite/dashboard/strings.py:344
 msgid "The name of the dashboard on its tab. It is kept per language: you change it in the language you are using now."
 msgstr "Der Name des Dashboards auf seinem Reiter. Er wird pro Sprache gespeichert: Sie ändern ihn in der Sprache, die Sie gerade verwenden."
 
-#: senaite/dashboard/strings.py:358
+#: senaite/dashboard/strings.py:359
 msgid "The name of the dataset, as tiles offer it under \"Show\". It is kept per language."
 msgstr "Der Name des Datasets, wie Kacheln es unter „Anzeigen“ anbieten. Er wird pro Sprache gespeichert."
 
@@ -1507,19 +1511,19 @@ msgstr "Der Name des Datasets, wie Kacheln es unter „Anzeigen“ anbieten. Er 
 msgid "The object is gone or you may not see it"
 msgstr "Das Objekt gibt es nicht mehr oder Sie dürfen es nicht sehen"
 
-#: senaite/dashboard/strings.py:429
+#: senaite/dashboard/strings.py:430
 msgid "The page the title of the tile leads to, as a path of the site or a full address."
 msgstr "Die Seite, zu der der Titel der Kachel führt, als Pfad der Site oder als vollständige Adresse."
 
-#: senaite/dashboard/strings.py:302
+#: senaite/dashboard/strings.py:303
 msgid "The parameters of the tile as JSON, for what the fields above do not offer."
 msgstr "Die Parameter der Kachel als JSON, für das, was die Felder darüber nicht anbieten."
 
-#: senaite/dashboard/strings.py:309
+#: senaite/dashboard/strings.py:310
 msgid "The period whose values give the mean and the standard deviation of the chart. With a baseline the chart becomes a Levey-Jennings chart: each point is drawn in standard deviations from that mean, with the Westgard rules it breaks."
 msgstr "Der Zeitraum, dessen Werte Mittelwert und Standardabweichung des Diagramms ergeben. Mit einer Basisperiode wird das Diagramm zur Levey-Jennings-Karte: Jeder Punkt steht in Standardabweichungen von diesem Mittelwert, mit den Westgard-Regeln, die er verletzt."
 
-#: senaite/dashboard/strings.py:221
+#: senaite/dashboard/strings.py:222
 msgid "The request failed ({status})"
 msgstr "Die Anfrage ist fehlgeschlagen ({status})"
 
@@ -1531,7 +1535,7 @@ msgstr "Die Anfrage ist kein gültiges JSON"
 msgid "The request needs a list of tiles"
 msgstr "Die Anfrage braucht eine Liste von Kacheln"
 
-#: senaite/dashboard/strings.py:400
+#: senaite/dashboard/strings.py:401
 msgid "The roles that see this dashboard."
 msgstr "Die Rollen, die dieses Dashboard sehen."
 
@@ -1539,7 +1543,7 @@ msgstr "Die Rollen, die dieses Dashboard sehen."
 msgid "The server cannot be reached. Please check the connection."
 msgstr "Der Server ist nicht erreichbar. Bitte prüfen Sie die Verbindung."
 
-#: senaite/dashboard/strings.py:452
+#: senaite/dashboard/strings.py:453
 msgid "The text of the note, in Markdown. It is kept per language."
 msgstr "Der Text der Notiz, in Markdown. Er wird pro Sprache gespeichert."
 
@@ -1551,7 +1555,7 @@ msgstr "Die Kachel ist zu groß"
 msgid "The type of a saved dataset stays as it is."
 msgstr "Der Typ eines gespeicherten Datasets lässt sich nicht mehr ändern."
 
-#: senaite/dashboard/strings.py:362
+#: senaite/dashboard/strings.py:363
 msgid "The type of objects the dataset is made of, e.g. samples or analyses."
 msgstr "Die Art der Objekte, aus denen das Dataset besteht, z. B. Proben oder Analysen."
 
@@ -1607,11 +1611,11 @@ msgstr "Dieser Monat"
 msgid "This period is not shown any more. Refresh the dashboard."
 msgstr "Dieser Zeitraum wird nicht mehr gezeigt. Laden Sie das Dashboard neu."
 
-#: senaite/dashboard/strings.py:248
+#: senaite/dashboard/strings.py:249
 msgid "This takes longer than usual."
 msgstr "Das dauert länger als üblich."
 
-#: senaite/dashboard/strings.py:265
+#: senaite/dashboard/strings.py:266
 msgid "This tile cannot be shown. Check its settings or remove it."
 msgstr "Diese Kachel kann nicht angezeigt werden. Bitte ihre Einstellungen prüfen oder sie entfernen."
 
@@ -1623,7 +1627,7 @@ msgstr "Diese Kachel lässt sich nicht öffnen"
 msgid "This week"
 msgstr "Diese Woche"
 
-#: senaite/dashboard/strings.py:264
+#: senaite/dashboard/strings.py:265
 msgid "This year"
 msgstr "Dieses Jahr"
 
@@ -1635,7 +1639,7 @@ msgstr "Das Kachel-Layout muss aus Zahlen bestehen"
 msgid "Tile removed"
 msgstr "Kachel entfernt"
 
-#: senaite/dashboard/strings.py:267
+#: senaite/dashboard/strings.py:268
 msgid "Tile settings"
 msgstr "Kachel-Einstellungen"
 
@@ -1651,7 +1655,7 @@ msgstr "Kacheln müssen eine Liste sein"
 msgid "Title"
 msgstr "Titel"
 
-#: senaite/dashboard/strings.py:253
+#: senaite/dashboard/strings.py:254
 msgid "To"
 msgstr "Bis"
 
@@ -1680,7 +1684,7 @@ msgid "Too many tiles in one request"
 msgstr "Zu viele Kacheln in einer Anfrage"
 
 #: senaite/dashboard/query/counting.py:201
-#: senaite/dashboard/strings.py:270
+#: senaite/dashboard/strings.py:271
 msgid "Total"
 msgstr "Gesamt"
 
@@ -1696,11 +1700,11 @@ msgstr "Durchlaufzeit"
 msgid "Unassigned analyses"
 msgstr "Nicht zugewiesene Analysen"
 
-#: senaite/dashboard/strings.py:280
+#: senaite/dashboard/strings.py:281
 msgid "Undo"
 msgstr "Rückgängig"
 
-#: senaite/dashboard/strings.py:223
+#: senaite/dashboard/strings.py:224
 msgid "Undo all your changes to this dashboard?"
 msgstr "Alle eigenen Änderungen an diesem Dashboard zurücknehmen?"
 
@@ -1728,7 +1732,7 @@ msgstr "Unbekanntes Intervall ${name}"
 msgid "Unknown span ${name}"
 msgstr "Unbekannte Zeitspanne ${name}"
 
-#: senaite/dashboard/strings.py:281
+#: senaite/dashboard/strings.py:282
 msgid "Unpublished changes"
 msgstr "Unveröffentlichte Änderungen"
 
@@ -1736,11 +1740,11 @@ msgstr "Unveröffentlichte Änderungen"
 msgid "Updated {time}"
 msgstr "Aktualisiert {time}"
 
-#: senaite/dashboard/strings.py:282
+#: senaite/dashboard/strings.py:283
 msgid "Upper limit"
 msgstr "Obergrenze"
 
-#: senaite/dashboard/strings.py:284
+#: senaite/dashboard/strings.py:285
 msgid "Use"
 msgstr "Verwenden"
 
@@ -1753,11 +1757,11 @@ msgid "User"
 msgstr "Benutzer"
 
 #: senaite/dashboard/query/sources.py:524
-#: senaite/dashboard/strings.py:279
+#: senaite/dashboard/strings.py:280
 msgid "Values"
 msgstr "Messwerte"
 
-#: senaite/dashboard/strings.py:375
+#: senaite/dashboard/strings.py:376
 msgid "Values found in the catalog for this entry, to recognize what it holds."
 msgstr "Werte, die im Katalog für diesen Eintrag stehen, um zu erkennen, was er enthält."
 
@@ -1777,11 +1781,11 @@ msgstr "Violett"
 msgid "Visible for"
 msgstr "Sichtbar für"
 
-#: senaite/dashboard/strings.py:233
+#: senaite/dashboard/strings.py:234
 msgid "Warning"
 msgstr "Warnung"
 
-#: senaite/dashboard/strings.py:289
+#: senaite/dashboard/strings.py:290
 msgid "Week of {date}"
 msgstr "Woche ab {date}"
 
@@ -1797,31 +1801,31 @@ msgstr "Was eine Tabelle von jedem Objekt zeigen darf. Die Werte kommen aus dem 
 msgid "What a tile may filter and group by. Fields only for the laboratory are not offered to client contacts."
 msgstr "Wonach eine Kachel filtern und gruppieren darf. Felder nur für das Labor werden Kundenkontakten nicht angeboten."
 
-#: senaite/dashboard/strings.py:494
+#: senaite/dashboard/strings.py:495
 msgid "What the new dashboard starts with: no tiles, or a copy of the tiles of the dashboard you are looking at."
 msgstr "Womit das neue Dashboard beginnt: ohne Kacheln oder mit einer Kopie der Kacheln des Dashboards, das Sie gerade ansehen."
 
-#: senaite/dashboard/strings.py:347
+#: senaite/dashboard/strings.py:348
 msgid "What the tile counts or lists, e.g. samples, analyses or worksheets. Managers make datasets available on the datasets page."
 msgstr "Was die Kachel zählt oder auflistet, z. B. Proben, Analysen oder Arbeitslisten. Manager stellen Datasets auf der Seite „Datasets“ bereit."
 
-#: senaite/dashboard/strings.py:474
+#: senaite/dashboard/strings.py:475
 msgid "What the tile does with the objects."
 msgstr "Was die Kachel mit den Objekten macht."
 
-#: senaite/dashboard/strings.py:382
+#: senaite/dashboard/strings.py:383
 msgid "What the values of the field are. It decides how tiles filter by it and how they show it."
 msgstr "Was die Werte des Felds sind. Davon hängt ab, wie Kacheln danach filtern und wie sie es anzeigen."
 
-#: senaite/dashboard/strings.py:393
+#: senaite/dashboard/strings.py:394
 msgid "Which objects the tile takes into account. Each filter narrows the objects down; all filters apply together."
 msgstr "Welche Objekte die Kachel berücksichtigt. Jeder Filter grenzt die Objekte ein; alle Filter gelten zusammen."
 
-#: senaite/dashboard/strings.py:483
+#: senaite/dashboard/strings.py:484
 msgid "Which time is measured, from one date to another, e.g. from reception to verification. The tile shows the average, with the median and the 90th percentile. Managers set the spans on the datasets page."
 msgstr "Welche Zeit gemessen wird, von einem Datum bis zu einem anderen, z. B. vom Empfang bis zur Verifizierung. Die Kachel zeigt den Durchschnitt, mit dem Median und dem 90. Perzentil. Die Zeitspannen legen Manager auf der Seite „Datasets“ fest."
 
-#: senaite/dashboard/strings.py:465
+#: senaite/dashboard/strings.py:466
 msgid "Who the dashboard is for."
 msgstr "Für wen das Dashboard ist."
 
@@ -1846,7 +1850,7 @@ msgid "Yellow"
 msgstr "Gelb"
 
 #: senaite/dashboard/query/labels.py:65
-#: senaite/dashboard/strings.py:290
+#: senaite/dashboard/strings.py:291
 msgid "Yes"
 msgstr "Ja"
 
@@ -1870,63 +1874,63 @@ msgstr "Sie können höchstens ${count} Dashboards anlegen"
 msgid "Your changes are undone. You see the dashboard as everybody else."
 msgstr "Ihre Änderungen sind zurückgenommen. Sie sehen das Dashboard wie alle anderen."
 
-#: senaite/dashboard/strings.py:244
+#: senaite/dashboard/strings.py:245
 msgid "Your session has expired. Please reload the page and sign in again."
 msgstr "Ihre Sitzung ist abgelaufen. Bitte laden Sie die Seite neu und melden Sie sich wieder an."
 
-#: senaite/dashboard/strings.py:319
+#: senaite/dashboard/strings.py:320
 msgid "\"Area\": a filled line, good to show a share of the whole."
 msgstr "„Fläche“: eine gefüllte Linie, gut für einen Anteil am Ganzen."
 
-#: senaite/dashboard/strings.py:318
+#: senaite/dashboard/strings.py:319
 msgid "\"Columns\": one column per period."
 msgstr "„Spalten“: eine Säule pro Zeitraum."
 
-#: senaite/dashboard/strings.py:475
+#: senaite/dashboard/strings.py:476
 msgid "\"Count\": how many there are, with their course if you like."
 msgstr "„Anzahl“: wie viele es sind, auf Wunsch mit ihrem Verlauf."
 
-#: senaite/dashboard/strings.py:479
+#: senaite/dashboard/strings.py:480
 msgid "\"Duration\": how long it takes from one date to another."
 msgstr "„Dauer“: wie lange es von einem Datum bis zu einem anderen dauert."
 
-#: senaite/dashboard/strings.py:467
+#: senaite/dashboard/strings.py:468
 msgid "\"For everybody\": a global dashboard. It starts as a draft; users see it once you publish it."
 msgstr "„Für alle (Entwurf)“: ein globales Dashboard. Es beginnt als Entwurf; die Benutzer sehen es, sobald Sie es veröffentlichen."
 
-#: senaite/dashboard/strings.py:476
+#: senaite/dashboard/strings.py:477
 msgid "\"Group\": how many per value of a field."
 msgstr "„Gruppierung“: wie viele pro Wert eines Felds."
 
-#: senaite/dashboard/strings.py:448
+#: senaite/dashboard/strings.py:449
 msgid "\"Important\": highlighted as a warning, for what must not be missed."
 msgstr "„Wichtig“: als Warnung hervorgehoben, für das, was nicht übersehen werden darf."
 
-#: senaite/dashboard/strings.py:320
+#: senaite/dashboard/strings.py:321
 msgid "\"Line\": just the line, best to compare several series."
 msgstr "„Linie“: nur die Linie, am besten zum Vergleich mehrerer Reihen."
 
-#: senaite/dashboard/strings.py:478
+#: senaite/dashboard/strings.py:479
 msgid "\"List\": a table of the first objects."
 msgstr "„Liste“: eine Tabelle der ersten Objekte."
 
-#: senaite/dashboard/strings.py:447
+#: senaite/dashboard/strings.py:448
 msgid "\"Notice\": highlighted, for information."
 msgstr "„Hinweis“: hervorgehoben, zur Information."
 
-#: senaite/dashboard/strings.py:466
+#: senaite/dashboard/strings.py:467
 msgid "\"Only for me\": a personal dashboard nobody else sees."
 msgstr "„Nur für mich“: ein persönliches Dashboard, das sonst niemand sieht."
 
-#: senaite/dashboard/strings.py:477
+#: senaite/dashboard/strings.py:478
 msgid "\"Over time\": how many per day, week or month."
 msgstr "„Zeitverlauf“: wie viele pro Tag, Woche oder Monat."
 
-#: senaite/dashboard/strings.py:446
+#: senaite/dashboard/strings.py:447
 msgid "\"Plain\": text only."
 msgstr "„Normal“: nur Text."
 
-#: senaite/dashboard/strings.py:480
+#: senaite/dashboard/strings.py:481
 msgid "\"Values\": the results themselves, e.g. as a control chart."
 msgstr "„Messwerte“: die Ergebnisse selbst, z. B. als Kontrollkarte."
 
@@ -1938,7 +1942,7 @@ msgstr "T"
 msgid "h"
 msgstr "Std."
 
-#: senaite/dashboard/strings.py:205
+#: senaite/dashboard/strings.py:206
 msgid "or ..."
 msgstr "oder ..."
 
@@ -1946,7 +1950,7 @@ msgstr "oder ..."
 msgid "senaite.dashboard is not installed"
 msgstr "senaite.dashboard ist nicht installiert"
 
-#: senaite/dashboard/strings.py:216
+#: senaite/dashboard/strings.py:217
 msgid "to"
 msgstr "bis"
 
@@ -1954,19 +1958,19 @@ msgstr "bis"
 msgid "{count} objects you may see"
 msgstr "{count} Objekte, die Sie sehen dürfen"
 
-#: senaite/dashboard/strings.py:207
+#: senaite/dashboard/strings.py:208
 msgid "{count} out of range"
 msgstr "{count} außerhalb des Bereichs"
 
-#: senaite/dashboard/strings.py:219
+#: senaite/dashboard/strings.py:220
 msgid "{count} rejected"
 msgstr "{count} verworfen"
 
-#: senaite/dashboard/strings.py:288
+#: senaite/dashboard/strings.py:289
 msgid "{count} with a warning"
 msgstr "{count} mit Warnung"
 
-#: senaite/dashboard/strings.py:286
+#: senaite/dashboard/strings.py:287
 msgid "{label}, {date}"
 msgstr "{label}, {date}"
 

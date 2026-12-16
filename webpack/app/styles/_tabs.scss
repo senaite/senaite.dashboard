@@ -95,7 +95,25 @@
       background: var(--sd-surface);
       color: var(--sd-ink-2);
     }
+
+    // The dashboard on its way keeps the frame of a hovered tab
+    &.is-opening {
+      border-color: var(--sd-line) var(--sd-line) var(--sd-line-strong);
+    }
   }
+
+  // While a dashboard opens, the tabs wait for it
+  &.is-busy .sd-tab {
+    cursor: progress;
+  }
+}
+
+// The dashboard that is going away fades, once the next one takes a
+// moment, and takes no clicks
+.sd-app.is-opening .sd-main {
+  opacity: 0.5;
+  pointer-events: none;
+  transition: opacity 0.2s ease 0.15s;
 }
 
 // Set like a tab: same padding, weight and (invisible) frame, so its

@@ -59,6 +59,10 @@ export default function useDashboard(api, boot) {
   const [view, setViewState] = useState(null);
   const [error, setError] = useState(null);
   const [notice, setNotice] = useState(null);
+  // The dashboard on its way to the screen; while it loads, the
+  // page opens no other one
+  const [opening, setOpening] = useState(null);
+  const openingRef = useRef(null);
   // The view as of the last change, not the last render, so that two
   // changes in a row build on each other
   const viewRef = useRef(null);
@@ -121,15 +125,23 @@ export default function useDashboard(api, boot) {
   }, [setView, persist, fetchData, forget]);
 
   const open = useCallback(async (dashboardId, draft = false) => {
-    await finishSaving();
-    setError(null);
+    if (openingRef.current) {
+      return;
+    }
+    openingRef.current = dashboardId;
+    setOpening(dashboardId);
     try {
+      await finishSaving();
+      setError(null);
       const nextView = await api.view(dashboardId, draft);
       clear();
       show(nextView);
       ignoreFailure(api.activate(dashboardId));
     } catch (exc) {
       fail(exc);
+    } finally {
+      openingRef.current = null;
+      setOpening(null);
     }
   }, [api, show, fail, finishSaving, clear]);
 
@@ -224,6 +236,6 @@ export default function useDashboard(api, boot) {
 
   return {
     dashboards, view, results, pending, saveState, error, updated, notice,
-    actions
+    opening, actions
   };
 }
