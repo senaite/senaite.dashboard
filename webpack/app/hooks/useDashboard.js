@@ -7,6 +7,15 @@ import {normalizeTile} from "../model";
 // Data is refreshed this often while the page is visible, in ms
 const REFRESH_INTERVAL = 5 * 60 * 1000;
 
+// A user without any input for this long is away, in ms: the data is
+// not refreshed for them, so the page does not keep their session alive
+// and the automatic log-off of SENAITE can take effect
+const IDLE_AFTER = REFRESH_INTERVAL;
+
+// What counts as the user being there
+const ACTIVITY_EVENTS = ["pointerdown", "pointermove", "keydown", "wheel",
+                         "touchstart"];
+
 // What the data of a tile depends on
 function signature(tile) {
   return tile.source ? JSON.stringify([tile.source, tile.params]) : null;
@@ -40,15 +49,37 @@ function errorText(exc) {
   return exc.message || String(exc);
 }
 
-// Refresh while the page is on screen
+function isVisible() {
+  return document.visibilityState === "visible";
+}
+
+// Refresh while the page is on screen and the user is there. A refresh
+// left out while they were away is made up as soon as they are back.
 function useAutoRefresh(refresh) {
   useEffect(() => {
+    let lastActivity = Date.now();
+    let missed = false;
     const timer = setInterval(() => {
-      if (document.visibilityState === "visible") {
+      if (!isVisible() || Date.now() - lastActivity >= IDLE_AFTER) {
+        missed = true;
+        return;
+      }
+      refresh();
+    }, REFRESH_INTERVAL);
+    const onActivity = () => {
+      lastActivity = Date.now();
+      if (missed && isVisible()) {
+        missed = false;
         refresh();
       }
-    }, REFRESH_INTERVAL);
-    return () => clearInterval(timer);
+    };
+    ACTIVITY_EVENTS.forEach((name) => window.addEventListener(
+      name, onActivity, {passive: true, capture: true}));
+    return () => {
+      clearInterval(timer);
+      ACTIVITY_EVENTS.forEach((name) => window.removeEventListener(
+        name, onActivity, {passive: true, capture: true}));
+    };
   }, [refresh]);
 }
 
