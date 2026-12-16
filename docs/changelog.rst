@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #38 Refresh the data only while the user is there, so the automatic log-off takes effect
 - #37 Show the dashboard that opens and ignore clicks until it is there
 - #36 Explain every field with a help card behind a "?" next to its label
 - #35 Stand the tabs on the line below, also next to taller actions
