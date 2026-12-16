@@ -145,14 +145,30 @@ function ScrollButton({direction, onScroll}) {
   );
 }
 
-export function Tabs({dashboards, activeId, manage, progress, onOpen,
-                     children}) {
+// What the row of the tabs says while something loads: the dashboard
+// that opens, then the data of its tiles
+function statusLabel(dashboards, opening, progress) {
+  const dashboard = opening &&
+    dashboards.find((item) => item.id === opening);
+  if (dashboard) {
+    return format("opening", {title: titleText(dashboard.title)});
+  }
+  if (opening) {
+    return t("loading");
+  }
+  return progress ? format("loading_progress", progress) : null;
+}
+
+export function Tabs({dashboards, activeId, manage, progress, opening,
+                     onOpen, children}) {
   const list = useTabList(activeId, dashboards.length);
+  const status = statusLabel(dashboards, opening, progress);
   return (
-    <nav className="sd-tabs" aria-label={t("dashboards")}>
-      {progress ? (
+    <nav className={"sd-tabs" + (opening ? " is-busy" : "")}
+         aria-label={t("dashboards")} aria-busy={Boolean(opening)}>
+      {status ? (
         <div className="sd-tabs-status">
-          <Loader label={format("loading_progress", progress)}/>
+          <Loader label={status}/>
         </div>
       ) : null}
       {list.ends.left ? (
@@ -161,9 +177,12 @@ export function Tabs({dashboards, activeId, manage, progress, onOpen,
       <ul ref={list.ref}>
         {dashboards.map((dashboard) => (
           <li key={dashboard.id}>
-            <button type="button" className="sd-tab"
+            <button type="button"
+                    className={"sd-tab" + (dashboard.id === opening
+                      ? " is-opening" : "")}
                     aria-current={dashboard.id === activeId
                       ? "page" : undefined}
+                    aria-disabled={opening ? true : undefined}
                     onClick={() => onOpen(dashboard.id)}
                     title={dashboard.kind === "personal"
                       ? t("personal") : t("global")}>

@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #37 Show the dashboard that opens and ignore clicks until it is there
 - #36 Explain every field with a help card behind a "?" next to its label
 - #35 Stand the tabs on the line below, also next to taller actions
 - #34 Set the New dashboard button like a tab

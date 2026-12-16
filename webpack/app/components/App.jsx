@@ -38,7 +38,7 @@ function viewKey(view) {
 
 export default function App({api, boot}) {
   const {dashboards, view, results, pending, saveState, error, updated,
-         notice, actions} = useDashboard(api, boot);
+         notice, opening, actions} = useDashboard(api, boot);
   const [editing, setEditing] = useState(false);
   const [panel, setPanel] = useState(null);
   const [dialog, setDialog] = useState(null);
@@ -67,6 +67,10 @@ export default function App({api, boot}) {
     setDialog(null);
   };
   const open = (dashboardId, asDraft = false) => {
+    // One dashboard at a time: clicks while one loads change nothing
+    if (opening) {
+      return;
+    }
     close();
     setEditing(false);
     setUndo(null);
@@ -126,12 +130,13 @@ export default function App({api, boot}) {
 
   return (
     <div className={"sd-app" + (isEditing ? " is-editing" : "") +
-                    (panel ? " has-panel" : "")}>
+                    (panel ? " has-panel" : "") +
+                    (opening ? " is-opening" : "")}>
       <Greeting user={boot.user} now={boot.now} updated={updated}
                 onRefresh={actions.refresh}/>
       <Tabs dashboards={dashboards} activeId={view && view.id}
             manage={permissions.manage} progress={progress}
-            onOpen={(id) => open(id)}>
+            opening={opening} onOpen={(id) => open(id)}>
         {permissions.customize ? (
           <button type="button" className="sd-tab-add"
                   onClick={() => setDialog("new")}
