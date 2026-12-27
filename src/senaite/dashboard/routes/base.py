@@ -4,8 +4,8 @@
 Reads are GET, changes are POST with a JSON body. A JSON body is what
 a page on another site cannot make a browser send without asking
 first, and a browser that sends one from another site says so in the
-Origin header; changes from another origin are refused. So the routes
-may switch off the CSRF token check that a form post would need.
+Origin header; changes from another origin are refused. A POST must
+also carry the CSRF token of the page in the X-CSRF-TOKEN header.
 """
 
 import functools
@@ -28,6 +28,7 @@ from senaite.jsonapi.exceptions import BadRequestError
 from senaite.jsonapi.exceptions import ForbiddenError
 from senaite.jsonapi.exceptions import NotFoundError
 from senaite.jsonapi.v1 import add_route
+from zope.component import getMultiAdapter
 
 PREFIX = "/dashboard"
 
@@ -76,6 +77,20 @@ def check_post(request):
             _("Changes from another site are refused")))
 
 
+def check_token(request):
+    """Refuse a change without the CSRF token of the page.
+
+    plone.protect would discard the change as well, but only after the
+    route answered: the page would take it for saved.
+    """
+    authenticator = getMultiAdapter(
+        (api.get_portal(), request), name="authenticator")
+    if not authenticator.verify():
+        raise ForbiddenError(error_text(
+            _("Your session has expired. Please reload the page and "
+              "sign in again.")))
+
+
 def check_dashboard_id(kwargs):
     dashboard_id = kwargs.get("dashboard_id")
     if dashboard_id is not None and not ids.is_dashboard_id(dashboard_id):
@@ -86,7 +101,7 @@ def check_request(request, methods, kwargs):
     """Refuse a request the dashboard routes do not answer.
 
     The add-on must be installed, the user must see the dashboard, and
-    a change must be a JSON body from this site.
+    a change must be a JSON body from this site, with its CSRF token.
     """
     if not ISenaiteDashboardLayer.providedBy(request):
         raise NotFoundError(error_text(
@@ -95,7 +110,7 @@ def check_request(request, methods, kwargs):
     check_dashboard_id(kwargs)
     if "POST" in methods:
         check_post(request)
-        req.disable_csrf_protection()
+        check_token(request)
 
 
 def to_http_error(exc):

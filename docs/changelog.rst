@@ -4,6 +4,7 @@ Changelog
 1.0.0 (unreleased)
 ------------------
 
+- #39 Send the CSRF token with the changes of the dashboard
 - #38 Refresh the data only while the user is there, so the automatic log-off takes effect
 - #37 Show the dashboard that opens and ignore clicks until it is there
 - #36 Explain every field with a help card behind a "?" next to its label

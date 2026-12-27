@@ -92,7 +92,8 @@ What keeps data where it belongs:
   checked for their kind before anything runs; one request may cause
   only so many catalog searches.
 - Changes are POSTs with a JSON body; a change sent from another site
-  (by its Origin header) is refused.
+  (by its Origin header) or without the CSRF token of the page is
+  refused.
 - Answers are cached for users who see the same: the same roles, the
   same client, laboratory staff or not. They are dropped as soon as
   the catalog of the dataset changes, and kept five minutes at most.

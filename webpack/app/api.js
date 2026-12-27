@@ -4,6 +4,13 @@ import {format, t} from "./i18n";
 
 class ApiError extends Error {}
 
+// The CSRF token plone.protect renders into the page. The server
+// refuses a POST without it.
+function csrfToken() {
+  const element = document.querySelector("#protect-script");
+  return element?.dataset.token || "";
+}
+
 function isJson(response) {
   const type = response.headers.get("Content-Type") || "";
   return type.includes("application/json");
@@ -38,6 +45,7 @@ export function createApi(baseUrl) {
     if (body !== undefined) {
       options.method = "POST";
       options.headers["Content-Type"] = "application/json";
+      options.headers["X-CSRF-TOKEN"] = csrfToken();
       options.body = JSON.stringify(body);
     }
     const response = await send(`${baseUrl}${path}`, options);
